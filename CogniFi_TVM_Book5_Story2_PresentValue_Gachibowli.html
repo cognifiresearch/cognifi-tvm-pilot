@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CogniFi — Book 5 · The Flat Near Gachibowli</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c0a;--surface:#161410;--card:#1e1a16;--card2:#252018;--border:#2e2820;--border2:#3a3228;--gold:#d4a843;--gold2:#e8c875;--gold-dim:#7a5e20;--amber:#c4732a;--teal:#3a8c7e;--teal2:#4db8a6;--teal-dim:#1e4a44;--rust:#c4432a;--green:#3a8c52;--green2:#52c470;--green-dim:#1a3e26;--text:#f0ebe0;--text2:#c8c0b0;--text3:#8a8070;--text4:#5a5248;--shadow:0 8px 40px rgba(0,0,0,0.6);--shadow2:0 2px 16px rgba(0,0,0,0.4);--fs-body:17px;--fs-sm:15px;--fs-xs:13px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:var(--fs-body);line-height:1.75;overflow-x:hidden;}
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;}
+.land-eyebrow{font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
+.land-title{font-family:'Lora',serif;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:700;text-align:center;line-height:1.2;max-width:640px;margin-bottom:0.75rem;}
+.land-title em{font-style:italic;color:var(--gold);}
+.land-sub{font-size:1rem;color:var(--text3);text-align:center;max-width:480px;font-weight:300;margin-bottom:3rem;}
+.land-divider{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:0 auto 3rem;}
+.steps-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;max-width:660px;width:100%;margin-bottom:2.5rem;}
+@media(max-width:540px){.steps-preview{grid-template-columns:repeat(2,1fr)}}
+.step-chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.65rem;text-align:center;}
+.step-chip-num{font-family:'Fira Code',monospace;font-size:0.56rem;color:var(--gold-dim);letter-spacing:2px;margin-bottom:0.2rem;}
+.step-chip-label{font-size:0.66rem;color:var(--text2);font-weight:500;line-height:1.3;}
+.land-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:460px;width:100%;box-shadow:var(--shadow);}
+.land-form h3{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:1.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:420px){.form-row{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.fg label{font-size:var(--fs-xs);color:var(--text3);font-weight:500;}
+.fg input,.fg select{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.65rem 0.9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);}
+.fg select option{background:var(--card);}
+.btn-start{width:100%;background:var(--gold);color:#0e0c0a;border:none;border-radius:10px;padding:0.95rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.btn-start:hover{background:var(--gold2);transform:translateY(-1px);}
+#sim{display:none;}
+.sim-header{background:var(--surface);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:100;}
+.sim-brand{font-family:'Lora',serif;font-size:1.05rem;color:var(--gold);font-weight:700;}
+.sim-chapter{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);letter-spacing:2px;text-transform:uppercase;}
+.sim-who{font-size:var(--fs-sm);color:var(--text3);background:var(--card);border-radius:6px;padding:0.2rem 0.65rem;border:1px solid var(--border);}
+.progress-wrap{height:3px;background:var(--border);position:sticky;top:54px;z-index:99;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal2));transition:width 0.5s ease;width:0%;}
+.sim-body{max-width:800px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+.sc-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow2);animation:fadeUp 0.4s ease both;}
+.sc-banner{background:linear-gradient(135deg,var(--surface),var(--card2));border-bottom:1px solid var(--border);padding:1.6rem 2rem;display:flex;align-items:center;gap:1.2rem;}
+.sc-icon{width:50px;height:50px;border-radius:50%;background:rgba(212,168,67,0.1);border:1.5px solid rgba(212,168,67,0.25);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.sc-icon.teal{background:rgba(77,184,166,0.1);border-color:rgba(77,184,166,0.25);}
+.sc-meta{flex:1;}
+.sc-tag{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+.sc-tag.teal{color:var(--teal2);}
+.sc-title{font-family:'Lora',serif;font-size:1.35rem;font-weight:700;color:var(--text);line-height:1.3;}
+.sc-body{padding:1.85rem;}
+.prose p{font-size:var(--fs-body);color:var(--text2);margin-bottom:1rem;line-height:1.8;}
+.prose p:last-child{margin-bottom:0;}
+.prose strong{color:var(--text);font-weight:600;}
+.callout{background:var(--card2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.1rem 1.35rem;margin:1.25rem 0;font-size:var(--fs-sm);color:var(--text2);line-height:1.75;}
+.callout.teal{border-left-color:var(--teal2);}.callout.green{border-left-color:var(--green2);}.callout.amber{border-left-color:var(--amber);}.callout.rust{border-left-color:var(--rust);}
+.dialogue{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:1.2rem 1.45rem;margin:1.2rem 0;}
+.dialogue-text{font-family:'Lora',serif;font-style:italic;font-size:1rem;color:var(--text);line-height:1.7;margin-bottom:0.5rem;}
+.dialogue-who{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.decision-block{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:1.5rem;margin-top:1.75rem;}
+.decision-label{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:0.9rem;}
+.decision-q{font-family:'Lora',serif;font-style:italic;font-size:1.02rem;color:var(--text);margin-bottom:1.25rem;line-height:1.7;border-left:2px solid var(--gold);padding-left:1rem;}
+.radio-list{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.25rem;}
+.radio-opt{display:flex;align-items:flex-start;gap:0.75rem;padding:0.85rem 1rem;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color 0.2s,background 0.2s;}
+.radio-opt:hover{border-color:var(--gold-dim);background:rgba(212,168,67,0.04);}
+.radio-opt.sel{border-color:var(--gold);background:rgba(212,168,67,0.07);}
+.radio-opt.wrong-ans{border-color:var(--rust)!important;background:rgba(196,67,42,0.08)!important;animation:shake 0.3s ease;}
+.radio-opt.right-ans{border-color:var(--green2)!important;background:rgba(82,196,112,0.08)!important;}
+.radio-opt.wrong-ans .radio-opt-text{color:var(--rust);}
+.radio-opt.right-ans .radio-opt-text{color:var(--green2);}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.radio-opt input[type=radio]{margin-top:4px;accent-color:var(--gold);flex-shrink:0;}
+.radio-opt-text{font-size:var(--fs-sm);color:var(--text2);line-height:1.55;}
+textarea.sim-ta{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:10px;padding:0.85rem 1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text);resize:vertical;min-height:80px;outline:none;line-height:1.65;}
+textarea.sim-ta:focus{border-color:var(--gold);}
+.wc{font-family:'Fira Code',monospace;font-size:0.66rem;text-align:right;margin-top:0.3rem;color:var(--text4);}
+.wc.ok{color:var(--green2);}.wc.short{color:var(--rust);}
+.conf-wrap{background:var(--card2);border-radius:10px;padding:1rem 1.25rem;margin-top:1.25rem;}
+.conf-label{font-size:var(--fs-sm);color:var(--text3);margin-bottom:0.7rem;}
+.conf-row{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;}
+.conf-end{font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text4);white-space:nowrap;}
+input[type=range].slider{flex:1;accent-color:var(--gold);cursor:pointer;min-width:100px;}
+input[type=range].slider:disabled{opacity:0.3;cursor:default;}
+.conf-num-inp{background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.6rem;font-family:'Fira Code',monospace;font-size:1rem;color:var(--gold);outline:none;width:54px;text-align:center;}
+.conf-hint{font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text4);margin-top:0.4rem;}
+.math-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;margin:1.1rem 0;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text2);line-height:2.2;}
+.math-hl{background:rgba(212,168,67,0.12);border-radius:4px;padding:0.1rem 0.35rem;color:var(--gold);font-weight:500;}
+.math-hl-teal{background:rgba(77,184,166,0.1);border-radius:4px;padding:0.1rem 0.35rem;color:var(--teal2);font-weight:500;}
+.formula-reveal{background:linear-gradient(135deg,#1a1508,#0e1a18);border:1.5px solid var(--gold-dim);border-radius:16px;padding:1.75rem;text-align:center;margin:1.35rem 0;}
+.formula-eyebrow{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.7rem;}
+.formula-main{font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--gold);margin-bottom:0.45rem;}
+.formula-sub{font-size:var(--fs-sm);color:var(--text3);line-height:1.65;}
+.table-wrap{overflow-x:auto;margin:1.1rem 0;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-family:'Fira Code',monospace;font-size:var(--fs-xs);}
+thead th{background:var(--card2);padding:0.7rem 0.9rem;text-align:left;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+tbody td{padding:0.65rem 0.9rem;color:var(--text2);border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:none;}
+.td-hl{color:var(--gold);font-weight:500;}
+.td-shock{color:var(--rust);font-weight:600;}
+.td-late{color:var(--green2);font-weight:500;}
+.num-inp{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.55rem 0.8rem;font-family:'Fira Code',monospace;font-size:1rem;color:var(--text);outline:none;width:130px;transition:border-color 0.2s;text-align:center;}
+.num-inp:focus{border-color:var(--gold);}
+.num-inp.correct{border-color:var(--green);background:rgba(58,140,82,0.07);}
+.num-inp.wrong{border-color:var(--rust);background:rgba(196,67,42,0.07);}
+.act-block{background:rgba(77,184,166,0.05);border:1.5px solid rgba(77,184,166,0.18);border-radius:12px;padding:1.25rem 1.4rem;margin:1.1rem 0;}
+.act-label{font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:0.65rem;}
+.act-q{font-size:var(--fs-sm);color:var(--text2);margin-bottom:1rem;line-height:1.7;}
+.reveal-box{background:rgba(58,140,82,0.08);border:1px solid var(--green);border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;display:none;font-size:var(--fs-sm);color:var(--text2);line-height:1.7;}
+.reveal-box.show{display:block;}
+.reveal-box.wrong-reveal{background:rgba(196,67,42,0.08);border-color:var(--rust);color:var(--rust);}
+.lender-card{background:var(--card2);border:2px solid var(--border2);border-radius:14px;padding:1.35rem;flex:1;min-width:220px;transition:border-color 0.2s;}
+.lender-card.active{border-color:var(--gold);}
+.lender-card.due-card{border-color:var(--teal2);}
+.lender-name{font-family:'Lora',serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:0.25rem;}
+.lender-sub{font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1rem;}
+.lender-row{display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border);font-size:var(--fs-xs);}
+.lender-row:last-child{border-bottom:none;}
+.lender-key{color:var(--text3);font-family:'Fira Code',monospace;}
+.lender-val{color:var(--text);font-weight:600;font-family:'Fira Code',monospace;}
+.lender-val.diff{color:var(--teal2);}
+.bank-screen{background:#0a1a0a;border:2px solid #1a3a1a;border-radius:14px;padding:1.5rem;font-family:'Fira Code',monospace;margin:1.25rem 0;}
+.bank-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid #1a3a1a;}
+.bank-logo{background:#1a3a1a;border-radius:6px;padding:0.3rem 0.65rem;font-size:0.75rem;color:#4ab84a;font-weight:700;letter-spacing:1px;}
+.bank-url{font-size:0.65rem;color:#2a6a2a;}
+.bank-title{font-size:0.7rem;color:#3a8a3a;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem;}
+.bank-row{display:flex;justify-content:space-between;padding:0.45rem 0;border-bottom:1px dashed #1a3a1a;font-size:0.72rem;}
+.bank-row:last-child{border-bottom:none;}
+.bank-key{color:#3a6a3a;}
+.bank-val{color:#5ab85a;}
+.bank-val.shock{color:#c45a3a;font-weight:700;}
+.tl-visual{border:1px solid var(--border2);border-radius:12px;padding:1.5rem;background:var(--surface);margin:1.1rem 0;overflow-x:auto;}
+.deriv-step{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:1.25rem 1.4rem;margin:0.9rem 0;}
+.deriv-step-num{font-family:'Fira Code',monospace;font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);margin-bottom:0.4rem;}
+.cancel-row{display:flex;align-items:center;flex-wrap:wrap;gap:0.35rem;font-family:'Fira Code',monospace;font-size:var(--fs-xs);padding:0.7rem;background:var(--card2);border-radius:8px;margin:0.6rem 0;}
+.term{padding:0.12rem 0.28rem;border-radius:3px;color:var(--text2);}
+.term.cancelled{text-decoration:line-through;color:var(--text4);opacity:0.45;}
+.term.kept{color:var(--gold);font-weight:600;}
+.amort-row-build{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.75rem;}
+.amort-row-build-hdr{font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.6rem;}
+.sim-nav{display:flex;justify-content:space-between;align-items:center;padding:1.75rem 0 0;}
+.btn-back{background:transparent;border:1.5px solid var(--border2);border-radius:9px;padding:0.65rem 1.4rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text3);cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{border-color:var(--text3);color:var(--text);}
+.btn-next{background:var(--gold);color:#0e0c0a;border:none;border-radius:9px;padding:0.65rem 1.75rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(212,168,67,0.25);}
+.btn-next:hover{background:var(--gold2);transform:translateY(-1px);}
+.step-info{font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text4);}
+.err{font-size:var(--fs-sm);color:var(--rust);margin-top:0.5rem;display:none;background:rgba(196,67,42,0.08);border:1px solid rgba(196,67,42,0.25);border-radius:8px;padding:0.55rem 0.85rem;}
+.err.show{display:block;}
+.screen{display:none;}.screen.active{display:block;}
+.lock-notice{background:rgba(212,168,67,0.05);border-radius:8px;padding:0.6rem 0.95rem;margin-top:0.9rem;font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;}
+.continue-btns{display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1rem;}
+#results-page{display:none;}
+.res-hero{background:linear-gradient(135deg,var(--surface),var(--card2));border-bottom:1px solid var(--border);padding:2.75rem 2rem;text-align:center;}
+.res-eyebrow{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:0.7rem;}
+.res-title{font-family:'Lora',serif;font-size:1.9rem;font-weight:700;margin-bottom:0.5rem;}
+.res-student{font-size:var(--fs-sm);color:var(--text3);margin-bottom:1.75rem;}
+.score-ring{width:96px;height:96px;border-radius:50%;background:rgba(212,168,67,0.08);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;}
+.score-num{font-family:'Lora',serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1;}
+.score-lbl{font-family:'Fira Code',monospace;font-size:0.56rem;color:var(--text4);letter-spacing:1.5px;text-transform:uppercase;margin-top:0.2rem;}
+.res-body{max-width:800px;margin:0 auto;padding:2.25rem 1.5rem 4rem;}
+.res-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin-bottom:1.35rem;}
+.res-block-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border);}
+.res-block-title{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);}
+.badge{font-size:0.65rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:20px;font-family:'Fira Code',monospace;}
+.badge-ok{background:var(--green-dim);color:var(--green2);}
+.badge-warn{background:rgba(196,115,42,0.15);color:var(--amber);}
+.expert-box{background:rgba(58,140,126,0.06);border-left:3px solid var(--teal2);border-radius:0 10px 10px 0;padding:1rem 1.25rem;font-size:var(--fs-sm);color:var(--text2);line-height:1.75;margin-bottom:0.9rem;}
+.expert-box .elabel{font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--teal2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.35rem;font-weight:600;}
+.mflag{background:rgba(196,67,42,0.05);border:1px solid rgba(196,67,42,0.18);border-radius:10px;padding:1rem 1.25rem;display:flex;gap:0.7rem;margin-bottom:0.7rem;}
+.mf-icon{font-size:1rem;flex-shrink:0;margin-top:2px;}
+.mf-name{font-size:0.75rem;font-weight:700;color:#e87a60;font-family:'Fira Code',monospace;}
+.mf-desc{font-size:var(--fs-sm);color:var(--text2);line-height:1.6;}
+.your-ans{background:var(--card2);border-radius:8px;padding:0.8rem 1rem;font-size:var(--fs-sm);color:var(--text2);margin-bottom:0.7rem;}
+.your-ans .albl{font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.25rem;}
+.arc-item{display:flex;align-items:center;gap:0.9rem;padding:0.7rem 0;border-bottom:1px solid var(--border);}
+.arc-item:last-child{border-bottom:none;}
+.arc-text{font-size:var(--fs-sm);color:var(--text2);flex:1;}
+.arc-conf{font-family:'Fira Code',monospace;font-size:0.82rem;}
+.closing-insight{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:2rem;text-align:center;margin-bottom:1.75rem;}
+.ci-label{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;}
+.ci-text{font-family:'Lora',serif;font-style:italic;font-size:1.08rem;color:var(--text2);line-height:1.75;max-width:560px;margin:0 auto;}
+.btn-retry{display:block;margin:0 auto;background:var(--card);border:1.5px solid var(--border2);border-radius:10px;padding:0.75rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-body);font-weight:600;color:var(--text2);cursor:pointer;}
+.btn-retry:hover{border-color:var(--gold);color:var(--gold);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== COGNIFI STANDARDIZATION KIT — SHARED CSS ===== */
+.cog-back-btn{display:inline-flex;align-items:center;gap:0.4rem;background:transparent;border:1.5px solid var(--border2);color:var(--text3);font-family:'Fira Code',monospace;font-size:0.72rem;letter-spacing:0.5px;padding:0.45rem 0.9rem;border-radius:8px;cursor:pointer;margin-bottom:1.25rem;transition:border-color 0.2s,color 0.2s;}
+.cog-back-btn:hover{border-color:var(--gold);color:var(--gold);}
+.cog-skip-btn{display:block;background:transparent;border:none;color:var(--text4);font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:0.5px;text-decoration:underline;cursor:pointer;margin-top:0.5rem;padding:0;}
+.cog-skip-btn:hover{color:var(--gold);}
+textarea.cog-skipped{opacity:0.55;cursor:not-allowed;}
+.cog-min-words-label{font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;margin-bottom:0.3rem;font-family:'Fira Code',monospace;}
+.cog-feedback-section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border2);}
+.cog-feedback-title{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;color:var(--text);}
+.cog-fb-q{margin-bottom:1.75rem;}
+.cog-fb-label{font-size:var(--fs-sm);color:var(--text3);margin-bottom:0.75rem;}
+.cog-fb-scale{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.cog-fb-opt{flex:1;min-width:90px;text-align:center;background:var(--card2);border:1.5px solid var(--border2);border-radius:8px;padding:0.6rem 0.4rem;cursor:pointer;font-size:var(--fs-xs);color:var(--text3);transition:border-color 0.2s,color 0.2s;}
+.cog-fb-opt:hover{border-color:var(--gold);}
+.cog-fb-opt.sel{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,0.08);}
+.cog-fb-comments{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.75rem;color:var(--text2);font-family:inherit;font-size:var(--fs-sm);resize:vertical;min-height:80px;}
+.cog-fb-submitted{color:var(--green2);font-size:var(--fs-sm);margin-top:1rem;display:none;}
+.cog-fb-submitted.show{display:block;}
+</style>
+</head>
+<body>
+<div id="landing">
+  <div class="land-eyebrow">CogniFi · TVM World · Book 5 · Present Value of Annuity · Story 2</div>
+  <h1 class="land-title">The Flat Near <em>Gachibowli</em></h1>
+  <p class="land-sub">Surya wants a home loan. His first instinct about what he can afford is wrong — and discovering why takes him through the same kind of formula Story 1 already taught him, used backward.</p>
+  <div class="land-divider"></div>
+  <div class="steps-preview">
+    <div class="step-chip"><div class="step-chip-num">01</div><div class="step-chip-label">The Promotion</div></div>
+    <div class="step-chip"><div class="step-chip-num">02</div><div class="step-chip-label">The First Instinct</div></div>
+    <div class="step-chip"><div class="step-chip-num">03</div><div class="step-chip-label">A Different Problem</div></div>
+    <div class="step-chip"><div class="step-chip-num">04</div><div class="step-chip-label">Paper Runs Out</div></div>
+    <div class="step-chip"><div class="step-chip-num">05</div><div class="step-chip-label">The Pattern</div></div>
+    <div class="step-chip"><div class="step-chip-num">06</div><div class="step-chip-label">Build the Formula</div></div>
+    <div class="step-chip"><div class="step-chip-num">07</div><div class="step-chip-label">Apply It Yourself</div></div>
+    <div class="step-chip"><div class="step-chip-num">08</div><div class="step-chip-label">Capital Recovery</div></div>
+    <div class="step-chip"><div class="step-chip-num">09</div><div class="step-chip-label">Padmanabha Rao</div></div>
+    <div class="step-chip"><div class="step-chip-num">10</div><div class="step-chip-label">Build the Schedule</div></div>
+    <div class="step-chip"><div class="step-chip-num">11</div><div class="step-chip-label">The Full Picture</div></div>
+  </div>
+  <div class="land-form">
+    <h3>Your Details</h3>
+    <div class="form-row">
+      <div class="fg"><label>Full Name</label><input type="text" id="inp-name" placeholder="Your name"></div>
+      <div class="fg"><label>Roll Number</label><input type="text" id="inp-roll" placeholder="Roll / ID"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Programme</label><select id="inp-prog"><option value="">Select…</option><option>MBA — Finance</option><option>MBA — General</option><option>BBA</option><option>CA / CMA</option><option>Working Professional</option><option>Other</option></select></div>
+      <div class="fg"><label>Year</label><select id="inp-year"><option value="">Select…</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>Final Year</option></select></div>
+    </div>
+    <button class="btn-start" onclick="startSim()">Begin →</button>
+  </div>
+</div>
+
+<div id="sim">
+  <div class="sim-header"><div class="sim-brand">CogniFi</div><div class="sim-chapter">Book 5 · Story 2 · Present Value of Annuity</div><div class="sim-who" id="who-badge">—</div></div>
+  <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+  <div class="sim-body">
+
+<!-- S1: THE PROMOTION -->
+<div class="screen active" id="s1"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">🌆</div><div class="sc-meta"><div class="sc-tag">Step 1 of 11 · The Promotion</div><div class="sc-title">Thursday Evening, Gachibowli</div></div></div>
+  <div class="sc-body">
+    <div class="prose">
+      <p>It is a Thursday evening in October. Surya's manager calls him into a conference room at 6:15 PM. The rest of the team has already left. Surya assumes it is a project review.</p>
+      <p>It is not. He is being promoted to <strong>Senior Associate</strong> — a title that comes with a <strong>34% salary increase</strong>, taking his monthly salary from ₹65,000 to <strong>₹87,100</strong>.</p>
+      <p>He walks out at 7:30 PM into the Gachibowli evening traffic. He does not call anyone immediately. He stands at the same bus stop he has stood at for three years.</p>
+      <p>He is 4.2 km from his office. He is 18 km from home. The bus will take two hours. By the time he reaches Dilsukhnagar, Nishi will be asleep. Ira almost certainly will be.</p>
+      <p>He has spent — he calculates quickly, almost out of habit now — nearly <strong>500 hours commuting</strong> in the last year alone. Twenty full days. Sitting on a bus with a backpack digging into his shoulder, his lower back stiff by the time he reaches the office most mornings. Missing bedtimes. Missing the ordinary, unremarkable texture of being home before his children sleep.</p>
+      <p>Standing at the bus stop with his promotion letter in his shirt pocket, Surya makes a decision that is not financial.</p>
+    </div>
+    <div class="dialogue"><div class="dialogue-text">"We are going to find a flat near the office."</div><div class="dialogue-who">— Surya, to himself at the bus stop</div></div>
+    <div class="decision-block">
+      <div class="decision-label">First Instinct — Step 1 of 11</div>
+      <div class="decision-q">"Surya wants to buy a flat near Gachibowli using a home loan. Before seeing any numbers — what is the right way to figure out how big a loan he can take?"</div>
+      <div class="radio-list" id="rg-s1">
+        <label class="radio-opt" onclick="selRad(this,'s1')"><input type="radio" name="s1" value="A"><span class="radio-opt-text">A: Figure out how much extra he can set aside each month, then work out what loan that monthly amount can service over the loan tenure</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s1')"><input type="radio" name="s1" value="B"><span class="radio-opt-text">B: Multiply his monthly saving capacity by the number of months in the loan tenure — that total is roughly the loan he can take</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s1')"><input type="radio" name="s1" value="C"><span class="radio-opt-text">C: Ask the bank — they will tell him the maximum loan based on his salary</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s1')"><input type="radio" name="s1" value="D"><span class="radio-opt-text">D: It does not matter — banks always lend whatever the property costs</span></label>
+      </div>
+      <div class="err" id="err-s1">Please select one option</div>
+      <div style="margin-top:1rem;"><label style="font-size:var(--fs-sm);color:var(--text3);">What is your reasoning?</label>
+        <textarea class="sim-ta" id="ta-s1" placeholder="Why did you choose that approach? (min 15 words)" oninput="wc(this,'wc-s1',15)"></textarea>
+        <div class="wc short" id="wc-s1">0 / 15 words minimum</div><div class="err" id="err-ta-s1">Min 20 words</div>
+      </div>
+      <div class="conf-wrap"><div class="conf-label">Confidence? Type 1–10, then fine-tune with slider.</div>
+        <div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s1" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s1','cnum-s1')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s1" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s1','conf-s1')"></div><div class="conf-hint">Type 1–10 first → slider activates</div></div>
+      <div class="lock-notice">⚠ Your answer is locked. You will revisit it in Step 7.</div>
+    </div>
+    <div class="sim-nav"><div></div><div class="step-info">1 of 11</div><button class="btn-next" onclick="v1()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S2: THE NAIVE CALCULATION -->
+<div class="screen" id="s2"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">📝</div><div class="sc-meta"><div class="sc-tag">Step 2 of 11 · The First Calculation</div><div class="sc-title">₹25,600/Month × 240 Months</div></div></div>
+  <div class="sc-body">
+    <div class="prose">
+      <p>Surya sits down with a notebook. He wants a number before he goes property-hunting. He works out what extra money the promotion frees up.</p>
+      <p>Salary increase: ₹87,100 − ₹65,000 = <strong>₹22,100/month</strong>. Plus — living near the office means no more autos, no more wasted lunch money on travel days. He estimates this saves another <strong>₹3,500/month</strong>.</p>
+    </div>
+    <div class="math-box">
+      Extra monthly capacity = ₹22,100 + ₹3,500 = <span class="math-hl">₹25,600/month</span><br><br>
+      Home loans run 20 years = 240 months.<br><br>
+      ₹25,600 × 240 = <span class="math-hl" style="font-size:1.1rem;">₹61,44,000</span>
+    </div>
+    <div class="prose"><p>Surya looks at this number for a while. <em>Sixty-one lakh.</em> That feels close to what a decent flat in the area costs. He starts to believe he can simply take a loan of around ₹60 lakh, because over 20 years his extra ₹25,600 a month will "cover it."</p></div>
+    <div class="decision-block">
+      <div class="decision-label">Decision Point — Step 2 of 11</div>
+      <div class="decision-q">"Surya multiplies his extra monthly capacity (₹25,600) by 240 months and gets ₹61,44,000. He believes this tells him roughly how large a loan he can take. Is this correct?"</div>
+      <div class="radio-list" id="rg-s2">
+        <label class="radio-opt" onclick="selRadCheck(this,'s2','A')"><input type="radio" name="s2" value="A"><span class="radio-opt-text">A: Yes — if he can set aside ₹25,600 every month for 240 months, that total is what he can borrow</span></label>
+        <label class="radio-opt" onclick="selRadCheck(this,'s2','B')"><input type="radio" name="s2" value="B"><span class="radio-opt-text">B: No — ₹25,600/month is his EMI capacity, not the loan amount. A loan of ₹61.44L would need a much larger EMI than ₹25,600, because of interest.</span></label>
+        <label class="radio-opt" onclick="selRadCheck(this,'s2','C')"><input type="radio" name="s2" value="C"><span class="radio-opt-text">C: No — banks never allow loans calculated this way regardless of the math</span></label>
+        <label class="radio-opt" onclick="selRadCheck(this,'s2','D')"><input type="radio" name="s2" value="D"><span class="radio-opt-text">D: Yes, but only if the interest rate is 0%</span></label>
+      </div>
+      <div class="err" id="err-s2">Select one</div>
+      <div id="rev-s2" class="reveal-box">Correct. ₹25,600/month is what Surya can <em>pay</em> each month — it is a candidate EMI, not a loan amount. ₹25,600 × 240 simply adds up nominal payments with no discounting. It ignores that a rupee paid in month 240 is worth far less today than a rupee paid in month 1. This is the same Simple Sum Fallacy from Story 1 — but now applied to a loan instead of a savings goal. <strong>Remember this number — ₹25,600/month. You will need it again soon.</strong></div>
+      <div style="margin-top:1rem;"><label style="font-size:var(--fs-sm);color:var(--text3);">Explain in your own words why simply multiplying monthly capacity by months does not give the loan amount.</label>
+        <textarea class="sim-ta" id="ta-s2" placeholder="What is wrong with treating ₹25,600 × 240 as the loan size? (min 15 words)" oninput="wc(this,'wc-s2',15)"></textarea>
+        <div class="wc short" id="wc-s2">0 / 15 words minimum</div><div class="err" id="err-ta-s2">Min 25 words</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s2" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s2','cnum-s2')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s2" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s2','conf-s2')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s1')">← Back</button><div class="step-info">2 of 11</div><button class="btn-next" onclick="v2()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S3: A DIFFERENT KIND OF PROBLEM -->
+<div class="screen" id="s3"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">🤔</div><div class="sc-meta"><div class="sc-tag">Step 3 of 11 · Priya's Surprise</div><div class="sc-title">She Had Been Saving</div></div></div>
+  <div class="sc-body">
+    <div class="prose">
+      <p>Three weekends of searching. Six properties visited. Two ruled out for water supply problems. One for a disputed common area. The fourth weekend, they visit <strong>Prashanti Heights</strong> in Tellapur — 2BHK, third floor, east-facing, a small park visible from the bedroom window.</p>
+      <p>They stand in the empty flat for eleven minutes without speaking very much. On the drive back, Priya says: <em>"The park is the right size."</em> Surya knows this is how she says yes.</p>
+      <p>Asking price: ₹71,50,000. After negotiation: <strong>₹70,00,000</strong>. The bank requires a 20% down payment: <strong>₹14,00,000</strong>.</p>
+      <p>Surya has been saving but not systematically — about ₹6–7 lakh available. The gap to ₹14 lakh feels significant. He says, quietly: <em>"We might need another year or two to build the down payment."</em></p>
+      <p>Priya is quiet for a moment. Then she opens a different app on her phone and turns the screen toward him.</p>
+    </div>
+    <div class="dialogue"><div class="dialogue-text">"I have been saving ₹12,000 every month from my salary for four years. I never mentioned it. I did not want to talk about money every month. I just wanted it to be there when we needed it."</div><div class="dialogue-who">— Priya</div></div>
+    <div style="background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:1.25rem 1.5rem;margin:1.25rem 0;font-family:'Fira Code',monospace;font-size:var(--fs-sm);">
+      <div style="color:var(--text3);font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.65rem;">Priya's RD Account — 4 Years</div>
+      Monthly deposit: ₹12,000 × 48 months = ₹5,76,000 principal<br>
+      RD interest earned (≈8% p.a.): ~₹1,06,000<br>
+      <div style="border-top:1px solid var(--border);margin-top:0.65rem;padding-top:0.65rem;color:var(--gold);font-weight:600;">Balance: ₹7,82,000</div>
+    </div>
+    <div class="prose"><p>Together — Surya's savings and Priya's RD — they have <strong>₹14,20,000</strong>, just enough for the down payment. The flat is possible because of what Priya built quietly, alone, without being asked.</p>
+    <p>The remaining <strong>₹56,00,000</strong> needs to come from a loan. Surya sits with this number and suddenly remembers his Step 2 calculation — ₹25,600/month, multiplied out to ₹61.44L. That number was never the loan amount. It was the EMI capacity he has. The actual loan he now needs — ₹56,00,000 — is a separate figure entirely, set by the price of the flat, not by his arithmetic.</p></div>
+    <div class="decision-block">
+      <div class="decision-label">Naming the Problem — Step 3 of 11</div>
+      <div class="decision-q">"In Story 1: Surya chose a monthly deposit, and the unknown was the future lump sum it would grow into. Now, in front of him, is a lump sum of ₹56,00,000 — known today, needed as a loan. How is this situation different from Story 1's?"</div>
+      <div class="radio-list" id="rg-s3">
+        <label class="radio-opt" onclick="selRad(this,'s3')"><input type="radio" name="s3" value="A"><span class="radio-opt-text">A: It's identical — equal payments are equal payments regardless of direction</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s3')"><input type="radio" name="s3" value="B"><span class="radio-opt-text">B: The lump sum is now known today (₹56L), and the unknown is the equal monthly payment — the opposite direction of Story 1, where the monthly deposit was chosen and the future lump sum was unknown</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s3')"><input type="radio" name="s3" value="C"><span class="radio-opt-text">C: Loans don't involve compounding, so this is a completely separate topic</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s3')"><input type="radio" name="s3" value="D"><span class="radio-opt-text">D: This problem cannot be solved with the same tools — banks use a secret formula</span></label>
+      </div>
+      <div class="err" id="err-s3">Select one</div>
+      <div style="margin-top:1rem;"><textarea class="sim-ta" id="ta-s3" placeholder="What exactly is known and unknown here, compared to Story 1? (min 15 words)" oninput="wc(this,'wc-s3',15)"></textarea>
+        <div class="wc short" id="wc-s3">0 / 15 words minimum</div><div class="err" id="err-ta-s3">Min 25 words</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s3" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s3','cnum-s3')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s3" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s3','conf-s3')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s2')">← Back</button><div class="step-info">3 of 11</div><button class="btn-next" onclick="v3()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S4: PAPER RUNS OUT -->
+<div class="screen" id="s4"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">😓</div><div class="sc-meta"><div class="sc-tag">Step 4 of 11 · Paper Runs Out</div><div class="sc-title">240 Payments. Let's Begin.</div></div></div>
+  <div class="sc-body">
+    <div class="prose">
+      <p>Surya decides to check his own number. He has ₹25,600/month of extra capacity from Step 2. Before worrying about anything else, he wants to know: if he pays exactly ₹25,600 every month for 240 months, does that actually cover a ₹56,00,000 loan? He decides to test it the way he discounted single future amounts in Book 3 — by finding what each future EMI is worth today, and adding them up.</p>
+      <p>Monthly rate: 8.5% ÷ 12 = <strong>0.7083% per month</strong> = 0.007083.</p>
+      <p>He starts discounting each monthly payment back to today, one at a time.</p>
+    </div>
+    <div class="math-box" style="font-size:0.82rem;line-height:2;">
+      Month 1: ₹25,600 ÷ (1.007083)¹ = <span class="math-hl">₹25,420</span><br>
+      Month 2: ₹25,600 ÷ (1.007083)² = <span style="color:var(--text4);">you calculate →</span>
+    </div>
+    <div class="act-block" id="calc-block">
+      <div class="act-label" id="batch-label">Batch 1 — Discount Months 2 to 6</div>
+      <div class="act-q">Use your calculator. Compute ₹25,600 ÷ (1.007083)ⁿ for each n. Enter each result (round to nearest ₹1).</div>
+      <div id="calc-rows"></div>
+      <div class="err" id="err-calc">Enter all values first</div>
+      <div class="err" id="err-calc-wrong">One or more values are incorrect (tolerance ±₹15). Check and retry.</div>
+      <div id="continue-prompt" style="display:none;margin-top:1.25rem;">
+        <div style="font-family:'Lora',serif;font-style:italic;font-size:0.95rem;color:var(--text);margin-bottom:0.75rem;" id="continue-msg"></div>
+        <div class="continue-btns" id="continue-btns"></div>
+      </div>
+      <div style="margin-top:1rem;"><button class="btn-next" style="font-size:var(--fs-sm);padding:0.55rem 1.35rem;" onclick="checkBatch()">Check My Answers</button></div>
+    </div>
+    <div id="s4-final" style="display:none;">
+      <div class="callout rust"><strong>The method works — but cannot scale.</strong><br><br>You have discounted a handful of the 240 monthly payments. Each one requires a separate calculation against a different power of (1.007083). Then all 240 must be added. The single-cash-flow discounting tool from Book 3 is mathematically correct here — but completely impractical for 240 payments.</div>
+      <div class="decision-block">
+        <div class="decision-label">Reflection — Step 4 of 11</div>
+        <div class="decision-q">"Looking at the values you just calculated — each one slightly smaller than the last — do you think ₹25,600/month, discounted over all 240 months, will add up to ₹56,00,000? And why does discounting payment-by-payment collapse here, the same way row-by-row calculation collapsed in Story 1?"</div>
+        <textarea class="sim-ta" id="ta-s4" placeholder="Will 25,600/month reach 56 lakh? Is the problem the calculation itself or the number of them? (min 15 words)" oninput="wc(this,'wc-s4',15)"></textarea>
+        <div class="wc short" id="wc-s4">0 / 15 words minimum</div><div class="err" id="err-ta-s4">Min 25 words</div>
+        <div class="conf-wrap"><div class="conf-label">Confidence you could finish all 240 by hand? Type 1–10.</div>
+          <div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s4" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s4','cnum-s4')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s4" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s4','conf-s4')"></div><div class="conf-hint">Type 1–10 first → slider activates</div></div>
+      </div>
+      <div class="sim-nav"><button class="btn-back" onclick="goS('s3')">← Back</button><div class="step-info">4 of 11</div><button class="btn-next" onclick="v4()">Continue →</button></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- S5: THE PATTERN -->
+<div class="screen" id="s5"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">🔎</div><div class="sc-meta"><div class="sc-tag">Step 5 of 11 · The Pattern</div><div class="sc-title">Shrinking by the Same Ratio</div></div></div>
+  <div class="sc-body">
+    <div class="prose"><p>Surya looks at the discounted values he calculated. They shrink — each one a little smaller than the last.</p></div>
+    <div class="math-box" style="font-size:0.82rem;line-height:2.1;">
+      ₹25,600 ÷ (1.007083)¹ = ₹25,420<br>
+      ₹25,600 ÷ (1.007083)² = ₹25,241<br>
+      ₹25,600 ÷ (1.007083)³ = ₹25,064<br>
+      ₹25,600 ÷ (1.007083)⁴ = ₹24,887<br>
+      <span style="color:var(--text4);">⋮</span><br>
+      ₹25,600 ÷ (1.007083)²⁴⁰ = ?<br><br>
+      <span style="color:var(--text3);">Each value = previous value ÷ 1.007083. The ratio is constant.</span>
+    </div>
+    <div class="act-block">
+      <div class="act-label">Activity — Identify the Pattern</div>
+      <div class="act-q">Each discounted value is the previous one divided by the same fixed number. What kind of sequence is this — and does it remind you of Story 1?</div>
+      <div class="radio-list" id="rg-s5">
+        <label class="radio-opt" onclick="selRad(this,'s5')"><input type="radio" name="s5" value="A"><span class="radio-opt-text">A: Arithmetic — the EMI is the same fixed amount each month</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s5')"><input type="radio" name="s5" value="B"><span class="radio-opt-text">B: Geometric — same as Story 1's deposits, except shrinking instead of growing, because we are dividing instead of multiplying by (1+r)</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s5')"><input type="radio" name="s5" value="C"><span class="radio-opt-text">C: Exponential decay unrelated to Story 1's pattern</span></label>
+        <label class="radio-opt" onclick="selRad(this,'s5')"><input type="radio" name="s5" value="D"><span class="radio-opt-text">D: Random — each value declines independently</span></label>
+      </div>
+      <div class="err" id="err-s5">Select one</div>
+      <div style="margin-top:1rem;"><textarea class="sim-ta" id="ta-s5" placeholder="How is this geometric series the same kind of structure as Story 1's, and how is it different? (min 15 words)" oninput="wc(this,'wc-s5',15)"></textarea>
+        <div class="wc short" id="wc-s5">0 / 15 words minimum</div><div class="err" id="err-ta-s5">Min 20 words</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s5" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s5','cnum-s5')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s5" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s5','conf-s5')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s4')">← Back</button><div class="step-info">5 of 11</div><button class="btn-next" onclick="v5()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S6: BUILD THE FORMULA -->
+<div class="screen" id="s6"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon teal">∑</div><div class="sc-meta"><div class="sc-tag teal">Step 6 of 11 · Build the Formula</div><div class="sc-title">Derive It Step by Step</div></div></div>
+  <div class="sc-body">
+    <div class="prose"><p>Let A = the EMI, r = 0.007083, n = 240. The present value PV is all 240 discounted payments added together.</p></div>
+    <div class="deriv-step"><div class="deriv-step-num">Step A — Write Out the Series</div>
+      <div class="math-box" style="margin:0.5rem 0;font-size:0.8rem;">PV = A/(1+r)¹ + A/(1+r)² + A/(1+r)³ + … + A/(1+r)²⁴⁰</div>
+      <div class="act-block" style="margin:0.75rem 0;"><div class="act-label">Activity A</div><div class="act-q">Factor out the common element A. What does the bracket contain?</div>
+        <div class="radio-list" id="rg-s6a">
+          <label class="radio-opt" onclick="selRadCheck(this,'s6a','A')"><input type="radio" name="s6a" value="A"><span class="radio-opt-text">A ÷ [1 + r + r² + … + r²⁴⁰]</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6a','B')"><input type="radio" name="s6a" value="B"><span class="radio-opt-text">A × [(1+r)¹ + (1+r)² + … + (1+r)²⁴⁰]</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6a','C')"><input type="radio" name="s6a" value="C"><span class="radio-opt-text">A × [1/(1+r)¹ + 1/(1+r)² + … + 1/(1+r)²⁴⁰]</span></label>
+        </div><div class="err" id="err-s6a">Select one</div>
+        <div id="rev-s6a" class="reveal-box">✓ PV = A × [1/(1+r)¹ + 1/(1+r)² + … + 1/(1+r)²⁴⁰]</div>
+      </div>
+    </div>
+    <div class="deriv-step"><div class="deriv-step-num">Step B — Multiply Both Sides by (1+r)</div>
+      <div class="act-block" style="margin:0.75rem 0;"><div class="act-label">Activity B</div><div class="act-q">When you multiply the bracket by (1+r), every power shifts down by one. What does the bracket become?</div>
+        <div class="radio-list" id="rg-s6b">
+          <label class="radio-opt" onclick="selRadCheck(this,'s6b','A')"><input type="radio" name="s6b" value="A"><span class="radio-opt-text">[1/(1+r)¹ + … + 1/(1+r)²⁴⁰] — unchanged</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6b','B')"><input type="radio" name="s6b" value="B"><span class="radio-opt-text">[1/(1+r)² + … + 1/(1+r)²⁴¹] — shifted up by 1</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6b','C')"><input type="radio" name="s6b" value="C"><span class="radio-opt-text">[1/(1+r)⁰ + 1/(1+r)¹ + … + 1/(1+r)²³⁹] — shifted down by 1</span></label>
+        </div><div class="err" id="err-s6b">Select one</div>
+        <div id="rev-s6b" class="reveal-box">✓ PV(1+r) = A × [1/(1+r)⁰ + 1/(1+r)¹ + … + 1/(1+r)²³⁹]</div>
+      </div>
+    </div>
+    <div class="deriv-step"><div class="deriv-step-num">Step C — Subtract: PV(1+r) − PV</div>
+      <div class="cancel-row">PV(1+r) − PV = A[<span class="term kept">1/(1+r)⁰</span> + <span class="term cancelled">middle terms</span>] − A[<span class="term cancelled">middle terms</span> + <span class="term kept">1/(1+r)²⁴⁰</span>]</div>
+      <div class="act-block" style="margin:0.75rem 0;"><div class="act-label">Activity C</div><div class="act-q">After subtracting, PV × r = A × [?]. What fills the bracket? (Remember: 1/(1+r)⁰ = 1)</div>
+        <div class="radio-list" id="rg-s6c">
+          <label class="radio-opt" onclick="selRadCheck(this,'s6c','A')"><input type="radio" name="s6c" value="A"><span class="radio-opt-text">(1+r)²⁴⁰ − 1</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6c','B')"><input type="radio" name="s6c" value="B"><span class="radio-opt-text">1 − 1/(1+r)²⁴⁰, written as [1 − (1+r)⁻²⁴⁰]</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6c','C')"><input type="radio" name="s6c" value="C"><span class="radio-opt-text">1 + 1/(1+r)²⁴⁰</span></label>
+        </div><div class="err" id="err-s6c">Select one</div>
+        <div id="rev-s6c" class="reveal-box">✓ PV × r = A × [1 − (1+r)⁻²⁴⁰]</div>
+      </div>
+    </div>
+    <div class="deriv-step"><div class="deriv-step-num">Step D — Isolate PV</div>
+      <div class="act-block" style="margin:0.75rem 0;"><div class="act-label">Activity D</div><div class="act-q">Divide both sides by r. PV = ?</div>
+        <div class="radio-list" id="rg-s6d">
+          <label class="radio-opt" onclick="selRadCheck(this,'s6d','A')"><input type="radio" name="s6d" value="A"><span class="radio-opt-text">PV = A / [r − (1+r)⁻²⁴⁰]</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6d','B')"><input type="radio" name="s6d" value="B"><span class="radio-opt-text">PV = A × [1 − (1+r)⁻²⁴⁰] / r</span></label>
+          <label class="radio-opt" onclick="selRadCheck(this,'s6d','C')"><input type="radio" name="s6d" value="C"><span class="radio-opt-text">PV = A × r × [1 − (1+r)⁻²⁴⁰]</span></label>
+        </div><div class="err" id="err-s6d">Select one</div>
+      </div>
+    </div>
+    <div id="rev-s6-final" style="display:none;margin-top:1rem;">
+      <div class="formula-reveal">
+        <div class="formula-eyebrow">Present Value of an Annuity — Derived</div>
+        <div class="formula-main">PV = A × [1 − (1+r)⁻ⁿ] / r</div>
+        <div class="formula-sub">[1 − (1+r)⁻ⁿ] / r is called <strong>PVIFA(r, n)</strong><br>You derived this — the mirror image of Story 1's FVIFA, summed in the opposite direction.</div>
+      </div>
+      <div style="margin-top:1rem;"><label style="font-size:var(--fs-sm);color:var(--text3);">In your own words — why does this multiply-and-subtract trick work here, the same way it worked in Story 1?</label>
+        <textarea class="sim-ta" id="ta-s6" placeholder="What survives after subtraction here, and how is that similar to or different from Story 1's derivation? (min 15 words)" oninput="wc(this,'wc-s6',15)"></textarea>
+        <div class="wc short" id="wc-s6">0 / 15 words minimum</div><div class="err" id="err-ta-s6">Min 25 words</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s6" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s6','cnum-s6')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s6" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s6','conf-s6')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s5')">← Back</button><div class="step-info">6 of 11</div><button class="btn-next" onclick="v6()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S7: APPLY IT YOURSELF -->
+<div class="screen" id="s7"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">⚡</div><div class="sc-meta"><div class="sc-tag">Step 7 of 11 · Apply It Yourself</div><div class="sc-title">Does ₹25,600/Month Cover the Loan?</div></div></div>
+  <div class="sc-body">
+    <div class="act-block"><div class="act-label">Activity A — Identify the Variables</div>
+      <div class="act-q"><strong>PV = A × [1 − (1+r)⁻ⁿ] / r</strong>. Match each symbol to Surya's situation:</div>
+      <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;">
+        <span style="font-family:'Fira Code',monospace;color:var(--gold);font-weight:600;min-width:60px;">A =</span>
+        <select class="match-val-sel" id="mv-A" style="background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.7rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text);"><option value="">…</option><option>₹25,600 (his capacity)</option><option>0.007083</option><option>240</option><option>₹56,00,000</option></select>
+      </div>
+      <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;">
+        <span style="font-family:'Fira Code',monospace;color:var(--gold);font-weight:600;min-width:60px;">r =</span>
+        <select class="match-val-sel" id="mv-r" style="background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.7rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text);"><option value="">…</option><option>₹25,600 (his capacity)</option><option>0.007083</option><option>240</option><option>₹56,00,000</option></select>
+      </div>
+      <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;">
+        <span style="font-family:'Fira Code',monospace;color:var(--gold);font-weight:600;min-width:60px;">n =</span>
+        <select class="match-val-sel" id="mv-n" style="background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.7rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text);"><option value="">…</option><option>₹25,600 (his capacity)</option><option>0.007083</option><option>240</option><option>₹56,00,000</option></select>
+      </div>
+      <div class="err" id="err-s7a">Complete all matches correctly</div>
+      <div id="rev-s7a" class="reveal-box">✓ A=₹25,600, r=0.007083, n=240. Now test whether his own capacity, discounted over the full 240 months, actually reaches the loan amount.</div>
+    </div>
+    <div class="act-block" style="margin-top:1rem;"><div class="act-label">Activity B — Calculate PV (use your calculator)</div>
+      <div class="act-q">Step 1: (1.007083)⁻²⁴⁰ = ?<br>Step 2: PVIFA = [1 − Step1] / 0.007083<br>Step 3: PV = ₹25,600 × PVIFA</div>
+      <div style="margin-bottom:0.75rem;">
+        <label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">STEP 1: (1.007083)⁻²⁴⁰ =</label>
+        <input class="num-inp" type="number" id="inp-s7-pow" placeholder="compute and enter" step="0.0001" oninput="chkS7(1)">
+        <span style="font-size:var(--fs-xs);" id="fb-s7-1"></span>
+      </div>
+      <div style="margin-bottom:0.75rem;display:none;" id="s7w2">
+        <label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">STEP 2: PVIFA =</label>
+        <input class="num-inp" type="number" id="inp-s7-pvifa" placeholder="compute and enter" step="0.01" oninput="chkS7(2)">
+        <span style="font-size:var(--fs-xs);" id="fb-s7-2"></span>
+      </div>
+      <div style="margin-bottom:0.75rem;display:none;" id="s7w3">
+        <label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">STEP 3: PV = ₹</label>
+        <input class="num-inp" type="number" id="inp-s7-pv" placeholder="compute and enter" oninput="chkS7(3)">
+        <span style="font-size:var(--fs-xs);" id="fb-s7-3"></span>
+      </div>
+      <div class="err" id="err-s7b">Complete all 3 steps</div>
+    </div>
+    <div id="s7-revisit" style="display:none;margin-top:1.25rem;">
+      <div class="callout amber" id="s7-msg"></div>
+      <div class="decision-block">
+        <div class="decision-label">Revisit Step 4</div>
+        <div class="decision-q">"Your own ₹25,600/month, discounted over the full loan term, falls well short of ₹56,00,000. Surya cannot simply use his own capacity — the loan demands more. What does he need to find instead?"</div>
+        <textarea class="sim-ta" id="ta-s7" placeholder="If his own capacity isn't enough, what number does Surya actually need to find, and how should he go about finding it? (min 15 words)" oninput="wc(this,'wc-s7',15)"></textarea>
+        <div class="wc short" id="wc-s7">0 / 15 words minimum</div><div class="err" id="err-ta-s7">Min 25 words</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s7" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s7','cnum-s7')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s7" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s7','conf-s7')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s6')">← Back</button><div class="step-info">7 of 11</div><button class="btn-next" onclick="v7()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S8: CAPITAL RECOVERY FACTOR -->
+<div class="screen" id="s8"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">🏦</div><div class="sc-meta"><div class="sc-tag">Step 8 of 11 · Capital Recovery</div><div class="sc-title">Flip the Formula. Find the EMI.</div></div></div>
+  <div class="sc-body">
+    <div class="prose"><p>Surya now knows his own ₹25,600/month is not enough — its present value falls far short of ₹56,00,000. But he also knows the loan amount itself, and PVIFA(0.007083, 240) = 115.2308. The actual unknown is not whether his capacity works — it is what EMI the loan requires. He needs to rearrange the formula, exactly the way he flipped FV = A×FVIFA into the Sinking Fund Factor in Story 1.</p></div>
+    <div class="act-block"><div class="act-label">Activity A — What Is Known? What Is Unknown?</div>
+      <div class="act-q">In PV = A × PVIFA(r, n), mark each as KNOWN or UNKNOWN — A here is no longer ₹25,600, but the EMI the loan actually requires:</div>
+      <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;"><span style="font-family:'Fira Code',monospace;color:var(--text2);min-width:160px;">PV — loan amount</span><select class="match-val-sel" id="ku-pv" onchange="checkKU()" style="background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.7rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text);"><option value="">…</option><option>KNOWN</option><option>UNKNOWN</option></select></div>
+      <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;"><span style="font-family:'Fira Code',monospace;color:var(--text2);min-width:160px;">PVIFA — from formula</span><select class="match-val-sel" id="ku-pvifa" onchange="checkKU()" style="background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.7rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text);"><option value="">…</option><option>KNOWN</option><option>UNKNOWN</option></select></div>
+      <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;"><span style="font-family:'Fira Code',monospace;color:var(--text2);min-width:160px;">A — the EMI</span><select class="match-val-sel" id="ku-a" onchange="checkKU()" style="background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.7rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text);"><option value="">…</option><option>KNOWN</option><option>UNKNOWN</option></select></div>
+      <div class="err" id="err-s8a">Complete all selections</div>
+      <div id="rev-s8a" class="reveal-box">✓ A is the only unknown.</div>
+    </div>
+    <div class="deriv-step" id="crf-derivation" style="display:none;">
+      <div class="deriv-step-num">Deriving CRF from PVIFA</div>
+      <div class="math-box" style="margin:0.5rem 0;font-size:0.85rem;line-height:2.3;">
+        Start: PV = A × PVIFA(r, n)<br>
+        Divide both sides by PVIFA: <span class="math-hl">A = PV ÷ PVIFA</span><br>
+        Since PVIFA = [1 − (1+r)⁻ⁿ] / r, dividing by it means multiplying by its reciprocal:<br>
+        A = PV × <span class="math-hl">[r / (1 − (1+r)⁻ⁿ)]</span><br>
+        <div style="border-top:1px solid var(--gold-dim);margin-top:0.6rem;padding-top:0.6rem;">
+        The bracketed expression <strong>r / (1 − (1+r)⁻ⁿ)</strong> is named the <strong>Capital Recovery Factor (CRF)</strong>.<br>
+        Since A = PV × CRF and A = PV ÷ PVIFA, it follows that <span class="math-hl">CRF = 1 / PVIFA</span> — exactly the same reciprocal relationship as SFF = 1/FVIFA in Story 1.
+        </div>
+      </div>
+    </div>
+    <div class="act-block" style="margin-top:1rem;"><div class="act-label">Activity B — Calculate CRF and the Actual EMI</div>
+      <div class="act-q">Now plug in numbers. CRF = 0.007083 / [1 − 0.183782] = 0.007083 / 0.816218 = ?<br>Then: EMI = ₹56,00,000 × CRF</div>
+      <div style="margin-bottom:0.75rem;">
+        <label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">CRF = 0.007083 / 0.816218 =</label>
+        <input class="num-inp" type="number" id="inp-s8-crf" placeholder="compute and enter" step="0.000001" oninput="chkS8('crf')">
+        <span style="font-size:var(--fs-xs);" id="fb-s8-crf"></span>
+      </div>
+      <div style="margin-bottom:0.75rem;display:none;" id="s8w2">
+        <label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">EMI = ₹56,00,000 × CRF = ₹</label>
+        <input class="num-inp" type="number" id="inp-s8-emi" placeholder="compute and enter" oninput="chkS8('emi')">
+        <span style="font-size:var(--fs-xs);" id="fb-s8-emi"></span>
+      </div>
+      <div class="err" id="err-s8b">Complete both calculations</div>
+    </div>
+    <div id="s8-reveal" style="display:none;margin-top:1rem;">
+      <div class="callout green" id="s8-emi-msg"></div>
+    </div>
+    <div id="s8-priya-block" style="display:none;margin-top:1.25rem;">
+      <div class="prose"><p>Surya sits with this number. ₹48,598/month is nearly double what he had calculated as his own free capacity. For a moment, the flat feels out of reach again.</p></div>
+      <div class="dialogue"><div class="dialogue-text">"I can put in some of my salary too — not just the down payment. Between the two of us, we are not far off. We don't have to do this alone, Surya."</div><div class="dialogue-who">— Priya</div></div>
+    </div>
+    <div style="margin-top:1rem;"><label style="font-size:var(--fs-sm);color:var(--text3);">What is the relationship between CRF and PVIFA, and how does it mirror SFF and FVIFA from Story 1?</label>
+      <textarea class="sim-ta" id="ta-s8" placeholder="How is CRF the mirror of SFF? What question does each one answer? (min 15 words)" oninput="wc(this,'wc-s8',15)"></textarea>
+      <div class="wc short" id="wc-s8">0 / 15 words minimum</div><div class="err" id="err-ta-s8">Min 20 words</div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s8" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s8','cnum-s8')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s8" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s8','conf-s8')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s7')">← Back</button><div class="step-info">8 of 11</div><button class="btn-next" onclick="v8()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S9: PADMANABHA RAO -->
+<div class="screen" id="s9"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon teal">👴</div><div class="sc-meta"><div class="sc-tag teal">Step 9 of 11 · Padmanabha Rao</div><div class="sc-title">A Second Offer Arrives</div></div></div>
+  <div class="sc-body">
+    <div class="prose">
+      <p>Surya now has his answer: SBI's EMI is <strong>₹48,598/month</strong> for 240 months. He understands exactly where that number comes from.</p>
+      <p>That same week, his father calls — an old friend, <strong>Padmanabha Rao</strong>, might be able to help. Padmanabha Rao is 64, retired after 32 years teaching commerce at a government degree college in Nalgonda. He arrives on a Sunday with a steel tiffin of boondi laddus and reads the SBI sanction letter like a man who has taught interest rate calculations for three decades.</p>
+    </div>
+    <div class="dialogue"><div class="dialogue-text">"I can give you the same amount. Same rate. Same number of years. I will not charge you more than the bank. But I will need the first instalment on the day I transfer the money to you. Not one month later. You have the money — the obligation begins."</div><div class="dialogue-who">— Padmanabha Rao</div></div>
+    <div class="tl-visual">
+      <div style="font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;">Month 1's Payment — When Is It Made?</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:1.5rem;">Both timelines run Month 0 (disbursal) → Month 240. Same total length. The difference is when the first payment is made.</div>
+      <div style="margin-bottom:1.75rem;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text3);margin-bottom:0.5rem;">SBI — ORDINARY ANNUITY — first EMI at END of Month 1</div>
+        <div style="display:flex;align-items:center;min-width:480px;">
+          <div style="width:80px;flex-shrink:0;display:flex;justify-content:center;"><div style="width:10px;height:10px;border-radius:50%;background:var(--border2);"></div></div>
+          <div style="flex:0 0 15%;position:relative;height:24px;"><div style="position:absolute;top:50%;left:0;right:0;height:2px;background:var(--border2);transform:translateY(-50%);"></div><div style="position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-family:'Fira Code',monospace;font-size:0.52rem;color:var(--text4);">money received, no payment yet</div></div>
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;"><div style="font-family:'Fira Code',monospace;font-size:0.52rem;color:var(--text3);margin-bottom:3px;">1st EMI ↓</div><div style="width:13px;height:13px;border-radius:50%;background:var(--text3);"></div></div>
+          <div style="flex:1;position:relative;height:36px;"><div style="position:absolute;top:50%;left:0;right:0;height:2px;background:var(--text3);transform:translateY(-50%);"></div><div style="position:absolute;top:2px;left:0;right:0;text-align:center;font-family:'Fira Code',monospace;font-size:0.58rem;color:var(--text3);">239 more EMIs follow</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--teal2);margin-bottom:0.5rem;">PADMANABHA RAO — ANNUITY DUE — first EMI at START (disbursal day)</div>
+        <div style="display:flex;align-items:center;min-width:480px;">
+          <div style="width:80px;flex-shrink:0;display:flex;justify-content:center;"><div style="width:10px;height:10px;border-radius:50%;background:var(--border2);"></div></div>
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;margin-left:-5px;"><div style="font-family:'Fira Code',monospace;font-size:0.52rem;color:var(--teal2);margin-bottom:3px;">1st EMI ↓</div><div style="width:13px;height:13px;border-radius:50%;background:var(--teal2);box-shadow:0 0 8px rgba(77,184,166,0.5);"></div></div>
+          <div style="flex:1;position:relative;height:36px;"><div style="position:absolute;top:50%;left:0;right:0;height:2px;background:var(--teal2);transform:translateY(-50%);"></div><div style="position:absolute;top:2px;left:0;right:0;text-align:center;font-family:'Fira Code',monospace;font-size:0.58rem;color:var(--teal2);">239 more EMIs follow — but the outstanding balance starts shrinking immediately</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="act-block"><div class="act-label">Activity — Derive PV(Due)</div>
+      <div class="act-q">Padmanabha Rao receives his first EMI one period earlier than SBI. If PV(ordinary) is the present value with the first payment one period away, what is PV(due)?</div>
+      <div class="radio-list" id="rg-s9">
+        <label class="radio-opt" onclick="selRadCheck(this,'s9','B')"><input type="radio" name="s9" value="A"><span class="radio-opt-text">PV(due) = PV(ordinary) − one payment, since one fewer period of discounting applies</span></label>
+        <label class="radio-opt" onclick="selRadCheck(this,'s9','B')"><input type="radio" name="s9" value="B"><span class="radio-opt-text">PV(due) = PV(ordinary) × (1+r) — every payment is discounted one period less, so the whole stream is worth more today</span></label>
+        <label class="radio-opt" onclick="selRadCheck(this,'s9','B')"><input type="radio" name="s9" value="C"><span class="radio-opt-text">PV(due) = PV(ordinary) ÷ (1+r)</span></label>
+      </div>
+      <div class="err" id="err-s9">Select one</div>
+      <div id="rev-s9" class="reveal-box">✓ PV(due) = PV(ordinary) × (1+r). Since Padmanabha Rao receives every payment one period sooner, each payment is discounted one period less — making the whole stream worth more today for the same EMI. This means for the <em>same loan amount</em>, the required EMI is slightly <em>lower</em> under annuity due.</div>
+    </div>
+    <div class="act-block" style="margin-top:1rem;" id="s9-calc"><div class="act-label">Activity B — Calculate Padmanabha Rao's EMI</div>
+      <div class="act-q">EMI(due) = EMI(ordinary) ÷ (1+r) = ₹48,598 ÷ 1.007083 = ?</div>
+      <input class="num-inp" type="number" id="inp-s9-due" placeholder="compute and enter" oninput="chkS9due()">
+      <span style="font-size:var(--fs-xs);" id="fb-s9-due"></span>
+      <div class="err" id="err-s9-calc">Calculate Padmanabha Rao's EMI</div>
+    </div>
+    <div id="s9-reveal2" style="display:none;margin-top:1rem;">
+      <div class="callout teal" id="s9-diff-msg"></div>
+      <div class="act-block" style="margin-top:1rem;" id="s9-total-block"><div class="act-label">Activity C — How Much Does Timing Save, Over the Full Loan?</div>
+        <div class="act-q">You now know both EMIs. Calculate the monthly saving, then the total saving over all 240 months.</div>
+        <div style="margin-bottom:0.7rem;"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Monthly saving = EMI(ordinary) − EMI(due) = ₹</label>
+          <input class="num-inp" type="number" id="inp-s9-monthly-save" placeholder="compute and enter" oninput="chkS9total('monthly')">
+          <span style="font-size:var(--fs-xs);" id="fb-s9-monthly-save"></span></div>
+        <div style="margin-bottom:0.7rem;display:none;" id="s9-total-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Total saving over 240 months = ₹</label>
+          <input class="num-inp" type="number" id="inp-s9-total-save" placeholder="compute and enter" oninput="chkS9total('total')">
+          <span style="font-size:var(--fs-xs);" id="fb-s9-total-save"></span></div>
+        <div class="err" id="err-s9-total">Complete both calculations</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s9" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s9','cnum-s9')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s9" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s9','conf-s9')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s8')">← Back</button><div class="step-info">9 of 11</div><button class="btn-next" onclick="v9()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S10: BUILD THE SCHEDULE -->
+<div class="screen" id="s10"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon">😶</div><div class="sc-meta"><div class="sc-tag">Step 10 of 11 · The Bank Screen</div><div class="sc-title">Six Months Later, Sunday Morning</div></div></div>
+  <div class="sc-body">
+    <div class="prose">
+      <p>Surya chooses SBI in the end — documentation and tax benefits matter to him. Six months pass. Nishi has started at a new school 800 metres from their door. Surya's commute is now 22 minutes by car.</p>
+      <p>On a Sunday morning, he opens the SBI YONO app to check something routine, and navigates to his home loan account.</p>
+    </div>
+    <div class="bank-screen">
+      <div class="bank-header"><div class="bank-logo">SBI</div><div><div style="font-size:0.6rem;color:#4ab84a;font-weight:600;">State Bank of India</div><div class="bank-url">onlinesbi.sbi.co.in › home-loan-account</div></div></div>
+      <div class="bank-title">Home Loan Account Summary</div>
+      <div class="bank-row"><span class="bank-key">Loan Sanctioned</span><span class="bank-val">₹56,00,000</span></div>
+      <div class="bank-row"><span class="bank-key">EMI Amount</span><span class="bank-val">₹48,598</span></div>
+      <div class="bank-row"><span class="bank-key">EMIs Paid</span><span class="bank-val">6</span></div>
+      <div class="bank-row"><span class="bank-key">Total EMI Paid</span><span class="bank-val">₹2,91,589</span></div>
+      <div style="height:1px;background:#1a4a1a;margin:0.5rem 0;"></div>
+      <div class="bank-row"><span class="bank-key">Principal Repaid</span><span class="bank-val shock">₹54,547</span></div>
+      <div class="bank-row"><span class="bank-key">Interest Paid</span><span class="bank-val shock">₹2,37,042</span></div>
+      <div style="height:1px;background:#1a4a1a;margin:0.5rem 0;"></div>
+      <div class="bank-row"><span class="bank-key">Outstanding Principal</span><span class="bank-val shock">₹55,45,453</span></div>
+    </div>
+    <div class="prose"><p>Surya stares at this screen for a long time. He has paid <strong>₹2,91,589</strong>. His loan has reduced by only <strong>₹54,547</strong>. That is roughly 81 paise of every rupee going to interest, and 19 paise reducing the actual debt.</p>
+    <p>He does not understand why. He decides to build the schedule himself, month by month, to see exactly where the money is going.</p></div>
+    <div class="prose"><p>Every EMI splits into two parts: <strong>interest</strong> (charged on whatever principal is still outstanding) and <strong>principal repayment</strong> (the rest, which reduces what he still owes). Interest = Outstanding Balance × monthly rate (0.007083). Principal Repayment = EMI − Interest. Closing Balance = Opening Balance − Principal Repayment.</p></div>
+    <div class="amort-row-build">
+      <div class="amort-row-build-hdr">Month 1 — Opening Balance ₹56,00,000</div>
+      <div class="math-box" style="margin:0.5rem 0;font-size:0.82rem;">Interest = ₹56,00,000 × 0.007083 = <span class="math-hl">₹39,667</span><br>Principal Repayment = ₹48,598 − ₹39,667 = <span class="math-hl">₹8,931</span><br>Closing Balance = ₹56,00,000 − ₹8,931 = <span class="math-hl">₹55,91,069</span></div>
+    </div>
+    <div class="act-block"><div class="act-label">Activity — Build Month 2 Yourself</div>
+      <div class="act-q">Opening balance for Month 2 = Month 1's closing balance = ₹55,91,069. Calculate Month 2's full split.</div>
+      <div style="margin-bottom:0.7rem;"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Interest = ₹55,91,069 × 0.007083 = ₹</label>
+        <input class="num-inp" type="number" id="inp-m2-int" placeholder="compute and enter" oninput="chkAmort(2,'int')">
+        <span style="font-size:var(--fs-xs);" id="fb-m2-int"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m2-prin-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Principal Repayment = ₹48,598 − Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m2-prin" placeholder="compute and enter" oninput="chkAmort(2,'prin')">
+        <span style="font-size:var(--fs-xs);" id="fb-m2-prin"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m2-close-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Closing Balance = ₹55,91,069 − Principal Repayment = ₹</label>
+        <input class="num-inp" type="number" id="inp-m2-close" placeholder="compute and enter" oninput="chkAmort(2,'close')">
+        <span style="font-size:var(--fs-xs);" id="fb-m2-close"></span></div>
+      <div class="err" id="err-m2">Complete Month 2's interest, principal repayment, and closing balance</div>
+    </div>
+    <div class="act-block" style="display:none;" id="m3-block"><div class="act-label">Activity — Build Month 3 Yourself</div>
+      <div class="act-q" id="m3-q">Opening balance for Month 3 = Month 2's closing balance. Calculate Month 3's full split.</div>
+      <div style="margin-bottom:0.7rem;"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;" id="m3-int-label">Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m3-int" placeholder="compute and enter" oninput="chkAmort(3,'int')">
+        <span style="font-size:var(--fs-xs);" id="fb-m3-int"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m3-prin-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Principal Repayment = ₹48,598 − Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m3-prin" placeholder="compute and enter" oninput="chkAmort(3,'prin')">
+        <span style="font-size:var(--fs-xs);" id="fb-m3-prin"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m3-close-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;" id="m3-close-label">Closing Balance = ₹</label>
+        <input class="num-inp" type="number" id="inp-m3-close" placeholder="compute and enter" oninput="chkAmort(3,'close')">
+        <span style="font-size:var(--fs-xs);" id="fb-m3-close"></span></div>
+      <div class="err" id="err-m3">Complete Month 3's interest, principal repayment, and closing balance</div>
+    </div>
+    <div class="act-block" style="display:none;" id="m4-block"><div class="act-label">Activity — Build Month 4 Yourself</div>
+      <div class="act-q" id="m4-q">Calculate Month 4's full split using the same method.</div>
+      <div style="margin-bottom:0.7rem;"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;" id="m4-int-label">Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m4-int" placeholder="compute and enter" oninput="chkAmort(4,'int')">
+        <span style="font-size:var(--fs-xs);" id="fb-m4-int"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m4-prin-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Principal Repayment = ₹48,598 − Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m4-prin" placeholder="compute and enter" oninput="chkAmort(4,'prin')">
+        <span style="font-size:var(--fs-xs);" id="fb-m4-prin"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m4-close-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;" id="m4-close-label">Closing Balance = ₹</label>
+        <input class="num-inp" type="number" id="inp-m4-close" placeholder="compute and enter" oninput="chkAmort(4,'close')">
+        <span style="font-size:var(--fs-xs);" id="fb-m4-close"></span></div>
+      <div class="err" id="err-m4">Complete Month 4's interest, principal repayment, and closing balance</div>
+    </div>
+    <div class="act-block" style="display:none;" id="m5-block"><div class="act-label">Activity — Build Month 5 Yourself</div>
+      <div class="act-q" id="m5-q">Calculate Month 5's full split using the same method.</div>
+      <div style="margin-bottom:0.7rem;"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;" id="m5-int-label">Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m5-int" placeholder="compute and enter" oninput="chkAmort(5,'int')">
+        <span style="font-size:var(--fs-xs);" id="fb-m5-int"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m5-prin-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;">Principal Repayment = ₹48,598 − Interest = ₹</label>
+        <input class="num-inp" type="number" id="inp-m5-prin" placeholder="compute and enter" oninput="chkAmort(5,'prin')">
+        <span style="font-size:var(--fs-xs);" id="fb-m5-prin"></span></div>
+      <div style="margin-bottom:0.7rem;display:none;" id="m5-close-wrap"><label style="font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;" id="m5-close-label">Closing Balance = ₹</label>
+        <input class="num-inp" type="number" id="inp-m5-close" placeholder="compute and enter" oninput="chkAmort(5,'close')">
+        <span style="font-size:var(--fs-xs);" id="fb-m5-close"></span></div>
+      <div class="err" id="err-m5">Complete Month 5's interest, principal repayment, and closing balance</div>
+    </div>
+    <div id="s10-summary" style="display:none;margin-top:1.25rem;">
+      <div class="table-wrap"><table><thead><tr><th>Month</th><th>Interest</th><th>Principal Repayment</th><th>Closing Balance</th></tr></thead><tbody id="s10-summary-body"></tbody></table></div>
+      <div class="callout amber" style="margin-top:1rem;">Notice: across 5 months, interest barely moved (₹39,667 → ₹39,411) while principal repayment crept up only slightly (₹8,931 → ₹9,187). The outstanding balance is still over ₹55.5 lakh — consistent with what the bank screen showed after 6 months. At this rate, building all 240 months by hand the way you just built 5 would take a very long time.</div>
+      <div class="decision-block">
+        <div class="decision-label">Reflection — Step 10 of 11</div>
+        <div class="decision-q">"You just built 5 months of the amortization schedule by hand, and it matches what Surya saw on the bank screen. Why does interest fall so slowly in the early months? What would have to happen for principal repayment to accelerate?"</div>
+        <textarea class="sim-ta" id="ta-s10" placeholder="Why is the early decline in interest so gradual? What changes about the relationship between interest and principal repayment as the loan ages? (min 15 words)" oninput="wc(this,'wc-s10',15)"></textarea>
+        <div class="wc short" id="wc-s10">0 / 15 words minimum</div><div class="err" id="err-ta-s10">Min 25 words</div>
+      </div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s10" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s10','cnum-s10')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s10" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s10','conf-s10')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s9')">← Back</button><div class="step-info">10 of 11</div><button class="btn-next" onclick="v10()">Continue →</button></div>
+  </div>
+</div></div>
+
+<!-- S11: THE FULL PICTURE -->
+<div class="screen" id="s11"><div class="sc-card">
+  <div class="sc-banner"><div class="sc-icon teal">📊</div><div class="sc-meta"><div class="sc-tag teal">Step 11 of 11 · The Full Picture</div><div class="sc-title">240 Months, Compressed</div></div></div>
+  <div class="sc-body">
+    <div class="prose"><p>Surya calls Tanmoy, his SBI relationship manager, who shares the complete 240-month amortization schedule. The pattern you built by hand for 5 months continues — accelerating — for 20 years.</p></div>
+    <div class="bank-screen">
+      <div class="bank-header"><div class="bank-logo">SBI</div><div><div style="font-size:0.6rem;color:#4ab84a;font-weight:600;">State Bank of India</div><div class="bank-url">onlinesbi.sbi.co.in › amortization-schedule</div></div></div>
+      <div class="bank-title">Full Loan Amortization — Key Months</div>
+      <div class="bank-row"><span class="bank-key">Month 1</span><span class="bank-val shock">Int ₹39,667 · Prin ₹8,931</span></div>
+      <div class="bank-row"><span class="bank-key">Month 6 (today)</span><span class="bank-val shock">Int ₹39,346 · Prin ₹9,252</span></div>
+      <div class="bank-row"><span class="bank-key">Month 12</span><span class="bank-val">Int ₹38,946 · Prin ₹9,653</span></div>
+      <div class="bank-row"><span class="bank-key">Month 60 (Yr 5)</span><span class="bank-val">Int ₹35,053 · Prin ₹13,545</span></div>
+      <div class="bank-row"><span class="bank-key">Month 120 (Yr 10)</span><span class="bank-val">Int ₹27,911 · Prin ₹20,687</span></div>
+      <div class="bank-row"><span class="bank-key">Month 180 (Yr 15)</span><span class="bank-val">Int ₹17,002 · Prin ₹31,596</span></div>
+      <div class="bank-row"><span class="bank-key">Month 240 (Yr 20)</span><span class="bank-val">Int ₹342 · Prin ₹48,256</span></div>
+    </div>
+    <div class="callout rust">At Month 120 — exactly the halfway point in <em>time</em> — Surya still owes ₹39,19,654 of his original ₹56,00,000. He has only repaid 30% of the principal despite being 50% through the loan term. Principal repayment is back-loaded; interest is front-loaded.</div>
+    <div class="math-box">Total paid over 240 months: ₹48,598 × 240 = <span class="math-hl" style="font-size:1.05rem;">₹1,16,63,544</span><br>Loan amount: ₹56,00,000<br>Total interest: <span class="math-hl">₹60,63,544</span><br><br>For every ₹1 borrowed, Surya repays ₹2.08.</div>
+    <div class="decision-block">
+      <div class="decision-label">Closing Reflection — Step 11 of 11</div>
+      <div class="decision-q">"Surya will pay ₹60.6 lakh in interest over 20 years — more than the original loan itself. Looking at the park from the kitchen window, Ira walking to it, Nishi at school 800 metres away — was the loan a good decision?"</div>
+      <textarea class="sim-ta" id="ta-s11" placeholder="Is Surya's home loan a good financial decision given everything you now understand about amortization? A loan does not make something affordable — it makes it possible now, at the cost of time. Is the cost of time worth it here? (min 15 words)" oninput="wc(this,'wc-s11',15)"></textarea>
+      <div class="wc short" id="wc-s11">0 / 15 words minimum</div><div class="err" id="err-ta-s11">Min 30 words</div>
+    </div>
+    <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-s11" min="1" max="5" value="1" disabled oninput="sliderToNum('conf-s11','cnum-s11')"><span class="conf-end">Very Confident</span><input type="number" class="conf-num-inp" id="cnum-s11" min="1" max="5" placeholder="—" oninput="numToSlider('cnum-s11','conf-s11')"></div></div>
+          <div class="sim-nav"><button class="btn-back" onclick="goS('s10')">← Back</button><div class="step-info">11 of 11</div><button class="btn-next" onclick="v11()">See Your Results →</button></div>
+  </div>
+</div></div>
+
+  </div></div>
+
+<div id="results-page">
+  <div class="res-hero"><div class="res-eyebrow">CogniFi · Book 5 · Story 2 Complete</div><div class="res-title">The Flat Near Gachibowli</div><div class="res-student" id="res-student">—</div><div class="score-ring"><div class="score-num" id="res-score">—</div><div class="score-lbl">Score</div></div></div>
+  <div class="res-body">
+    <div class="res-block"><div class="res-block-hdr"><div class="res-block-title">Reasoning Arc</div><span class="badge badge-ok">Captured</span></div><div id="conf-arc"></div></div>
+    <div class="res-block"><div class="res-block-hdr"><div class="res-block-title">Step 2 — Naive EMI×Months Logic</div><span class="badge" id="s2-badge">—</span></div><div id="s2-content"></div></div>
+    <div class="res-block"><div class="res-block-hdr"><div class="res-block-title">PV of Annuity → Capital Recovery</div><span class="badge badge-ok">Reviewed</span></div><div id="pv-content"></div></div>
+    <div class="res-block"><div class="res-block-hdr"><div class="res-block-title">Annuity Due — Padmanabha Rao</div><span class="badge badge-ok">Reviewed</span></div><div id="due-content"></div></div>
+    <div class="res-block"><div class="res-block-hdr"><div class="res-block-title">Reasoning Gaps</div><span class="badge" id="misc-badge">—</span></div><div id="misc-content"></div></div>
+    <div class="closing-insight"><div class="ci-label">Closing Insight</div><div class="ci-text">"A loan does not make something affordable. It makes something possible now, at the cost of time. What the cost of time is worth depends entirely on what you do with the time you buy."</div></div>    <div class="cog-feedback-section">
+      <div class="cog-feedback-title">Quick Feedback</div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">A. How difficult was this simulation?</div>
+        <div class="cog-fb-scale" data-fb="difficulty">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Easy</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Easy</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Moderate</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Difficult</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Very Difficult</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">B. How engaging was the storyline?</div>
+        <div class="cog-fb-scale" data-fb="engagement">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Boring</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Slightly Engaging</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Engaging</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Very Engaging</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Extremely Engaging</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">C. How clearly was the concept explained?</div>
+        <div class="cog-fb-scale" data-fb="conceptClarity">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Unclear</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Unclear</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Neutral</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Clear</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Very Clear</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">D. Additional Comments (optional)</div>
+        <textarea class="cog-fb-comments" id="cog-fb-comments" placeholder="Anything you'd like to share..."></textarea>
+      </div>
+      <button type="button" class="btn-retry" style="margin:0 0 1rem;" onclick="cogSubmitFeedback()">Submit Feedback</button>
+      <div class="cog-fb-submitted" id="cog-fb-submitted-msg">✓ Thank you — your feedback has been recorded.</div>
+    </div>
+
+    <button class="btn-retry" onclick="retryAll()">↺ Start Again</button>
+  </div>
+</div>
+<script>
+let ST={name:'',roll:'',prog:'',year:'',
+  s1:{c:'',t:'',cf:0},s2:{c:'',t:''},s3:{c:'',t:''},
+  s4:{t:'',cf:0},s5:{c:'',t:''},s6:{ca:'',cb:'',cc:'',cd:'',t:''},
+  s7:{pv:0,t:''},s8:{crf:0,emi:0,t:''},s9:{c:'',due:0},
+  s10:{m2i:0,m2p:0,m3i:0,m3p:0,m4i:0,m4p:0,m5i:0,m5p:0,t:''},s11:{t:''}};
+const STEPS=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'],TOT=11;
+const S6_CORRECT={s6a:'C',s6b:'C',s6c:'B',s6d:'B'};
+
+var COG_CONF_LABELS={1:'Very Unsure',2:'Unsure',3:'Neutral',4:'Confident',5:'Very Confident'};
+function numToSlider(n,s){const ni=document.getElementById(n),si=document.getElementById(s);let v=parseInt(ni.value);if(isNaN(v)||v<1)v=1;if(v>5)v=5;ni.value=v;si.value=v;si.disabled=false;}
+function sliderToNum(s,n){document.getElementById(n).value=document.getElementById(s).value;}
+function getConf(id){const v=parseInt(document.getElementById(id)?.value);return isNaN(v)?0:Math.min(5,Math.max(1,v));}
+function isSkipped(el){
+  return !!(el&&el.dataset&&el.dataset.skipped==='true');
+}
+function wc(el,cid,min){
+  if(isSkipped(el)){
+    const d=document.getElementById(cid);
+    if(d){d.textContent='Skipped \u2014 no minimum applies';d.className='wc ok';}
+    return;
+  }
+  const w=el.value.trim().split(/\s+/).filter(x=>x.length>0).length;
+  const d=document.getElementById(cid);
+  d.textContent=w+' / '+min+' words minimum';
+  d.className='wc '+(w>=min?'ok':'short');
+}
+function wcVal(s){return s.trim().split(/\s+/).filter(x=>x.length>0).length;}
+function passesMinWords(el,min){
+  return !!el&&(isSkipped(el)||wcVal(el.value)>=min);
+}
+function showErr(id){const e=document.getElementById(id);if(e){e.classList.add('show');e.scrollIntoView({behavior:'smooth',block:'center'});}}
+function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remove('show');}
+function selRad(el,g){document.querySelectorAll('input[name="'+g+'"]').forEach(r=>r.closest('.radio-opt').classList.remove('sel'));el.classList.add('sel');}
+function checkKU(){
+  const pv=document.getElementById('ku-pv')?.value,pvifa=document.getElementById('ku-pvifa')?.value,a=document.getElementById('ku-a')?.value;
+  const rev=document.getElementById('rev-s8a');
+  const der=document.getElementById('crf-derivation');
+  const allFilled=pv&&pvifa&&a;
+  if(pv==='KNOWN'&&pvifa==='KNOWN'&&a==='UNKNOWN'){
+    if(rev){rev.classList.add('show');rev.classList.remove('wrong-reveal');rev.innerHTML='✓ Correct. A is the only unknown.';}
+    if(der){der.style.display='block';der.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  } else if(allFilled){
+    if(rev){rev.classList.add('show');rev.classList.add('wrong-reveal');rev.innerHTML='✗ Not quite — try again. Think about which value Surya is still trying to find.';}
+    if(der)der.style.display='none';
+  } else {
+    if(rev){rev.classList.remove('show');}
+    if(der)der.style.display='none';
+  }
+}
+function selRadCheck(el,group,chosenVal){
+  document.querySelectorAll('input[name="'+group+'"]').forEach(r=>r.closest('.radio-opt').classList.remove('sel','wrong-ans','right-ans'));
+  const correct=S6_CORRECT[group];
+  const actualVal=el.querySelector('input[type=radio]').value;
+  if(!correct){el.classList.add('sel');return;}
+  if(actualVal===correct){
+    el.classList.add('right-ans');
+    const rev=document.getElementById('rev-'+group);if(rev)rev.classList.add('show');
+  } else {
+    el.classList.add('wrong-ans');
+    document.querySelectorAll('input[name="'+group+'"]').forEach(r=>{if(r.value===correct)r.closest('.radio-opt').classList.add('right-ans');});
+    setTimeout(()=>{
+      el.classList.remove('wrong-ans');
+      document.querySelectorAll('input[name="'+group+'"]').forEach(r=>{if(r.value===correct)r.closest('.radio-opt').classList.remove('right-ans');});
+    },2500);
+  }
+  el.querySelector('input[type=radio]').checked=true;
+}
+function prox(v,target,inp,fb){
+  const pct=Math.abs(v-target)/Math.max(target,1)*100;
+  if(pct<0.5){fb.textContent='✓ Correct!';fb.style.color='var(--green2)';if(inp)inp.className='num-inp correct';return true;}
+  if(pct<2){fb.textContent='Very close — check rounding';fb.style.color='var(--teal2)';if(inp)inp.className='num-inp';return false;}
+  if(pct<8){fb.textContent='Getting close — recheck your calculation';fb.style.color='var(--amber)';if(inp)inp.className='num-inp';return false;}
+  if(pct<20){fb.textContent='Not quite — check formula and inputs';fb.style.color='var(--amber)';if(inp)inp.className='num-inp wrong';return false;}
+  fb.textContent='Very far off — check formula';fb.style.color='var(--rust)';if(inp)inp.className='num-inp wrong';return false;
+}
+function goS(id){
+  if(id==='s4')setTimeout(renderBatch,50);
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const t=document.getElementById(id);if(t){t.classList.add('active');window.scrollTo(0,0);}
+  const i=STEPS.indexOf(id);if(i>=0)document.getElementById('prog-bar').style.width=((i/TOT)*100)+'%';
+}
+function startSim(){
+  const n=document.getElementById('inp-name').value.trim(),r=document.getElementById('inp-roll').value.trim(),
+    p=document.getElementById('inp-prog').value,y=document.getElementById('inp-year').value;
+  if(!n||!r||!p||!y){alert('Please fill in all details.');return;}
+  ST.name=n;ST.roll=r;ST.prog=p;ST.year=y;
+  document.getElementById('who-badge').textContent=n;
+  document.getElementById('landing').style.display='none';
+  document.getElementById('sim').style.display='block';goS('s1');
+}
+function v1(){clearErr('err-s1');clearErr('err-ta-s1');
+  const c=document.querySelector('input[name="s1"]:checked'),ta=document.getElementById('ta-s1');let ok=true;
+  if(!c){showErr('err-s1');ok=false;}else ST.s1.c=c.value;
+  if(!passesMinWords(ta,15)){showErr('err-ta-s1');ok=false;}else ST.s1.t=ta.value;
+  ST.s1.cf=getConf('cnum-s1');if(!ok)return;goS('s2');}
+function v2(){clearErr('err-s2');clearErr('err-ta-s2');
+  const c=document.querySelector('input[name="s2"]:checked'),ta=document.getElementById('ta-s2');let ok=true;
+  if(!c){showErr('err-s2');ok=false;}else ST.s2.c=c.value;
+  if(!passesMinWords(ta,15)){showErr('err-ta-s2');ok=false;}else ST.s2.t=ta.value;
+  if(!ok)return;goS('s3');}
+function v3(){clearErr('err-s3');clearErr('err-ta-s3');
+  const c=document.querySelector('input[name="s3"]:checked'),ta=document.getElementById('ta-s3');let ok=true;
+  if(!c){showErr('err-s3');ok=false;}else ST.s3.c=c.value;
+  if(!passesMinWords(ta,15)){showErr('err-ta-s3');ok=false;}else ST.s3.t=ta.value;
+  if(!ok)return;goS('s4');}
+// S4 batch discounting calculator
+const BD=[{m:2,n:2,v:25241},{m:3,n:3,v:25064},{m:4,n:4,v:24887},{m:5,n:5,v:24712},{m:6,n:6,v:24538},
+  {m:7,n:7,v:24366},{m:8,n:8,v:24195},{m:9,n:9,v:24024},{m:10,n:10,v:23855},{m:11,n:11,v:23688}];
+let BATCH=0;
+function renderBatch(){const bl=document.getElementById('calc-rows');if(!bl)return;bl.innerHTML='';const s=BATCH*5,e=s+5;
+  for(let i=s;i<e&&i<BD.length;i++){const d=BD[i];
+    bl.innerHTML+=`<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;flex-wrap:wrap;">
+      <span style="font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--text3);min-width:220px;">Month ${d.m}: ₹25,600÷(1.007083)^${d.n} =</span>
+      <span style="font-size:0.72rem;color:var(--text3);">₹</span>
+      <input class="num-inp" type="number" id="ci-${i}" step="1" placeholder="answer" style="width:100px;" oninput="vRow(${i})">
+      <span id="cf-${i}" style="font-size:0.62rem;"></span></div>`;}
+  const bl2=document.getElementById('batch-label');if(bl2)bl2.textContent=`Batch ${BATCH+1} — Discount Months ${s+2} to ${e+1}`;
+  const cp=document.getElementById('continue-prompt');if(cp)cp.style.display='none';
+}
+function vRow(i){const inp=document.getElementById('ci-'+i),fb=document.getElementById('cf-'+i);
+  if(!inp||!fb)return;const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+  const target=BD[i].v,diff=Math.abs(v-target);
+  if(diff<10){fb.textContent='✓ Correct!';fb.style.color='var(--green2)';inp.className='num-inp correct';}
+  else if(diff<50){fb.textContent='Very close — check rounding';fb.style.color='var(--teal2)';inp.className='num-inp';}
+  else if(diff<300){fb.textContent='Getting close — recheck';fb.style.color='var(--amber)';inp.className='num-inp';}
+  else if(diff<1500){fb.textContent='Not quite — check your power';fb.style.color='var(--amber)';inp.className='num-inp wrong';}
+  else{fb.textContent='Very far off — check formula';fb.style.color='var(--rust)';inp.className='num-inp wrong';}
+}
+function checkBatch(){clearErr('err-calc');clearErr('err-calc-wrong');const s=BATCH*5,e=s+5;let allE=true,allC=true;
+  for(let i=s;i<e&&i<BD.length;i++){const v=parseFloat(document.getElementById('ci-'+i)?.value);if(isNaN(v)){allE=false;break;}if(Math.abs(v-BD[i].v)>=15)allC=false;}
+  if(!allE){showErr('err-calc');return;}if(!allC){showErr('err-calc-wrong');return;}
+  const p=document.getElementById('continue-prompt'),msg=document.getElementById('continue-msg'),btns=document.getElementById('continue-btns');p.style.display='block';
+  const done=(BATCH+1)*5+1,left=240-done;
+  msg.textContent=`You have discounted ${done} of 240 monthly payments. ${left} remain.`;
+  if(BATCH===0){btns.innerHTML=`<button class="btn-next" style="font-size:var(--fs-sm);padding:0.5rem 1rem;" onclick="nextBatch()">Yes — next 5</button>
+    <button class="btn-back" onclick="giveUp()">No — impossible to finish by hand</button>`;}
+  else{btns.innerHTML=`<button class="btn-back" onclick="giveUp()">This confirms it — there must be a formula</button>`;}
+}
+function nextBatch(){BATCH++;if(BATCH>=2){giveUp();return;}renderBatch();}
+function giveUp(){document.getElementById('calc-block').style.display='none';
+  const f=document.getElementById('s4-final');if(f){f.style.display='block';f.scrollIntoView({behavior:'smooth',block:'start'});}}
+function v4(){clearErr('err-ta-s4');const ta=document.getElementById('ta-s4');
+  if(!passesMinWords(ta,15)){showErr('err-ta-s4');return;}ST.s4.t=ta.value;ST.s4.cf=getConf('cnum-s4');goS('s5');}
+function v5(){clearErr('err-s5');clearErr('err-ta-s5');
+  const c=document.querySelector('input[name="s5"]:checked'),ta=document.getElementById('ta-s5');let ok=true;
+  if(!c){showErr('err-s5');ok=false;}else ST.s5.c=c.value;
+  if(!passesMinWords(ta,15)){showErr('err-ta-s5');ok=false;}else ST.s5.t=ta.value;
+  if(!ok)return;goS('s6');}
+function v6(){['s6a','s6b','s6c','s6d'].forEach(s=>clearErr('err-'+s));clearErr('err-ta-s6');let ok=true;
+  ['a','b','c','d'].forEach(s=>{const c=document.querySelector('input[name="s6'+s+'"]:checked');
+    if(!c){showErr('err-s6'+s);ok=false;}else{ST.s6['c'+s]=c.value;const r=document.getElementById('rev-s6'+s);if(r)r.classList.add('show');}});
+  if(!ok)return;
+  const f=document.getElementById('rev-s6-final');if(f)f.style.display='block';
+  const ta=document.getElementById('ta-s6');
+  if(!passesMinWords(ta,15)){showErr('err-ta-s6');return;}ST.s6.t=ta.value;goS('s7');}
+// S7 apply formula
+function chkS7(step){
+  if(step===1){const inp=document.getElementById('inp-s7-pow'),fb=document.getElementById('fb-s7-1');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    if(prox(v,0.183782,inp,fb)){document.getElementById('s7w2').style.display='block';}}
+  if(step===2){const pw=parseFloat(document.getElementById('inp-s7-pow').value)||0.183782;
+    const inp=document.getElementById('inp-s7-pvifa'),fb=document.getElementById('fb-s7-2');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    const t=(1-pw)/0.007083;
+    if(prox(v,t,inp,fb)){document.getElementById('s7w3').style.display='block';}}
+  if(step===3){const pvifa=parseFloat(document.getElementById('inp-s7-pvifa').value)||115.2308;
+    const inp=document.getElementById('inp-s7-pv'),fb=document.getElementById('fb-s7-3');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    const t=25600*pvifa;
+    if(prox(v,t,inp,fb)){ST.s7.pv=v;
+      const rev=document.getElementById('s7-revisit');if(rev)rev.style.display='block';
+      const msg=document.getElementById('s7-msg');if(msg)msg.innerHTML=`His own ₹25,600/month produces PV ≈ <strong>₹${Math.round(v).toLocaleString('en-IN')}</strong>.<br>Loan needed: <strong>₹56,00,000</strong>.<br>Shortfall: <strong>₹${Math.round(5600000-v).toLocaleString('en-IN')}</strong> — his own capacity, even fully discounted over 240 months, covers barely half the loan.`;
+      rev.scrollIntoView({behavior:'smooth',block:'start'});}}
+}
+function v7(){clearErr('err-s7a');clearErr('err-s7b');clearErr('err-ta-s7');
+  const mv={A:'₹25,600 (his capacity)',r:'0.007083',n:'240'};let mOk=true;
+  Object.entries(mv).forEach(([k,v])=>{const sel=document.getElementById('mv-'+k);
+    if(sel?.value!==v){sel.className='match-val-sel wrong';mOk=false;}else sel.className='match-val-sel correct';});
+  if(!mOk){showErr('err-s7a');return;}document.getElementById('rev-s7a').classList.add('show');
+  if(!ST.s7.pv){showErr('err-s7b');return;}
+  const ta=document.getElementById('ta-s7');if(!passesMinWords(ta,15)){showErr('err-ta-s7');return;}
+  ST.s7.t=ta.value;goS('s8');}
+// S8 CRF
+function chkS8(w){
+  if(w==='crf'){const inp=document.getElementById('inp-s8-crf'),fb=document.getElementById('fb-s8-crf');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    if(prox(v,0.0086782323,inp,fb)){ST.s8.crf=v;document.getElementById('s8w2').style.display='block';}}
+  if(w==='emi'){const inp=document.getElementById('inp-s8-emi'),fb=document.getElementById('fb-s8-emi');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    const t=48598.10,diff=Math.abs(v-t);
+    let ok=false;
+    if(diff<10){fb.textContent='✓ Correct!';fb.style.color='var(--green2)';inp.className='num-inp correct';ok=true;}
+    else if(diff<50){fb.textContent='Very close — check rounding';fb.style.color='var(--teal2)';inp.className='num-inp';}
+    else if(diff<300){fb.textContent='Getting close — recheck';fb.style.color='var(--amber)';inp.className='num-inp';}
+    else if(diff<1500){fb.textContent='Not quite — check your CRF';fb.style.color='var(--amber)';inp.className='num-inp wrong';}
+    else{fb.textContent='Very far off — check formula';fb.style.color='var(--rust)';inp.className='num-inp wrong';}
+    if(ok){ST.s8.emi=v;
+      const msg=document.getElementById('s8-emi-msg');
+      if(msg)msg.innerHTML=`<strong>The actual EMI is ₹${Math.round(v).toLocaleString('en-IN')}/month</strong> — almost double his own ₹25,600/month capacity from Step 2. The bank did not pick this number arbitrarily. It is the unique EMI such that PV of all 240 payments at 8.5% equals exactly ₹56,00,000.`;
+      document.getElementById('s8-reveal').style.display='block';
+      const priya=document.getElementById('s8-priya-block');if(priya)priya.style.display='block';
+      document.getElementById('s8-reveal').scrollIntoView({behavior:'smooth',block:'start'});}}
+}
+function v8(){clearErr('err-s8a');clearErr('err-s8b');clearErr('err-ta-s8');
+  const ku={pv:'KNOWN',pvifa:'KNOWN',a:'UNKNOWN'};let kuOk=true;
+  Object.entries(ku).forEach(([k,v])=>{const sel=document.getElementById('ku-'+k);
+    if(sel?.value!==v){sel.className='match-val-sel wrong';kuOk=false;}else sel.className='match-val-sel correct';});
+  if(!kuOk){showErr('err-s8a');return;}document.getElementById('rev-s8a').classList.add('show');
+  if(!ST.s8.emi){showErr('err-s8b');return;}
+  const ta=document.getElementById('ta-s8');if(!passesMinWords(ta,15)){showErr('err-ta-s8');return;}
+  ST.s8.t=ta.value;goS('s9');}
+// S9 Padmanabha Rao
+function chkS9due(){const inp=document.getElementById('inp-s9-due'),fb=document.getElementById('fb-s9-due');
+  const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+  const emi=ST.s8.emi||48598;const t=emi/1.007083;
+  if(prox(v,t,inp,fb)){ST.s9.due=v;
+    const msg=document.getElementById('s9-diff-msg');
+    if(msg)msg.innerHTML=`Padmanabha Rao's EMI: ₹${Math.round(v).toLocaleString('en-IN')}/month — slightly less than SBI's ₹${Math.round(emi).toLocaleString('en-IN')}. Find out exactly how much this timing difference is worth over the life of the loan.`;
+    document.getElementById('s9-reveal2').style.display='block';}}
+function chkS9total(w){
+  const emi=ST.s8.emi||48598,due=ST.s9.due||(emi/1.007083);
+  if(w==='monthly'){const inp=document.getElementById('inp-s9-monthly-save'),fb=document.getElementById('fb-s9-monthly-save');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    const t=emi-due;
+    if(prox(v,t,inp,fb)){ST.s9.monthlySave=v;document.getElementById('s9-total-wrap').style.display='block';}}
+  if(w==='total'){const inp=document.getElementById('inp-s9-total-save'),fb=document.getElementById('fb-s9-total-save');
+    const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+    const monthlySave=ST.s9.monthlySave||(emi-due);const t=monthlySave*240;
+    if(prox(v,t,inp,fb)){ST.s9.totalSave=v;}}
+}
+function v9(){clearErr('err-s9');clearErr('err-s9-calc');clearErr('err-s9-total');
+  const c=document.querySelector('input[name="s9"]:checked');
+  if(!c){showErr('err-s9');return;}ST.s9.c=c.value;document.getElementById('rev-s9').classList.add('show');
+  if(!ST.s9.due){showErr('err-s9-calc');return;}
+  if(!ST.s9.totalSave){showErr('err-s9-total');return;}
+  goS('s10');}
+// S10 amortization build — months 2,3,4,5
+const AMORT_DATA={
+  2:{opening:5591069,int:39603,prin:8995,closing:5582074},
+  3:{opening:5582074,int:39540,prin:9058,closing:5573015},
+  4:{opening:5573015,int:39476,prin:9123,closing:5563893},
+  5:{opening:5563893,int:39411,prin:9187,closing:5554706}
+};
+function chkAmort(month,which){
+  const inp=document.getElementById('inp-m'+month+'-'+which),fb=document.getElementById('fb-m'+month+'-'+which);
+  if(!inp||!fb)return;const v=parseFloat(inp.value);if(isNaN(v)||v===0){fb.textContent='';return;}
+  const data=AMORT_DATA[month];
+  const target=which==='int'?data.int:which==='prin'?data.prin:data.closing;
+  if(prox(v,target,inp,fb)){
+    if(which==='int'){
+      ST.s10['m'+month+'i']=v;
+      document.getElementById('m'+month+'-prin-wrap').style.display='block';
+    } else if(which==='prin'){
+      ST.s10['m'+month+'p']=v;
+      document.getElementById('m'+month+'-close-wrap').style.display='block';
+    } else if(which==='close'){
+      ST.s10['m'+month+'c']=v;
+      // Move to next month's block
+      if(month===2){
+        const b=document.getElementById('m3-block');if(b){b.style.display='block';
+          document.getElementById('m3-q').textContent=`Opening balance for Month 3 = Month 2's closing balance (₹${data.closing.toLocaleString('en-IN')}). Calculate Month 3's full split.`;
+          document.getElementById('m3-int-label').textContent=`Interest = ₹${data.closing.toLocaleString('en-IN')} × 0.007083 = ₹`;
+          b.scrollIntoView({behavior:'smooth',block:'start'});}
+      } else if(month===3){
+        const b=document.getElementById('m4-block');if(b){b.style.display='block';
+          document.getElementById('m4-q').textContent=`Opening balance for Month 4 = Month 3's closing balance (₹${data.closing.toLocaleString('en-IN')}). Calculate Month 4's full split.`;
+          document.getElementById('m4-int-label').textContent=`Interest = ₹${data.closing.toLocaleString('en-IN')} × 0.007083 = ₹`;
+          b.scrollIntoView({behavior:'smooth',block:'start'});}
+      } else if(month===4){
+        const b=document.getElementById('m5-block');if(b){b.style.display='block';
+          document.getElementById('m5-q').textContent=`Opening balance for Month 5 = Month 4's closing balance (₹${data.closing.toLocaleString('en-IN')}). Calculate Month 5's full split.`;
+          document.getElementById('m5-int-label').textContent=`Interest = ₹${data.closing.toLocaleString('en-IN')} × 0.007083 = ₹`;
+          b.scrollIntoView({behavior:'smooth',block:'start'});}
+      } else if(month===5){
+        const body=document.getElementById('s10-summary-body');
+        if(body){
+          let html='<tr><td class="td-shock">1</td><td class="td-shock">₹39,667</td><td class="td-shock">₹8,931</td><td>₹55,91,069</td></tr>';
+          [2,3,4,5].forEach(m=>{const d=AMORT_DATA[m];html+=`<tr><td>${m}</td><td>₹${d.int.toLocaleString('en-IN')}</td><td>₹${d.prin.toLocaleString('en-IN')}</td><td>₹${d.closing.toLocaleString('en-IN')}</td></tr>`;});
+          body.innerHTML=html;
+        }
+        const sum=document.getElementById('s10-summary');if(sum){sum.style.display='block';sum.scrollIntoView({behavior:'smooth',block:'start'});}
+      }
+    }
+  }
+}
+function v10(){clearErr('err-ta-s10');const ta=document.getElementById('ta-s10');
+  if(!passesMinWords(ta,15)){showErr('err-ta-s10');return;}ST.s10.t=ta.value;goS('s11');}
+function v11(){clearErr('err-ta-s11');const ta=document.getElementById('ta-s11');
+  if(!passesMinWords(ta,15)){showErr('err-ta-s11');return;}ST.s11.t=ta.value;buildResults();}
+
+function buildResults(){
+  document.getElementById('sim').style.display='none';document.getElementById('results-page').style.display='block';window.scrollTo(0,0);
+  document.getElementById('res-student').textContent=`${ST.name} · ${ST.roll} · ${ST.prog} · ${ST.year}`;
+  let sc=0;
+  if(['B','C'].includes(ST.s1.c))sc+=5;
+  if(ST.s2.c==='B')sc+=10;if(wcVal(ST.s2.t)>=15)sc+=4;
+  if(ST.s3.c==='B')sc+=8;if(wcVal(ST.s3.t)>=15)sc+=4;
+  if(wcVal(ST.s4.t)>=15)sc+=5;
+  if(ST.s5.c==='B')sc+=8;
+  if(ST.s6.ca==='C')sc+=2;if(ST.s6.cb==='C')sc+=2;if(ST.s6.cc==='B')sc+=2;if(ST.s6.cd==='B')sc+=2;
+  if(wcVal(ST.s6.t)>=15)sc+=4;
+  if(ST.s7.pv)sc+=8;if(wcVal(ST.s7.t)>=15)sc+=4;
+  if(ST.s8.emi)sc+=8;if(wcVal(ST.s8.t)>=15)sc+=3;
+  if(ST.s9.c==='B')sc+=6;if(ST.s9.due)sc+=6;
+  if(wcVal(ST.s10.t)>=15)sc+=5;if(wcVal(ST.s11.t)>=15)sc+=5;
+  sc=Math.min(sc,100);document.getElementById('res-score').textContent=sc;
+
+  const ad=[{l:'S1 — How to size a loan?',c:ST.s1.c,f:ST.s1.cf},{l:'S4 — Can I discount 240 payments by hand?',c:null,f:ST.s4.cf}];
+  document.getElementById('conf-arc').innerHTML=ad.map(d=>{const cc=d.f>=8?'var(--green2)':d.f>=5?'var(--gold)':'var(--rust)';return`<div class="arc-item"><span>◉</span><span class="arc-text">${d.l}${d.c?' — <strong>'+d.c+'</strong>':''}</span><span class="arc-conf" style="color:${cc}">${d.f||'—'}/10</span></div>`;}).join('');
+
+  const s2m={A:'A — Yes, total nominal capacity = loan',B:'B — No, that is the EMI capacity not the loan (correct)',C:'C — Banks reject this regardless',D:'D — Only at 0% interest'};
+  const s2ok=ST.s2.c==='B';const s2b=document.getElementById('s2-badge');
+  s2b.textContent=s2ok?'Correct':'Misconception';s2b.className='badge '+(s2ok?'badge-ok':'badge-warn');
+  document.getElementById('s2-content').innerHTML=`<div class="your-ans"><div class="albl">Your Answer</div>${s2m[ST.s2.c]||'—'}</div>
+    <div class="expert-box"><div class="elabel">The Simple Sum Fallacy, Applied to Loans</div>
+    ₹25,600 × 240 = ₹61,44,000 simply adds nominal future payments with no discounting. The actual loan Surya can service with a ₹25,600/month EMI, discounted at 8.5% over 240 months, is ₹25,600 × PVIFA(0.007083,240) = ₹25,600 × 115.23 ≈ <strong>₹29.5 lakh</strong> — less than half his naive estimate.<br><br>
+    ${s2ok?'You correctly identified that nominal multiplication ignores discounting.':'This is the same fallacy from Story 1 — equal payments summed without accounting for time value — now appearing on the borrowing side instead of the saving side.'}</div>`;
+
+  document.getElementById('pv-content').innerHTML=`<div class="expert-box"><div class="elabel">PV of Annuity → Capital Recovery Factor</div>
+    PV = A × [1−(1+r)⁻ⁿ]/r — the mirror of Story 1's FV = A×[(1+r)ⁿ−1]/r, discounting backward instead of compounding forward.<br><br>
+    CRF = 1/PVIFA = r(1+r)ⁿ/[(1+r)ⁿ−1] — the mirror of Story 1's SFF = 1/FVIFA.<br><br>
+    EMI = Loan × CRF = ₹56,00,000 × 0.008678 = ₹48,598 — not guessed, not arbitrary, but the unique payment whose PV equals the loan exactly.</div>`;
+
+  document.getElementById('due-content').innerHTML=`<div class="expert-box"><div class="elabel">Annuity Due — Padmanabha Rao</div>
+    PV(due) = PV(ordinary) × (1+r). For the same loan, this means the required EMI under annuity due is slightly lower: EMI(due) = EMI(ordinary) ÷ (1+r) ≈ ₹48,256, saving ₹342/month — ₹82,080 over 240 months — purely from the timing of the first payment.</div>`;
+
+  let fl=[];
+  if(ST.s2.c==='A')fl.push({n:'SIMPLE SUM FALLACY (LOANS)',d:'Believed monthly capacity × months = loan size. This ignores discounting entirely — the same error as treating FV of an annuity as a simple sum, applied here to borrowing instead of saving.'});
+  if(ST.s5.c!=='B')fl.push({n:'SEQUENCE TYPE CONFUSION',d:'Discounted EMI values form a geometric series, just like Story 1\'s deposits — except shrinking instead of growing. Missing this connection suggests the PV-FV symmetry was not fully internalized.'});
+  if(ST.s9.c!=='B')fl.push({n:'ANNUITY DUE DIRECTION ERROR',d:'PV(due) = PV(ordinary) × (1+r) — receiving payments sooner makes the stream worth MORE today, which lowers the required EMI for the same loan. The direction of this adjustment is often misjudged.'});
+  const mb=document.getElementById('misc-badge');
+  if(fl.length===0){mb.textContent='Clean';mb.className='badge badge-ok';document.getElementById('misc-content').innerHTML='<div style="background:var(--green-dim);border-radius:8px;padding:1rem;color:var(--green2);font-size:var(--fs-sm);">✓ No significant reasoning gaps detected.</div>';}
+  else{mb.textContent=fl.length+' Found';mb.className='badge badge-warn';document.getElementById('misc-content').innerHTML=fl.map(f=>`<div class="mflag"><div class="mf-icon">⚠️</div><div><div class="mf-name">${f.n}</div><div class="mf-desc">${f.d}</div></div></div>`).join('');}
+}
+function retryAll(){location.reload();}
+
+/* ===== COGNIFI STANDARDIZATION KIT — BACK BUTTON, SKIP, ANALYTICS ===== */
+(function(){
+  var __cogOrigNav = goS;
+  var __cogHistory = [];
+  var __cogCurrent = 's1';
+  window.COG_ANALYTICS = window.COG_ANALYTICS || {
+    score:null, confidence:{}, difficulty:null, engagement:null, conceptClarity:null,
+    comments:'', skipped:[], screenTimes:{}, totalTimeMs:0, sessionStart:Date.now()
+  };
+  var __cogScreenEnteredAt = Date.now();
+  function __cogLogTime(id){
+    var now=Date.now();
+    var elapsed=now-__cogScreenEnteredAt;
+    window.COG_ANALYTICS.screenTimes[__cogCurrent]=(window.COG_ANALYTICS.screenTimes[__cogCurrent]||0)+elapsed;
+    window.COG_ANALYTICS.totalTimeMs=now-window.COG_ANALYTICS.sessionStart;
+    __cogScreenEnteredAt=now;
+  }
+  goS = function(id){
+    __cogLogTime(id);
+    if(id!==__cogCurrent){__cogHistory.push(__cogCurrent);}
+    __cogCurrent=id;
+    __cogOrigNav(id);
+  };
+  window.cogBack=function(){
+    if(__cogHistory.length===0){
+      var sim=document.getElementById('sim'),land=document.getElementById('landing');
+      if(sim&&land){sim.style.display='none';land.style.display='block';window.scrollTo(0,0);}
+      return;
+    }
+    var prev=__cogHistory.pop();
+    __cogLogTime(prev);
+    __cogCurrent=prev;
+    __cogOrigNav(prev);
+  };
+  function __cogInjectBackButtons(){
+    document.querySelectorAll('.screen').forEach(function(scr){
+      if(scr.querySelector(':scope > .cog-back-btn'))return;
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='cog-back-btn';
+      btn.textContent='\u2190 Back';
+      btn.onclick=function(){cogBack();};
+      scr.insertBefore(btn,scr.firstChild);
+    });
+  }
+  function __cogWireSkip(){
+    document.querySelectorAll('textarea.sim-ta').forEach(function(ta){
+      if(ta.dataset.cogWired)return;
+      ta.dataset.cogWired='1';
+      var label=document.createElement('div');
+      label.className='cog-min-words-label';
+      label.textContent='Please write at least 15 words.';
+      ta.insertAdjacentElement('beforebegin',label);
+      var card=ta.closest('.screen')||ta.parentElement;
+      var candidates=card?card.querySelectorAll('button'):[];
+      var btn=null;
+      for(var i=0;i<candidates.length;i++){
+        var b=candidates[i];
+        if(ta.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING){btn=b;break;}
+      }
+      if(!btn)return;
+      var skipBtn=document.createElement('button');
+      skipBtn.type='button';
+      skipBtn.className='cog-skip-btn';
+      skipBtn.textContent='[ Skip Question ]';
+      skipBtn.onclick=function(){
+        ta.value='User chose not to answer';
+        ta.dataset.skipped='true';
+        ta.readOnly=true;
+        ta.classList.add('cog-skipped');
+        var oninputAttr=ta.getAttribute('oninput')||'';
+        var wcMatch=oninputAttr.match(/'([^']+)'/);
+        if(wcMatch){
+          var wcEl=document.getElementById(wcMatch[1]);
+          if(wcEl){wcEl.textContent='Skipped \u2014 no minimum applies';wcEl.className='wc ok';}
+        }
+        var err=document.getElementById('err-'+ta.id);
+        if(err)err.classList.remove('show');
+        ta.style.outline='none';
+        var taId=ta.id||('ta_'+Math.random());
+        if(window.COG_ANALYTICS.skipped.indexOf(taId)===-1)window.COG_ANALYTICS.skipped.push(taId);
+        
+      };
+      ta.insertAdjacentElement('afterend',skipBtn);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    __cogInjectBackButtons();
+    __cogWireSkip();
+  });
+  var __cogObserver=new MutationObserver(function(){__cogInjectBackButtons();__cogWireSkip();});
+  document.addEventListener('DOMContentLoaded',function(){
+    var simBody=document.querySelector('.sim-body')||document.body;
+    __cogObserver.observe(simBody,{childList:true,subtree:true});
+  });
+})();
+
+/* ===== COGNIFI STANDARDIZATION KIT — END-OF-BOOK FEEDBACK ===== */
+(function(){
+  function __cogWireFeedback(){
+    document.querySelectorAll('.cog-fb-scale').forEach(function(scale){
+      if(scale.dataset.cogWired)return;
+      scale.dataset.cogWired='1';
+      var field=scale.getAttribute('data-fb');
+      scale.querySelectorAll('.cog-fb-opt').forEach(function(opt){
+        opt.onclick=function(){
+          scale.querySelectorAll('.cog-fb-opt').forEach(function(o){o.classList.remove('sel');});
+          opt.classList.add('sel');
+          window.COG_ANALYTICS[field]=parseInt(opt.getAttribute('data-val'));
+        };
+      });
+    });
+  }
+  window.cogSubmitFeedback=function(){
+    var c=document.getElementById('cog-fb-comments');
+    window.COG_ANALYTICS.comments=c?c.value:'';
+    var scoreEl=document.getElementById('res-score');var scoreTxt=scoreEl?scoreEl.textContent.trim():'';var scoreNum=parseInt(scoreTxt);window.COG_ANALYTICS.score=isNaN(scoreNum)?window.COG_ANALYTICS.score:scoreNum;
+    var msg=document.getElementById('cog-fb-submitted-msg');
+    if(msg)msg.classList.add('show');
+  };
+  document.addEventListener('DOMContentLoaded',__cogWireFeedback);
+  var __cogFbObserver=new MutationObserver(__cogWireFeedback);
+  document.addEventListener('DOMContentLoaded',function(){
+    __cogFbObserver.observe(document.body,{childList:true,subtree:true});
+  });
+})();
+</script>
+<style>
+.cog-return-journey-btn{display:inline-block;margin:1.75rem auto 0;background:transparent;border:1.5px solid var(--border2);color:var(--text2);border-radius:10px;padding:0.75rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.cog-return-journey-btn:hover{border-color:var(--gold);color:var(--gold2);}
+.cog-return-journey-wrap{width:100%;text-align:center;margin-top:0.5rem;}
+.cog-start-card{animation:fadeUp 0.6s ease both;}
+.cog-restart-book-link{display:block;width:auto;margin:0.6rem auto 0;background:none;border:none;color:var(--text4);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;text-decoration:underline;cursor:pointer;text-align:center;}
+.cog-restart-book-link:hover{color:var(--text3);}
+.cog-start-card .cog-start-sub{font-size:0.85rem;color:var(--text3);text-align:center;margin-bottom:1.1rem;}
+</style>
+<script>
+/* ===== COGNIFI JOURNEY INTEGRATION KIT =====
+   (1) Registration is collected exactly once, in CogniFi_TVM_Master.html.
+       The book's own landing page (title, subtitle, episode tiles, theme)
+       is left fully intact. Only the registration card inside it is
+       swapped for a single "Start Book" button.
+   (2) Clicking that button pre-fills this book's own (hidden) registration
+       fields from the stored identity and calls the book's own unmodified
+       startSim() — story, scoring, and analytics logic are invoked, never
+       altered.
+   (3) If no identity exists in localStorage (book opened directly, never
+       registered), the learner is redirected to the Journey Hub.
+   (4) Writes completion/progress to the shared localStorage key
+       'cognifi_progress' and adds a "Return to Journey" button on results.
+*/
+(function(){
+  var MODULE_ID = 'pv';
+  var REG_KEY = 'cognifi_registration';
+  var PROG_KEY = 'cognifi_progress';
+  var MODULE_TITLE = 'Present Value of an Annuity — The Flat Near Gachibowli';
+  var __cogLastCompletionEntry = null;
+  var __cogModuleCompletedSent = false;
+
+  /* ===== COGNIFI ANALYTICS LOGGER — fire-and-forget, never blocks the learner ===== */
+  var LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbx0suQGY7kTx7djYMteDyoS3l9xlIzYF-iC97cQAxo6qicjVfQzhnckBxTbvHdwovKJ/exec";
+  function cogGetLearner(){
+    try{
+      var r = JSON.parse(localStorage.getItem(REG_KEY));
+      if(!r) return {};
+      return {
+        sessionId: r.sessionId || '',
+        name: r.name || '', email: r.email || '', rollNumber: r.roll || '',
+        programme: r.customProgramme ? (r.programme + ' - ' + r.customProgramme) : (r.programme || ''),
+        year: r.year || '', mobile: r.mobile || ''
+      };
+    }catch(e){ return {}; }
+  }
+  var COG_SCREEN_MAP = {
+    "landing": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_01", episodeId:"book5_story2_info_01", questionId:"book5_story2_info_01", questionType:"navigation", questionTitle:"The Flat NearGachibowli"},
+    "s1": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_02", episodeId:"book5_story2_ep_01", questionId:"book5_story2_q_01", questionType:"mcq", questionTitle:"\"Surya wants to buy a flat near Gachibowli using a home loan. Before seeing any numbers \u2014 what is the right way to figure out how big a loan"},
+    "s2": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_03", episodeId:"book5_story2_ep_02", questionId:"book5_story2_q_02", questionType:"mcq", questionTitle:"\"Surya multiplies his extra monthly capacity (\u20b925,600) by 240 months and gets \u20b961,44,000. He believes this tells him roughly how large a loa"},
+    "s3": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_04", episodeId:"book5_story2_ep_03", questionId:"book5_story2_q_03", questionType:"mcq", questionTitle:"\"In Story 1: Surya chose a monthly deposit, and the unknown was the future lump sum it would grow into. Now, in front of him, is a lump sum "},
+    "s4": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_05", episodeId:"book5_story2_ep_04", questionId:"book5_story2_q_04", questionType:"numeric", questionTitle:"\"Looking at the values you just calculated \u2014 each one slightly smaller than the last \u2014 do you think \u20b925,600/month, discounted over all 240 m"},
+    "s5": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_06", episodeId:"book5_story2_ep_05", questionId:"book5_story2_q_05", questionType:"mcq", questionTitle:"s5"},
+    "s6": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_07", episodeId:"book5_story2_ep_06", questionId:"book5_story2_q_06", questionType:"mcq", questionTitle:"s6"},
+    "s7": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_08", episodeId:"book5_story2_ep_07", questionId:"book5_story2_q_07", questionType:"component_builder", questionTitle:"\"Your own \u20b925,600/month, discounted over the full loan term, falls well short of \u20b956,00,000. Surya cannot simply use his own capacity \u2014 the "},
+    "s8": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_09", episodeId:"book5_story2_ep_08", questionId:"book5_story2_q_08", questionType:"numeric", questionTitle:"s8"},
+    "s9": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_10", episodeId:"book5_story2_ep_09", questionId:"book5_story2_q_09", questionType:"component_builder", questionTitle:"s9"},
+    "s10": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_11", episodeId:"book5_story2_ep_10", questionId:"book5_story2_q_10", questionType:"component_builder", questionTitle:"\"You just built 5 months of the amortization schedule by hand, and it matches what Surya saw on the bank screen. Why does interest fall so s"},
+    "s11": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_12", episodeId:"book5_story2_ep_11", questionId:"book5_story2_q_11", questionType:"numeric", questionTitle:"\"Surya will pay \u20b960.6 lakh in interest over 20 years \u2014 more than the original loan itself. Looking at the park from the kitchen window, Ira "},
+    "results-page": {bookId:"book5_story2", module:"Present Value of an Annuity \u2014 The Flat Near Gachibowli", screenId:"book5_story2_screen_13", episodeId:"book5_story2_info_02", questionId:"book5_story2_info_02", questionType:"navigation", questionTitle:"results-page"},
+  };
+  var COG_INPUT_ID_OVERRIDES = {};
+  // Identifier standardization: resolves the current screen (including
+  // landing/results, which are not ".screen.active" elements) against
+  // COG_SCREEN_MAP, and merges the standardized bookId/screenId/episodeId/
+  // questionId/questionType/questionTitle into EVERY event — without
+  // removing or altering any existing field already in the payload.
+  function __cogSlugify(s){
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+  function __cogGetCurrentScreenId(){
+    // results-page/landing are checked BY VISIBILITY first, not last: they
+    // are not part of the .screen/.active system at all, and a stale
+    // .screen.active reference can otherwise persist after jumping to
+    // results (results-page is shown via direct style.display, never via
+    // goScreen/goS, so nothing ever clears the previous screen's "active"
+    // class). Checking actual visibility first avoids misattributing
+    // results-stage events to whatever screen happened to be active before.
+    var results = document.getElementById('results-page');
+    if(results && results.style.display === 'block') return 'results-page';
+    var landing = document.getElementById('landing');
+    if(landing && landing.style.display !== 'none') return 'landing';
+    var active = document.querySelector('.screen.active');
+    if(active) return active.id;
+    return null;
+  }
+  function logEvent(eventType, payload){
+    try{
+      var learner = cogGetLearner();
+      // Some events (episode_committed in particular) snapshot their own
+      // correct screen BEFORE a deferred/post-transition moment, since by
+      // the time logEvent actually runs the visible screen has already
+      // changed (to a debrief screen or results-page). Those callers pass
+      // __cogScreenOverride with the snapshotted id; everything else falls
+      // back to a live lookup, which is correct for synchronous events.
+      var screenKey = (payload && payload.__cogScreenOverride) ? payload.__cogScreenOverride : __cogGetCurrentScreenId();
+      var mapEntry = (screenKey && COG_SCREEN_MAP[screenKey]) ? COG_SCREEN_MAP[screenKey] : null;
+
+      var idFields = {};
+      if(mapEntry){
+        idFields.bookId = mapEntry.bookId;
+        idFields.module = mapEntry.module;
+        idFields.screenId = mapEntry.screenId;
+        idFields.episodeId = mapEntry.episodeId;
+        idFields.questionId = mapEntry.questionId;
+        idFields.questionType = mapEntry.questionType;
+        idFields.questionTitle = mapEntry.questionTitle;
+      }
+      if(eventType === 'confidence_selected'){ idFields.questionType = 'confidence'; }
+      else if(eventType === 'feedback_rating_selected' || eventType === 'feedback_submitted'){ idFields.questionType = 'feedback'; }
+      else if(["screen_enter", "back_clicked", "next_clicked", "restart_clicked", "module_started", "module_skipped", "journey_completed"].indexOf(eventType) !== -1){ idFields.questionType = 'navigation'; }
+
+      if(payload && payload.fieldName && mapEntry){
+        var fid = payload.fieldName;
+        idFields.inputId = (COG_INPUT_ID_OVERRIDES[fid]) ? COG_INPUT_ID_OVERRIDES[fid] : (mapEntry.questionId + '_' + __cogSlugify(fid));
+        idFields.inputLabel = payload.fieldLabel || fid;
+      }
+
+      var body = Object.assign({
+        eventType: eventType, event: eventType,
+        timestamp: new Date().toISOString(),
+        learner: learner.email || learner.name || 'unknown',
+        student: learner.email || learner.name || 'unknown'
+      }, learner, payload || {}, idFields);
+      delete body.__cogScreenOverride;
+      if(typeof fetch === 'function'){
+        fetch(LOG_ENDPOINT, {
+          method: 'POST', mode: 'no-cors',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify(body)
+        }).catch(function(){});
+      }
+    }catch(e){ /* fail silently */ }
+  }
+
+  function loadReg(){
+    try{ return JSON.parse(localStorage.getItem(REG_KEY)); }catch(e){ return null; }
+  }
+  function loadProgress(){
+    try{ return JSON.parse(localStorage.getItem(PROG_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function saveProgress(p){
+    try{ localStorage.setItem(PROG_KEY, JSON.stringify(p)); }catch(e){}
+  }
+
+  var reg = loadReg();
+  var hasIdentity = !!(reg && reg.name && reg.roll && reg.programme && (reg.programme === 'Other' || reg.year));
+
+  if(!hasIdentity){
+    window.location.href = 'CogniFi_TVM_Master.html';
+    return; // stop — nothing below this point runs without identity
+  }
+
+  __cogReplaceRegistrationCard(reg);
+  __cogWireProgressTracking();
+  __cogFixBackButtonDisplay();
+  __cogWireAnalyticsEvents();
+  __cogReplacePrimaryEndButton();
+
+  function __cogSelectMatch(selectEl, desiredValue){
+    if(!selectEl || !desiredValue) return false;
+    for(var i=0;i<selectEl.options.length;i++){
+      if(selectEl.options[i].value === desiredValue){ selectEl.value = desiredValue; return true; }
+    }
+    return false;
+  }
+
+  function __cogReplaceRegistrationCard(reg){
+    var formEl = document.querySelector('#landing .land-form');
+    if(!formEl) return;
+
+    // Pre-fill the book's own fields so its own startSim() validation passes untouched.
+    var nameEl = document.getElementById('inp-name');
+    var rollEl = document.getElementById('inp-roll');
+    var progEl = document.getElementById('inp-prog');
+    var yearEl = document.getElementById('inp-year');
+    if(nameEl) nameEl.value = reg.name;
+    if(rollEl) rollEl.value = reg.roll;
+    var progOk = __cogSelectMatch(progEl, reg.programme);
+    var yearOk = __cogSelectMatch(yearEl, reg.year);
+    if(progEl && !progOk && progEl.options.length > 1) progEl.value = progEl.options[1].value;
+    if(yearEl && !yearOk && yearEl.options.length > 1) yearEl.value = yearEl.options[1].value;
+
+    // Hide only the registration card. Title, subtitle, episode tiles, theme — untouched.
+    formEl.style.display = 'none';
+
+    var card = document.createElement('div');
+    card.className = 'land-form cog-start-card';
+    card.innerHTML =
+      '<h3>Ready When You Are</h3>'+
+      '<div class="cog-start-sub">Continuing as <strong>'+ (reg.name || '') +'</strong></div>'+
+      '<button type="button" class="btn-start" id="cogStartBookBtn">Start Book \u2192</button>';
+    formEl.parentNode.insertBefore(card, formEl.nextSibling);
+
+    document.getElementById('cogStartBookBtn').onclick = function(){
+      logEvent('module_started', { module: MODULE_TITLE });
+      if(typeof window.startSim === 'function'){
+        try{ window.startSim(); }catch(e){}
+      }
+    };
+  }
+
+  // End-of-book navigation fix: the original "Restart Simulation" button
+  // (matched by its retryAll() onclick — NOT by .btn-retry alone, since the
+  // Submit Feedback button reuses that same class) is repurposed in place,
+  // via JS only. Its HTML markup is never edited. The original restart
+  // behavior is preserved as a small secondary link underneath, so it isn't
+  // silently lost.
+  function __cogReplacePrimaryEndButton(){
+    var btn = document.querySelector('[onclick^="retryAll"]');
+    if(!btn) return;
+
+    btn.removeAttribute('onclick');
+    btn.textContent = 'Continue Your TVM Journey \u2192';
+    btn.onclick = function(){
+      // Idempotent safety net: __cogMarkComplete() (via the wrapped
+      // buildResults()) already marks this module completed in
+      // cognifi_progress by the time this screen is reachable. This just
+      // guarantees it even in an edge case where that hasn't run yet —
+      // never overwrites a more complete existing entry.
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      if(entry.status !== 'completed'){
+        entry.status = 'completed';
+        entry.completedAt = entry.completedAt || new Date().toISOString();
+        p[MODULE_ID] = entry;
+        saveProgress(p);
+      }
+      __cogSendModuleCompletedOnce(); // fire-and-forget — never blocks navigation
+      window.location.href = 'CogniFi_TVM_Master.html';
+    };
+
+    var restartLink = document.createElement('button');
+    restartLink.type = 'button';
+    restartLink.className = 'cog-restart-book-link';
+    restartLink.textContent = 'Restart This Book';
+    restartLink.onclick = function(){
+      if(typeof window.retryAll === 'function'){
+        try{ window.retryAll(); }catch(e){}
+      }
+    };
+    btn.parentNode.insertBefore(restartLink, btn.nextSibling);
+  }
+
+  function __cogAvgConfidence(confObj){
+    if(!confObj || typeof confObj !== 'object') return null;
+    var vals = Object.keys(confObj).map(function(k){ return confObj[k]; }).filter(function(v){ return typeof v === 'number' && !isNaN(v); });
+    if(!vals.length) return null;
+    return Math.round((vals.reduce(function(a,b){return a+b;},0) / vals.length) * 10) / 10;
+  }
+
+  // Targeted fix: the pre-existing cogBack() restores the landing page with
+  // style.display='block' instead of 'flex', breaking its centering. This wraps
+  // cogBack to correct ONLY that specific value, after the original runs — it
+  // never touches display when the page is intentionally set to 'none'.
+  function __cogFixBackButtonDisplay(){
+    var __cogOrigCogBack = window.cogBack;
+    if(typeof __cogOrigCogBack !== 'function') return;
+    window.cogBack = function(){
+      var ret = __cogOrigCogBack.apply(this, arguments);
+      var landing = document.getElementById('landing');
+      if(landing && landing.style.display === 'block'){
+        landing.style.display = 'flex';
+      }
+      return ret;
+    };
+  }
+
+  // screen_enter / choice_selected / episode_committed — observational only.
+  // Never calls preventDefault/stopPropagation; never wraps story, scoring, or
+  // navigation logic itself beyond emitting a log line after it runs.
+  function __cogWireAnalyticsEvents(){
+    // Reads the question/decision text for the active screen, where present
+    // (".decision-q" is the consistent class used across all six books for
+    // this). Read-only DOM text extraction — never alters content, just
+    // gives the dashboard a human-readable label alongside the screen id.
+    function __cogGetEpisodeTitle(activeScreen){
+      if(!activeScreen) return '';
+      var q = activeScreen.querySelector('.decision-q');
+      return q ? q.textContent.trim().slice(0, 150) : '';
+    }
+
+    // Generic, book-agnostic scrape of every answerable control on a screen —
+    // number/text inputs, checked radio/checkbox, selects, textareas, and any
+    // element whose id/class suggests a computed read-only total (e.g. Book 1
+    // Episode 6's #rate-total). Read-only DOM extraction, keyed by element id
+    // (falling back to name) — never alters any value, never replaces any
+    // existing per-field handler. This is what populates allCurrentResponses.
+    function __cogScrapeScreenResponses(activeScreen){
+      var out = {};
+      if(!activeScreen) return out;
+      activeScreen.querySelectorAll('input[type="number"], input[type="text"]').forEach(function(inp){
+        var key = inp.id || inp.name;
+        if(key) out[key] = inp.value;
+      });
+      activeScreen.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked').forEach(function(inp){
+        var key = inp.name || inp.id || 'choice';
+        out[key] = inp.value;
+      });
+      activeScreen.querySelectorAll('select').forEach(function(sel){
+        var key = sel.id || sel.name;
+        if(key) out[key] = sel.value;
+      });
+      activeScreen.querySelectorAll('textarea').forEach(function(ta){
+        var key = ta.id || ta.name;
+        if(key) out[key] = ta.value;
+      });
+      activeScreen.querySelectorAll('[id*="total" i], [class*="total" i]').forEach(function(el){
+        if(el.id && out[el.id] === undefined) out[el.id] = el.textContent.trim();
+      });
+      return out;
+    }
+
+    // Best-effort human-readable label for a field, used in answer_updated.
+    // Tries an associated <label for>, then a sibling/row "name" element
+    // (the convention used by Book 1's rate-component rows), then falls
+    // back to the placeholder attribute, then the field id itself.
+    function __cogGetFieldLabel(el){
+      if(!el) return '';
+      if(el.id){
+        var lbl = document.querySelector('label[for="'+el.id+'"]');
+        if(lbl) return lbl.textContent.trim().slice(0, 100);
+      }
+      var row = el.closest('.rate-row, .fg, .cog-fb-q, .decision-block');
+      if(row){
+        var nameEl = row.querySelector('.rate-name, .fb-label, .cog-fb-label, label');
+        if(nameEl) return nameEl.textContent.trim().slice(0, 100);
+      }
+      return el.getAttribute('placeholder') || el.id || el.name || '';
+    }
+
+    // Reports confidence on a consistent 1-5 scale for the dashboard, without
+    // changing any existing confidence UI (which remains whatever scale it
+    // already used, e.g. 1-10 in this suite — that widget is untouched).
+    // This is a reporting-layer normalization only.
+    function __cogNormalizeConfidence1to5(raw, rawMin, rawMax){
+      // The underlying confidence widgets in this suite are now natively
+      // 1-5 (standardized — see the shared typeConf/getConf/etc. functions),
+      // so this defaults to a straight pass-through clamp, not a rescale.
+      // rawMin/rawMax params are kept for any future non-1-5 source.
+      var n = parseFloat(raw);
+      if(isNaN(n)) return null;
+      rawMin = (rawMin === undefined) ? 1 : rawMin;
+      rawMax = (rawMax === undefined) ? 5 : rawMax;
+      if(rawMax === rawMin) return null;
+      var scaled = 1 + ((n - rawMin) / (rawMax - rawMin)) * 4;
+      return Math.max(1, Math.min(5, Math.round(scaled)));
+    }
+
+    // screen_enter: wrap whichever screen-transition function this book actually
+    // uses (name differs by book — goScreen or goS), after the existing kit's
+    // own wrap, so this never replaces or skips the original transition.
+    var navName = (typeof window.goScreen === 'function') ? 'goScreen'
+                : (typeof window.goS === 'function') ? 'goS' : null;
+    if(navName){
+      var __cogOrigNav2 = window[navName];
+      window[navName] = function(id){
+        var ret = __cogOrigNav2.apply(this, arguments);
+        logEvent('screen_enter', { module: MODULE_TITLE, screen: id });
+        return ret;
+      };
+    }
+
+    // choice_selected: every MCQ/option-selection function in this suite is
+    // invoked via an onclick starting with "sel" (selRad, selCheck, selectFC,
+    // selRadCheck, etc.) — this listens passively for that click, it does not
+    // intercept or replace the selection itself.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[onclick^="sel"]');
+      if(!el) return;
+      // A click on a <label> wrapping a radio/checkbox <input> fires TWICE —
+      // once targeting the label (the real user gesture), once forwarded by
+      // the browser's native label-activation behavior targeting the input
+      // itself. Both bubble to this listener. Only the first (label-targeted)
+      // one should be processed, or every selection double-logs.
+      if(e.target.tagName === 'INPUT') return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var inputEl = el.querySelector('input');
+      var selectedChoice = inputEl ? inputEl.value : (el.textContent || '').trim().slice(0, 60);
+
+      // answer_changed: only meaningful for mutually-exclusive radio groups.
+      // Read the PREVIOUSLY checked option in this same group before the
+      // native click default-action toggles it (capture phase runs first).
+      var previousChoice = null;
+      if(inputEl && inputEl.type === 'radio' && inputEl.name && activeScreen){
+        var prevChecked = activeScreen.querySelector('input[name="'+inputEl.name+'"]:checked');
+        previousChoice = prevChecked ? prevChecked.value : null;
+      }
+
+      var episodeTitle = __cogGetEpisodeTitle(activeScreen);
+
+      logEvent('choice_selected', { module: MODULE_TITLE, episode: screenId, selectedChoice: selectedChoice, episodeTitle: episodeTitle });
+
+      if(previousChoice !== null && previousChoice !== selectedChoice){
+        logEvent('answer_changed', {
+          module: MODULE_TITLE, episode: screenId,
+          previousChoice: previousChoice, newChoice: selectedChoice, episodeTitle: episodeTitle
+        });
+      }
+
+      logEvent('answer_updated', {
+        module: MODULE_TITLE, screen: screenId, episode: screenId,
+        questionTitle: episodeTitle, questionType: 'mcq',
+        fieldName: inputEl ? (inputEl.name || inputEl.id) : '', fieldLabel: __cogGetFieldLabel(inputEl || el),
+        value: selectedChoice, previousValue: previousChoice,
+        allCurrentResponses: __cogScrapeScreenResponses(activeScreen)
+      });
+    }, true); // capture phase — must read state before the original handler can act on it
+
+    // episode_committed: fires on every click of the existing .btn-next commit
+    // button, reading whatever answer/reasoning/confidence inputs are present
+    // on the currently active screen at that moment. In Book 1 this lines up
+    // 1:1 with each of the 5 episodes. In the other books, .btn-next is reused
+    // as an internal commit gate at multiple sub-steps within an episode, so
+    // this fires once per gate, not once per episode — by design, flagged in
+    // the integration notes, not a bug.
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest('.btn-next');
+      if(!btn) return;
+      var activeScreen = document.querySelector('.screen.active');
+      if(!activeScreen) return;
+      // Snapshot state BEFORE the original handler (e.g. validateAndDebrief) runs.
+      var screenId = activeScreen.id;
+      var checkedInput = activeScreen.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked');
+      var answer = checkedInput ? checkedInput.value : null;
+      var textareaEl = activeScreen.querySelector('textarea');
+      var reasoning = textareaEl ? textareaEl.value : null;
+      var confEl = activeScreen.querySelector('input[id^="ctype-"], input[type="range"][id^="conf-"]');
+      var confidence = confEl ? confEl.value : null;
+      // Only actually log once the screen has changed — confirms the book's own
+      // validation accepted the commit. If validation rejected it (missing
+      // answer, reasoning too short, etc.) the screen stays the same and
+      // nothing is logged, since nothing was actually committed.
+      setTimeout(function(){
+        var nowActive = document.querySelector('.screen.active');
+        if(nowActive && nowActive.id !== screenId){
+          logEvent('episode_committed', {
+            module: MODULE_TITLE, episode: screenId,
+            answer: answer, reasoning: reasoning, confidence: confidence,
+            confidenceNormalized: __cogNormalizeConfidence1to5(confidence),
+            episodeTitle: __cogGetEpisodeTitle(activeScreen),
+            allCurrentResponses: __cogScrapeScreenResponses(activeScreen),
+            __cogScreenOverride: screenId
+          });
+        }
+      }, 0);
+    }, true); // capture phase — snapshot must happen before the original handler runs
+
+    // next_clicked: raw click signal on the commit/continue buttons, fired
+    // immediately regardless of whether validation later accepts it. This is
+    // intentionally broader than episode_committed (which only fires on a
+    // validated, accepted commit) — it captures attempted-forward-navigation
+    // intent for research purposes.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('.btn-next, .btn-continue');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('next_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // back_clicked: covers both back mechanisms in this suite — the
+    // dynamically-injected .cog-back-btn (calls cogBack()) and the static
+    // per-screen .btn-back (calls goScreen/goS directly).
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('.cog-back-btn, .btn-back');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('back_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // restart_clicked: the genuine "Restart Simulation" button. Matched by
+    // its onclick prefix specifically — .btn-retry is also reused by the
+    // unrelated "Submit Feedback" button in this suite, so a plain class
+    // match would have misfired on every feedback submission.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[onclick^="retryAll"]');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('restart_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // confidence_selected: covers both confidence-widget interaction paths in
+    // this suite — typing a number (.conf-type-inp / .conf-num-inp) and
+    // dragging the paired range slider (input.slider). Debounced 500ms so a
+    // slider drag or a multi-keystroke number entry logs once, not per tick.
+    // This ALSO populates window.COG_ANALYTICS.confidence — which the
+    // pre-existing kit declares but nothing was ever writing into, which is
+    // why confidenceSummary on module_completed has always been empty.
+    var __cogConfDebounce = {};
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t.matches || !t.matches('.conf-type-inp, .conf-num-inp, input.slider')) return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var val = t.value;
+      var key = screenId + ':' + (t.id || '');
+      clearTimeout(__cogConfDebounce[key]);
+      __cogConfDebounce[key] = setTimeout(function(){
+        var num = parseInt(val, 10);
+        if(!isNaN(num)){
+          window.COG_ANALYTICS = window.COG_ANALYTICS || {};
+          window.COG_ANALYTICS.confidence = window.COG_ANALYTICS.confidence || {};
+          window.COG_ANALYTICS.confidence[screenId] = num;
+        }
+        logEvent('confidence_selected', {
+          module: MODULE_TITLE, episode: screenId, confidenceValue: val,
+          confidenceNormalized: __cogNormalizeConfidence1to5(val),
+          episodeTitle: __cogGetEpisodeTitle(document.querySelector('.screen.active')),
+          fieldName: t.id, fieldLabel: 'Confidence'
+        });
+      }, 500);
+    }, true);
+
+    // answer_updated: unified event for number/text/textarea/select fields —
+    // MCQ/radio/checkbox selections are already covered above (choice_selected
+    // also fires answer_updated there). Confidence fields are intentionally
+    // excluded here (they have their own confidence_selected event already).
+    // Debounced 500ms per field so typing settles before logging.
+    var __cogAnswerUpdateDebounce = {};
+    var __cogPrevFieldValues = {};
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t.matches) return;
+      if(t.matches('.conf-type-inp, .conf-num-inp, input.slider')) return; // own event already
+      if(!t.matches('input[type="number"], input[type="text"], textarea, select')) return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var fieldKey = t.id || t.name || '';
+      if(!fieldKey) return;
+      var debounceKey = screenId + ':' + fieldKey;
+      var newVal = t.value;
+      clearTimeout(__cogAnswerUpdateDebounce[debounceKey]);
+      __cogAnswerUpdateDebounce[debounceKey] = setTimeout(function(){
+        var prevVal = __cogPrevFieldValues[debounceKey];
+        if(prevVal === newVal) return; // settled to the same value — nothing to report
+        __cogPrevFieldValues[debounceKey] = newVal;
+        var qType = (t.tagName === 'TEXTAREA') ? 'text' : (t.tagName === 'SELECT' ? 'dropdown' : (t.type === 'number' ? 'numeric' : 'text'));
+        logEvent('answer_updated', {
+          module: MODULE_TITLE, screen: screenId, episode: screenId,
+          questionTitle: __cogGetEpisodeTitle(activeScreen), questionType: qType,
+          fieldName: fieldKey, fieldLabel: __cogGetFieldLabel(t),
+          value: newVal, previousValue: (prevVal !== undefined ? prevVal : null),
+          allCurrentResponses: __cogScrapeScreenResponses(activeScreen)
+        });
+      }, 500);
+    }, true);
+
+    // feedback_rating_selected: passive listener alongside the pre-existing
+    // .cog-fb-opt onclick (which sets window.COG_ANALYTICS[field]) — never
+    // replaces it, just observes the same click.
+    document.addEventListener('click', function(e){
+      var opt = e.target.closest('.cog-fb-opt');
+      if(!opt) return;
+      var scale = opt.closest('.cog-fb-scale');
+      var field = scale ? scale.getAttribute('data-fb') : null;
+      var fieldMap = { difficulty: 'difficulty', engagement: 'engagement', conceptClarity: 'clarity' };
+      var val = opt.getAttribute('data-val');
+      logEvent('feedback_rating_selected', {
+        module: MODULE_TITLE,
+        feedbackType: fieldMap[field] || field || '',
+        selectedValue: val !== null ? parseInt(val, 10) : null
+      });
+    }, true);
+
+    // feedback_submitted + the deferred module_completed enrichment: wraps
+    // the pre-existing global cogSubmitFeedback() — runs AFTER it, never
+    // replaces its logic (setting comments/score on COG_ANALYTICS, showing
+    // the submitted message all still happen exactly as before).
+    var __cogOrigSubmitFeedback = window.cogSubmitFeedback;
+    if(typeof __cogOrigSubmitFeedback === 'function'){
+      window.cogSubmitFeedback = function(){
+        var ret = __cogOrigSubmitFeedback.apply(this, arguments);
+        var a = window.COG_ANALYTICS || {};
+        logEvent('feedback_submitted', {
+          module: MODULE_TITLE,
+          difficultyRating: (a.difficulty !== undefined && a.difficulty !== null) ? a.difficulty : null,
+          engagementRating: (a.engagement !== undefined && a.engagement !== null) ? a.engagement : null,
+          clarityRating: (a.conceptClarity !== undefined && a.conceptClarity !== null) ? a.conceptClarity : null,
+          comments: a.comments || ''
+        });
+        __cogSendModuleCompletedOnce();
+        return ret;
+      };
+    }
+    // episode_committed for the FINAL episode in Books 1-4, which commits via
+    // submitAll() — a structurally different function from validateAndDebrief,
+    // never covered by the .btn-next listener above. This is the actual fix
+    // for "component builder / final screen not tracked". Snapshots state
+    // BEFORE the original submitAll() runs (same capture-discipline as the
+    // .btn-next listener), and only logs if validation actually accepted the
+    // submission (sim hides / results show) — never logs a rejected attempt.
+    var __cogOrigSubmitAll = window.submitAll;
+    if(typeof __cogOrigSubmitAll === 'function'){
+      window.submitAll = function(){
+        var activeScreen = document.querySelector('.screen.active');
+        var screenId = activeScreen ? activeScreen.id : '';
+        var responses = __cogScrapeScreenResponses(activeScreen);
+        var checkedInput = activeScreen ? activeScreen.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked') : null;
+        var answer = checkedInput ? checkedInput.value : null;
+        var textareaEl = activeScreen ? activeScreen.querySelector('textarea') : null;
+        var reasoning = textareaEl ? textareaEl.value : null;
+        var confEl = activeScreen ? activeScreen.querySelector('input[id^="ctype-"], input[type="range"][id^="conf-"]') : null;
+        var confidence = confEl ? confEl.value : null;
+        // Prefer an id-based match (the precise leaf value element, e.g.
+        // #rate-total) over a class-based one — a combined selector's
+        // querySelector() returns the first DOM-order match regardless of
+        // specificity, which was wrongly grabbing the wrapping container
+        // (label + value concatenated) instead of just the value.
+        var totalEl = activeScreen ? (activeScreen.querySelector('[id*="total" i]') || activeScreen.querySelector('[class*="total" i]')) : null;
+        var totalCalculatedValue = totalEl ? totalEl.textContent.trim() : null;
+
+        var ret = __cogOrigSubmitAll.apply(this, arguments);
+
+        var simEl = document.getElementById('sim');
+        var resultsEl = document.getElementById('results-page');
+        var accepted = simEl && resultsEl && simEl.style.display === 'none' && resultsEl.style.display === 'block';
+        if(accepted){
+          var __cogCorrect3 = (typeof __cogLookupCorrectAnswer === 'function') ? __cogLookupCorrectAnswer(screenId) : null;
+          logEvent('episode_committed', {
+            module: MODULE_TITLE, episode: screenId,
+            answer: answer, reasoning: reasoning, confidence: confidence,
+            confidenceNormalized: __cogNormalizeConfidence1to5(confidence),
+            episodeTitle: __cogGetEpisodeTitle(activeScreen),
+            correctChoice: __cogCorrect3, isCorrect: (__cogCorrect3 !== null && answer !== null) ? (answer === __cogCorrect3) : null,
+            allCurrentResponses: responses,
+            totalCalculatedValue: totalCalculatedValue,
+            __cogScreenOverride: screenId
+          });
+        }
+        return ret;
+      };
+    }
+
+  }
+
+  // Sends module_completed exactly once, with whatever feedback ratings are
+  // available at the time it's sent. Called from two places — whichever
+  // happens first: (1) feedback_submitted, the common case, giving the
+  // fullest data; (2) the Return to Journey click, a safety net for learners
+  // who reach results but never submit feedback. The existing localStorage
+  // progress write (entry.status='completed' etc.) is unchanged and still
+  // happens immediately in __cogMarkComplete() — only the timing of this
+  // ANALYTICS event was moved, so a learner who skips feedback still gets a
+  // module_completed row, just without ratings.
+  function __cogSendModuleCompletedOnce(){
+    if(__cogModuleCompletedSent || !__cogLastCompletionEntry) return;
+    __cogModuleCompletedSent = true;
+    var entry = __cogLastCompletionEntry;
+    var a = window.COG_ANALYTICS || {};
+    logEvent('module_completed', {
+      module: MODULE_TITLE, score: entry.score, status: 'Completed',
+      confidenceSummary: entry.confidenceAvg, completionTimestamp: entry.completedAt,
+      timeSpentMs: entry.timeSpentMs,
+      difficultyRating: (a.difficulty !== undefined && a.difficulty !== null) ? a.difficulty : null,
+      engagementRating: (a.engagement !== undefined && a.engagement !== null) ? a.engagement : null,
+      clarityRating: (a.conceptClarity !== undefined && a.conceptClarity !== null) ? a.conceptClarity : null
+    });
+  }
+
+  function __cogWireProgressTracking(){
+    document.addEventListener('DOMContentLoaded', function(){
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      if(entry.status !== 'completed'){
+        entry.status = 'inprogress';
+        if(!entry.startTime) entry.startTime = Date.now();
+        p[MODULE_ID] = entry;
+        saveProgress(p);
+      }
+    });
+
+    var __cogOrigBuildResults = window.buildResults;
+    if(typeof __cogOrigBuildResults === 'function'){
+      window.buildResults = function(){
+        var ret = __cogOrigBuildResults.apply(this, arguments);
+        __cogMarkComplete();
+        return ret;
+      };
+    }
+
+    function __cogMarkComplete(){
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      var scoreEl = document.getElementById('res-score');
+      var scoreTxt = scoreEl ? scoreEl.textContent.trim() : '';
+      var scoreNum = parseInt(scoreTxt, 10);
+      var analytics = window.COG_ANALYTICS || {};
+      var startTime = entry.startTime || analytics.sessionStart || Date.now();
+
+      entry.status = 'completed';
+      entry.score = isNaN(scoreNum) ? (entry.score !== undefined ? entry.score : null) : scoreNum;
+      entry.confidence = analytics.confidence || entry.confidence || {};
+      entry.confidenceAvg = __cogAvgConfidence(entry.confidence);
+      entry.timeSpentMs = Date.now() - startTime;
+      entry.startTime = startTime;
+      entry.completedAt = new Date().toISOString();
+
+      p[MODULE_ID] = entry;
+      saveProgress(p);
+      __cogLastCompletionEntry = entry; // module_completed is now sent from
+      // feedback_submitted (preferred) or the Return-to-Journey click
+      // (fallback) — see __cogSendModuleCompletedOnce() — so it can include
+      // difficulty/engagement/clarity ratings given after this point.
+      __cogInjectReturnButton();
+    }
+
+    function __cogInjectReturnButton(){
+      var hero = document.querySelector('#results-page .res-hero');
+      if(!hero || hero.querySelector('.cog-return-journey-btn')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'cog-return-journey-wrap';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cog-return-journey-btn';
+      btn.textContent = '\u2190 Return to Journey';
+      btn.onclick = function(){ __cogSendModuleCompletedOnce(); window.location.href = 'CogniFi_TVM_Master.html'; };
+      wrap.appendChild(btn);
+      hero.appendChild(wrap);
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      var rp = document.getElementById('results-page');
+      if(rp && rp.style.display === 'block') __cogInjectReturnButton();
+    });
+  }
+})();
+</script>
+</body>
+</html>

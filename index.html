@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CogniFi — Time Value of Money Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c0a;--surface:#161410;--card:#1e1a16;--card2:#252018;--border:#2e2820;--border2:#3a3228;--gold:#d4a843;--gold2:#e8c875;--gold-dim:#7a5e20;--amber:#c4732a;--teal:#3a8c7e;--teal2:#4db8a6;--teal-dim:#1e4a44;--rust:#c4432a;--green:#3a8c52;--green2:#52c470;--green-dim:#1a3e26;--text:#f0ebe0;--text2:#c8c0b0;--text3:#8a8070;--text4:#5a5248;--shadow:0 8px 40px rgba(0,0,0,0.6);--shadow2:0 2px 16px rgba(0,0,0,0.4);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.65;}
+.wrap{max-width:920px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+
+.hub-eyebrow{font-family:'Fira Code',monospace;font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:0.9rem;}
+.hub-title{font-family:'Lora',serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;text-align:center;margin-bottom:0.6rem;}
+.hub-title em{font-style:italic;color:var(--gold);}
+.hub-sub{font-size:0.98rem;color:var(--text3);text-align:center;max-width:520px;margin:0 auto 2.5rem;font-weight:300;}
+
+/* ---------- registration ---------- */
+.reg-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.2rem;box-shadow:var(--shadow);max-width:480px;margin:0 auto;}
+.reg-card h3{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:1.5rem;}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1.1rem;}
+.fg label{font-size:0.8rem;color:var(--text3);font-weight:500;}
+.fg label .opt-tag{color:var(--text4);font-weight:400;font-style:italic;}
+.fg input,.fg select{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.7rem 0.9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;color:var(--text);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);}
+.fg select option{background:var(--card);}
+.fg .err-msg{font-size:0.75rem;color:var(--rust);display:none;margin-top:0.2rem;}
+.fg.invalid input,.fg.invalid select{border-color:var(--rust);}
+.fg.invalid .err-msg{display:block;}
+.btn-start{width:100%;background:var(--gold);color:#0e0c0a;border:none;border-radius:10px;padding:0.95rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.btn-start:hover{background:var(--gold2);transform:translateY(-1px);}
+
+/* ---------- progress dashboard ---------- */
+.dash{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.75rem;box-shadow:var(--shadow2);margin-bottom:2.25rem;}
+.dash-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.1rem;}
+.dash-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);}
+.dash-frac{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--gold2);}
+.dash-bar-track{height:8px;background:var(--surface);border-radius:6px;overflow:hidden;margin-bottom:1.3rem;}
+.dash-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal2));border-radius:6px;transition:width 0.5s ease;}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem;}
+@media(max-width:520px){.dash-stats{grid-template-columns:repeat(2,1fr)}}
+.dash-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.75rem 0.5rem;text-align:center;}
+.dash-stat-num{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;}
+.dash-stat-lbl{font-family:'Fira Code',monospace;font-size:0.56rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-top:0.2rem;}
+.dash-stat.completed .dash-stat-num{color:var(--green2);}
+.dash-stat.progress .dash-stat-num{color:var(--teal2);}
+.dash-stat.pending .dash-stat-num{color:var(--text3);}
+.dash-stat.skipped .dash-stat-num{color:var(--amber);}
+
+.hub-toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:0.5rem;}
+.welcome-line{font-size:0.9rem;color:var(--text3);}
+.welcome-line strong{color:var(--text);}
+.link-btn{background:none;border:none;color:var(--text4);font-size:0.78rem;text-decoration:underline;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+.link-btn:hover{color:var(--text3);}
+
+/* ---------- module list / visual path ---------- */
+.path{position:relative;}
+.module-card{position:relative;display:flex;align-items:center;gap:1.1rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.15rem 1.3rem;cursor:pointer;transition:border-color 0.2s,background 0.2s;}
+.module-card:hover{border-color:var(--gold-dim);background:var(--card2);}
+.path-connector{width:2px;height:22px;background:var(--border2);margin:0 auto;}
+.path-connector.done{background:var(--green-dim);}
+.m-icon{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;border:1.5px solid var(--border2);background:var(--surface);color:var(--text3);}
+.m-icon.completed{background:var(--green-dim);border-color:var(--green2);color:var(--green2);}
+.m-icon.inprogress{background:var(--teal-dim);border-color:var(--teal2);color:var(--teal2);}
+.m-icon.skipped{background:rgba(196,115,42,0.12);border-color:var(--amber);color:var(--amber);}
+.m-icon.pending{background:var(--surface);border-color:var(--border2);color:var(--text4);}
+.m-body{flex:1;min-width:0;}
+.m-num{font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text4);margin-bottom:0.2rem;}
+.m-title{font-family:'Lora',serif;font-size:1.08rem;font-weight:700;color:var(--text);}
+.m-status{font-family:'Fira Code',monospace;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:0.25rem;}
+.m-status.completed{color:var(--green2);}
+.m-status.inprogress{color:var(--teal2);}
+.m-status.skipped{color:var(--amber);}
+.m-status.pending{color:var(--text4);}
+.m-meta{font-size:0.78rem;color:var(--text3);margin-top:0.3rem;}
+.m-meta span{margin-right:0.8rem;}
+.m-arrow{color:var(--text4);font-size:1.1rem;flex-shrink:0;}
+
+/* ---------- intro / detail screen ---------- */
+.screen{display:none;}
+.screen.active{display:block;}
+.intro-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.2rem;box-shadow:var(--shadow);max-width:600px;margin:0 auto;}
+.intro-eyebrow{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;}
+.intro-title{font-family:'Lora',serif;font-size:1.6rem;font-weight:700;margin-bottom:1.4rem;line-height:1.3;}
+.intro-section-lbl{font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.6rem;margin-top:1.4rem;}
+.concept-list{list-style:none;}
+.concept-list li{font-size:0.95rem;color:var(--text2);padding:0.4rem 0 0.4rem 1.3rem;position:relative;}
+.concept-list li::before{content:"•";color:var(--gold);position:absolute;left:0.25rem;}
+.intro-meta-row{display:flex;gap:1.2rem;margin-top:1.4rem;flex-wrap:wrap;}
+.intro-meta{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.7rem 1rem;flex:1;min-width:140px;}
+.intro-meta-lbl{font-family:'Fira Code',monospace;font-size:0.56rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text4);margin-bottom:0.25rem;}
+.intro-meta-val{font-size:0.92rem;font-weight:600;color:var(--text);}
+.btn-row{display:flex;flex-direction:column;gap:0.7rem;margin-top:2rem;}
+.btn{border-radius:10px;padding:0.9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.96rem;font-weight:700;cursor:pointer;transition:all 0.2s;border:1.5px solid transparent;text-align:center;}
+.btn-primary{background:var(--gold);color:#0e0c0a;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-secondary{background:transparent;border-color:var(--border2);color:var(--text2);}
+.btn-secondary:hover{border-color:var(--text3);}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text4);font-weight:500;}
+.btn-ghost:hover{color:var(--text3);}
+
+/* ---------- journey complete / reset ---------- */
+.complete-banner{background:linear-gradient(135deg,var(--green-dim),var(--card));border:1px solid var(--green);border-radius:16px;padding:1.4rem 1.6rem;text-align:center;margin-bottom:2rem;}
+.complete-banner .t{font-family:'Lora',serif;font-weight:700;font-size:1.1rem;color:var(--green2);margin-bottom:0.3rem;}
+.complete-banner .s{font-size:0.85rem;color:var(--text3);}
+.reset-row{text-align:center;margin-top:2.5rem;}
+.reset-btn{background:none;border:1.5px solid var(--border2);color:var(--text4);border-radius:10px;padding:0.6rem 1.2rem;font-size:0.8rem;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all 0.2s;}
+.reset-btn:hover{border-color:var(--rust);color:var(--rust);}
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:200;padding:1.5rem;}
+.confirm-overlay.show{display:flex;}
+.confirm-box{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:1.8rem;max-width:380px;box-shadow:var(--shadow);}
+.confirm-box h4{font-family:'Lora',serif;font-size:1.1rem;margin-bottom:0.6rem;}
+.confirm-box p{font-size:0.88rem;color:var(--text3);margin-bottom:1.4rem;line-height:1.6;}
+.confirm-box .btn-row{margin-top:0;flex-direction:row;}
+
+.fade{animation:fadeUp 0.35s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hub-eyebrow">CogniFi · World 1</div>
+  <div class="hub-title">Time Value of <em>Money</em> Journey</div>
+  <div class="hub-sub">Six modules. One continuous story. Each one builds the intuition the next one needs.</div>
+
+  <!-- ============ REGISTRATION SCREEN ============ -->
+  <div id="registration" class="screen">
+    <div class="reg-card fade">
+      <h3>Before You Begin</h3>
+      <div class="fg" id="fg-name">
+        <label for="regName">Full Name</label>
+        <input type="text" id="regName" autocomplete="off">
+        <div class="err-msg">Please enter your full name.</div>
+      </div>
+      <div class="fg" id="fg-roll">
+        <label for="regRoll">Roll Number</label>
+        <input type="text" id="regRoll" autocomplete="off">
+        <div class="err-msg">Please enter your roll number.</div>
+      </div>
+      <div class="fg" id="fg-prog">
+        <label for="regProg">Programme</label>
+        <select id="regProg">
+          <option value="">Select…</option>
+          <option>MBA — Finance</option>
+          <option>MBA — General</option>
+          <option>BBA</option>
+          <option>CA / CMA</option>
+          <option>Working Professional</option>
+          <option>Other</option>
+        </select>
+        <div class="err-msg">Please select your programme.</div>
+      </div>
+      <div class="fg" id="fg-customProg" style="display:none">
+        <label for="regCustomProg">Programme Name</label>
+        <input type="text" id="regCustomProg" autocomplete="off" placeholder="Please specify your programme">
+        <div class="err-msg">Please specify your programme.</div>
+      </div>
+      <div class="fg" id="fg-year">
+        <label for="regYear">Year</label>
+        <select id="regYear">
+          <option value="">Select…</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>Final Year</option>
+        </select>
+        <div class="err-msg">Please select your year.</div>
+      </div>
+      <div class="fg" id="fg-email">
+        <label for="regEmail">Email ID</label>
+        <input type="email" id="regEmail" autocomplete="off">
+        <div class="err-msg">Please enter your email ID.</div>
+      </div>
+      <div class="fg" id="fg-mobile">
+        <label for="regMobile">Mobile Number <span class="opt-tag">(optional)</span></label>
+        <input type="text" id="regMobile" autocomplete="off">
+      </div>
+      <button class="btn-start" id="regSubmitBtn">Begin Journey</button>
+    </div>
+  </div>
+
+  <!-- ============ HUB SCREEN ============ -->
+  <div id="hub" class="screen">
+
+    <div class="hub-toprow">
+      <div class="welcome-line">Welcome, <strong id="welcomeName">—</strong></div>
+      <button class="link-btn" id="editRegBtn">Edit details</button>
+    </div>
+
+    <div id="completeBanner" style="display:none" class="complete-banner">
+      <div class="t">✓ Journey Complete</div>
+      <div class="s">You've worked through every module in the Time Value of Money world.</div>
+    </div>
+
+    <div class="dash">
+      <div class="dash-top">
+        <span class="dash-label">Overall Progress</span>
+        <span class="dash-frac" id="dashFrac">0 / 6 Completed</span>
+      </div>
+      <div class="dash-bar-track"><div class="dash-bar-fill" id="dashBarFill" style="width:0%"></div></div>
+      <div class="dash-stats">
+        <div class="dash-stat completed"><div class="dash-stat-num" id="statCompleted">0</div><div class="dash-stat-lbl">Completed</div></div>
+        <div class="dash-stat progress"><div class="dash-stat-num" id="statProgress">0</div><div class="dash-stat-lbl">In Progress</div></div>
+        <div class="dash-stat pending"><div class="dash-stat-num" id="statPending">6</div><div class="dash-stat-lbl">Pending</div></div>
+        <div class="dash-stat skipped"><div class="dash-stat-num" id="statSkipped">0</div><div class="dash-stat-lbl">Skipped</div></div>
+      </div>
+    </div>
+
+    <div class="path" id="pathList"></div>
+
+    <div class="reset-row">
+      <button class="reset-btn" id="resetBtn">Reset Journey</button>
+    </div>
+
+  </div>
+
+  <!-- ============ INTRO SCREEN ============ -->
+  <div id="intro" class="screen">
+    <div class="intro-card fade" id="introCard"></div>
+  </div>
+
+</div>
+
+<!-- Reset confirmation overlay -->
+<div class="confirm-overlay" id="resetOverlay">
+  <div class="confirm-box fade">
+    <h4>Reset the entire journey?</h4>
+    <p>This clears all progress, scores, time spent, and your registration details. You'll start from a clean first-time experience.</p>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="resetCancelBtn" style="flex:1">Cancel</button>
+      <button class="btn btn-primary" id="resetConfirmBtn" style="flex:1;background:var(--rust);color:#fff">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const MODULES = [
+  {
+    id:'rrr', file:'CogniFi_TVM_Book1_Required_Rate_of_Return.html',
+    num:'BOOK 1', title:'Required Rate of Return',
+    concepts:['Why "interest rate" is built from several components, not one number','Liquidity vs. wealth — having assets is not the same as having cash','How relationships and risk silently change the rate someone charges'],
+    time:'15–20 minutes'
+  },
+  {
+    id:'fv', file:'CogniFi_TVM_Book2_Future_Value.html',
+    num:'BOOK 2', title:'Future Value',
+    concepts:['Why ₹1,000 today is not the same as ₹1,000 a year from now','Building the future value relationship from first principles','Reading and using the Future Value Interest Factor'],
+    time:'12–18 minutes'
+  },
+  {
+    id:'cd', file:'CogniFi_TVM_Book3_Compounding_Discounting.html',
+    num:'BOOK 3', title:'Compounding & Discounting',
+    concepts:['Compounding forward vs. discounting backward — two directions, one idea','Reading FVIF and PVIF factor tables with confidence','Locking in single-cash-flow valuation before scale breaks it'],
+    time:'15–20 minutes'
+  },
+  {
+    id:'ucf', file:'CogniFi_TVM_Book4_Uneven_Cashflows.html',
+    num:'BOOK 4', title:'Uneven Cash Flows',
+    concepts:['Why an asset is worth the present value of its future cash flows','Accumulating uneven, irregular cash flows correctly','Spotting when someone is negotiating against themselves'],
+    time:'15–20 minutes'
+  },
+  {
+    id:'fva', file:'CogniFi_TVM_Book5_Story1_FutureValue_Nishkarsh.html',
+    num:'BOOK 5 · STORY 1', title:'Future Value of an Annuity — Nishkarsh\'s Future',
+    concepts:['Future Value of an Annuity and the Sinking Fund Factor','Why equal, regular deposits behave differently from one lump sum','Annuity Due vs. ordinary annuity — when the extra period matters'],
+    time:'18–25 minutes'
+  },
+  {
+    id:'pv', file:'CogniFi_TVM_Book5_Story2_PresentValue_Gachibowli.html',
+    num:'BOOK 5 · STORY 2', title:'Present Value of an Annuity — The Flat Near Gachibowli',
+    concepts:['Present Value of an Annuity and the Capital Recovery Factor','Why an EMI barely touches principal in the early months','Reading and building a loan amortization schedule by hand'],
+    time:'20–25 minutes'
+  }
+];
+
+const PROGRESS_KEY = 'cognifi_progress';
+const REG_KEY = 'cognifi_registration';
+
+/* ============================================================
+   ANALYTICS LOGGER — fire-and-forget, never blocks the learner
+   ============================================================ */
+var LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbx0suQGY7kTx7djYMteDyoS3l9xlIzYF-iC97cQAxo6qicjVfQzhnckBxTbvHdwovKJ/exec";
+function cogGenerateSessionId(){
+  return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+}
+
+function cogGetLearner(){
+  try{
+    const r = JSON.parse(localStorage.getItem(REG_KEY));
+    if(!r) return {};
+    return {
+      sessionId: r.sessionId || '',
+      name: r.name || '',
+      email: r.email || '',
+      rollNumber: r.roll || '',
+      programme: r.customProgramme ? (r.programme + ' - ' + r.customProgramme) : (r.programme || ''),
+      year: r.year || '',
+      mobile: r.mobile || ''
+    };
+  }catch(e){ return {}; }
+}
+function logEvent(eventType, payload){
+  try{
+    const learner = cogGetLearner();
+    const body = Object.assign({
+      eventType: eventType, event: eventType,
+      timestamp: new Date().toISOString(),
+      learner: learner.email || learner.name || 'unknown',
+      student: learner.email || learner.name || 'unknown'
+    }, learner, payload || {});
+    if(typeof fetch === 'function'){
+      fetch(LOG_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify(body)
+      }).catch(function(){});
+    }
+  }catch(e){ /* fail silently — never interrupt the learner */ }
+}
+
+/* ============================================================
+   STATE HELPERS
+   ============================================================ */
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }catch(e){}
+}
+function loadReg(){
+  try{ return JSON.parse(localStorage.getItem(REG_KEY)); }catch(e){ return null; }
+}
+function saveReg(r){
+  try{ localStorage.setItem(REG_KEY, JSON.stringify(r)); }catch(e){}
+}
+let progress = loadProgress();
+function getStatus(id){ return (progress[id] && progress[id].status) || 'pending'; }
+function setModule(id, patch){
+  progress[id] = Object.assign({status:'pending'}, progress[id]||{}, patch);
+  saveProgress(progress);
+}
+
+let activeModuleId = null;
+
+/* ============================================================
+   SCREEN SWITCHING
+   ============================================================ */
+function showScreen(id){
+  ['registration','hub','intro'].forEach(s=>{
+    document.getElementById(s).classList.toggle('active', s===id);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   REGISTRATION
+   ============================================================ */
+function validateField(fgId, value){
+  const fg = document.getElementById(fgId);
+  const ok = value.trim().length > 0;
+  fg.classList.toggle('invalid', !ok);
+  return ok;
+}
+
+function isOtherProgramme(){
+  return document.getElementById('regProg').value === 'Other';
+}
+
+function updateProgDependentFields(){
+  const customFg = document.getElementById('fg-customProg');
+  const yearFg = document.getElementById('fg-year');
+  if(isOtherProgramme()){
+    if(customFg.style.display === 'none'){
+      customFg.style.display = '';
+      // retrigger the fade-in animation
+      customFg.classList.remove('fade');
+      void customFg.offsetWidth;
+      customFg.classList.add('fade');
+    }
+    yearFg.style.display = 'none';
+    yearFg.classList.remove('invalid');
+    document.getElementById('regYear').value = '';
+  } else {
+    customFg.style.display = 'none';
+    customFg.classList.remove('invalid');
+    document.getElementById('regCustomProg').value = '';
+    yearFg.style.display = '';
+  }
+}
+document.getElementById('regProg').addEventListener('change', updateProgDependentFields);
+
+document.getElementById('regSubmitBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('regName').value;
+  const roll = document.getElementById('regRoll').value;
+  const prog = document.getElementById('regProg').value;
+  const customProg = document.getElementById('regCustomProg').value;
+  const year = document.getElementById('regYear').value;
+  const email = document.getElementById('regEmail').value;
+  const mobile = document.getElementById('regMobile').value;
+  const otherSelected = prog === 'Other';
+
+  const okName = validateField('fg-name', name);
+  const okRoll = validateField('fg-roll', roll);
+  const okProg = validateField('fg-prog', prog);
+  const okCustomProg = otherSelected ? validateField('fg-customProg', customProg) : true;
+  const okYear = otherSelected ? true : validateField('fg-year', year);
+  const okEmail = validateField('fg-email', email);
+
+  if(!(okName && okRoll && okProg && okCustomProg && okYear && okEmail)){
+    const firstInvalid = document.querySelector('.fg.invalid');
+    if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const existingReg = loadReg();
+  const sessionId = (existingReg && existingReg.sessionId) || cogGenerateSessionId();
+
+  const reg = {
+    sessionId: sessionId,
+    name: name.trim(),
+    roll: roll.trim(),
+    programme: prog.trim(),
+    year: otherSelected ? null : year.trim(),
+    email: email.trim(),
+    mobile: mobile.trim() || null,
+    registeredAt: new Date().toISOString()
+  };
+  if(otherSelected) reg.customProgramme = customProg.trim();
+
+  saveReg(reg);
+  logEvent('registration_complete', {
+    name: reg.name, email: reg.email, rollNumber: reg.roll,
+    programme: reg.programme, customProgramme: reg.customProgramme || null,
+    year: reg.year, mobile: reg.mobile
+  });
+
+  renderHub();
+  showScreen('hub');
+});
+document.getElementById('editRegBtn').addEventListener('click', ()=>{
+  const r = loadReg();
+  if(r){
+    document.getElementById('regName').value = r.name || '';
+    document.getElementById('regRoll').value = r.roll || '';
+    document.getElementById('regProg').value = r.programme || '';
+    document.getElementById('regCustomProg').value = r.customProgramme || '';
+    document.getElementById('regYear').value = r.year || '';
+    document.getElementById('regEmail').value = r.email || '';
+    document.getElementById('regMobile').value = r.mobile || '';
+    updateProgDependentFields();
+  }
+  showScreen('registration');
+});
+
+/* ============================================================
+   RENDER: HUB
+   ============================================================ */
+function fmtDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+}
+function fmtTime(ms){
+  if(!ms) return '';
+  const mins = Math.max(1, Math.round(ms/60000));
+  return mins + ' min';
+}
+
+function renderHub(){
+  const reg = loadReg();
+  document.getElementById('welcomeName').textContent = reg ? reg.name : '—';
+
+  const counts = {completed:0, inprogress:0, pending:0, skipped:0};
+  MODULES.forEach(m=>{
+    const s = getStatus(m.id);
+    if(s==='completed') counts.completed++;
+    else if(s==='inprogress') counts.inprogress++;
+    else if(s==='skipped') counts.skipped++;
+    else counts.pending++;
+  });
+  document.getElementById('dashFrac').textContent = counts.completed + ' / ' + MODULES.length + ' Completed';
+  document.getElementById('dashBarFill').style.width = Math.round(counts.completed/MODULES.length*100) + '%';
+  document.getElementById('statCompleted').textContent = counts.completed;
+  document.getElementById('statProgress').textContent = counts.inprogress;
+  document.getElementById('statPending').textContent = counts.pending;
+  document.getElementById('statSkipped').textContent = counts.skipped;
+  document.getElementById('completeBanner').style.display = (counts.completed===MODULES.length) ? 'block' : 'none';
+  if(counts.completed===MODULES.length && !localStorage.getItem('cognifi_journey_completed_logged')){
+    logEvent('journey_completed', {});
+    try{ localStorage.setItem('cognifi_journey_completed_logged', '1'); }catch(e){}
+  }
+
+  const iconFor = {completed:'✓', inprogress:'◐', skipped:'↷', pending:''};
+  const list = document.getElementById('pathList');
+  list.innerHTML = '';
+  MODULES.forEach((m, idx)=>{
+    const s = getStatus(m.id);
+    const entry = progress[m.id] || {};
+    if(idx>0){
+      const conn = document.createElement('div');
+      conn.className = 'path-connector' + (getStatus(MODULES[idx-1].id)==='completed' ? ' done':'');
+      list.appendChild(conn);
+    }
+
+    let metaHTML = '';
+    if(s==='completed'){
+      const parts = [];
+      if(entry.score!=null) parts.push('<span>Score: '+entry.score+'%</span>');
+      if(entry.timeSpentMs) parts.push('<span>'+fmtTime(entry.timeSpentMs)+'</span>');
+      if(entry.confidenceAvg!=null) parts.push('<span>Confidence: '+entry.confidenceAvg+'/10</span>');
+      if(entry.completedAt) parts.push('<span>'+fmtDate(entry.completedAt)+'</span>');
+      metaHTML = '<div class="m-meta">'+parts.join('')+'</div>';
+    } else if(s==='inprogress' && entry.startTime){
+      metaHTML = '<div class="m-meta"><span>Started '+fmtDate(new Date(entry.startTime).toISOString())+'</span></div>';
+    }
+
+    const card = document.createElement('div');
+    card.className = 'module-card fade';
+    card.innerHTML =
+      '<div class="m-icon '+s+'">'+(iconFor[s] || (idx+1))+'</div>'+
+      '<div class="m-body">'+
+        '<div class="m-num">'+m.num+'</div>'+
+        '<div class="m-title">'+m.title+'</div>'+
+        '<div class="m-status '+s+'">'+statusLabel(s)+'</div>'+
+        metaHTML+
+      '</div>'+
+      '<div class="m-arrow">›</div>';
+    card.addEventListener('click', ()=>openIntro(m.id));
+    list.appendChild(card);
+  });
+}
+function statusLabel(s){
+  return {completed:'Completed', inprogress:'In Progress', skipped:'Skipped', pending:'Not Started'}[s] || 'Not Started';
+}
+
+/* ============================================================
+   INTRO SCREEN
+   ============================================================ */
+function openIntro(id){
+  activeModuleId = id;
+  const m = MODULES.find(x=>x.id===id);
+  const s = getStatus(id);
+  const card = document.getElementById('introCard');
+  card.innerHTML =
+    '<div class="intro-eyebrow">'+m.num+'</div>'+
+    '<div class="intro-title">'+m.title+'</div>'+
+    '<div class="intro-section-lbl">Concepts Covered</div>'+
+    '<ul class="concept-list">'+m.concepts.map(c=>'<li>'+c+'</li>').join('')+'</ul>'+
+    '<div class="intro-meta-row">'+
+      '<div class="intro-meta"><div class="intro-meta-lbl">Estimated Time</div><div class="intro-meta-val">'+m.time+'</div></div>'+
+      '<div class="intro-meta"><div class="intro-meta-lbl">Current Status</div><div class="intro-meta-val">'+statusLabel(s)+'</div></div>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-primary" id="introStartBtn">'+(s==='inprogress' ? 'Resume Module' : (s==='completed' ? 'Revisit Module' : 'Start Module'))+'</button>'+
+      '<button class="btn btn-secondary" id="introSkipBtn">Skip For Now</button>'+
+      '<button class="btn btn-ghost" id="introBackBtn">Return to Journey Hub</button>'+
+    '</div>';
+
+  document.getElementById('introStartBtn').addEventListener('click', startModule);
+  document.getElementById('introSkipBtn').addEventListener('click', ()=>{
+    setModule(id, {status:'skipped'});
+    logEvent('module_skipped', { module: m.title });
+    renderHub(); showScreen('hub');
+  });
+  document.getElementById('introBackBtn').addEventListener('click', ()=>showScreen('hub'));
+
+  showScreen('intro');
+}
+
+/* ============================================================
+   START MODULE — single-tab navigation, no polling, no confirm screen
+   ============================================================ */
+function startModule(){
+  const id = activeModuleId;
+  const m = MODULES.find(x=>x.id===id);
+  const existing = progress[id] || {};
+  // Preserve startTime if resuming; only set it fresh if this is a new attempt.
+  if(existing.status !== 'completed'){
+    setModule(id, {status:'inprogress', startTime: existing.startTime || Date.now()});
+  }
+  logEvent('module_started', { module: m.title });
+  window.location.href = m.file;
+}
+
+/* ============================================================
+   RESET JOURNEY
+   ============================================================ */
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  document.getElementById('resetOverlay').classList.add('show');
+});
+document.getElementById('resetCancelBtn').addEventListener('click', ()=>{
+  document.getElementById('resetOverlay').classList.remove('show');
+});
+document.getElementById('resetConfirmBtn').addEventListener('click', ()=>{
+  try{
+    localStorage.removeItem(PROGRESS_KEY);
+    localStorage.removeItem(REG_KEY);
+    localStorage.removeItem('cognifi_journey_completed_logged');
+  }catch(e){}
+  document.getElementById('resetOverlay').classList.remove('show');
+  progress = {};
+  ['regName','regRoll','regProg','regCustomProg','regYear','regEmail','regMobile'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.fg.invalid').forEach(fg=>fg.classList.remove('invalid'));
+  updateProgDependentFields();
+  showScreen('registration');
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  progress = loadProgress();
+  const reg = loadReg();
+  if(reg){
+    renderHub();
+    showScreen('hub');
+  } else {
+    showScreen('registration');
+  }
+})();
+</script>
+</body>
+</html>

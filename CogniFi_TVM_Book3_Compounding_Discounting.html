@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CogniFi — Compounding & Discounting</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0c0a;--surface:#161410;--card:#1e1a16;--card2:#252018;
+  --border:#2e2820;--border2:#3a3228;
+  --gold:#d4a843;--gold2:#e8c875;--gold-dim:#7a5e20;
+  --amber:#c4732a;--teal:#3a8c7e;--teal2:#4db8a6;--teal-dim:#1e4a44;
+  --rust:#c4432a;--rust-dim:#5a1e12;
+  --green:#3a8c52;--green2:#52c470;--green-dim:#1a3e26;
+  --blue:#3a6c8c;--blue2:#4da8d8;
+  --text:#f0ebe0;--text2:#c8c0b0;--text3:#8a8070;--text4:#5a5248;
+  --shadow:0 8px 40px rgba(0,0,0,0.6);--shadow2:0 2px 16px rgba(0,0,0,0.4);
+  --fs-body:17px;--fs-sm:15px;--fs-xs:13px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:var(--fs-body);line-height:1.75;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.4;}
+
+/* LANDING */
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;position:relative;overflow:hidden;}
+#landing::before{content:'';position:absolute;top:-20%;left:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(212,168,67,0.06) 0%,transparent 70%);pointer-events:none;}
+#landing::after{content:'';position:absolute;bottom:-10%;right:-10%;width:50%;height:60%;background:radial-gradient(ellipse,rgba(58,140,126,0.05) 0%,transparent 70%);pointer-events:none;}
+.land-eyebrow{font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
+.land-title{font-family:'Lora',serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:700;text-align:center;line-height:1.2;max-width:640px;margin-bottom:0.75rem;}
+.land-title em{font-style:italic;color:var(--gold);}
+.land-sub{font-size:1rem;color:var(--text3);text-align:center;max-width:500px;font-weight:300;margin-bottom:3rem;}
+.land-divider{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:0 auto 3rem;}
+.parts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;max-width:600px;width:100%;margin-bottom:2.5rem;}
+@media(max-width:560px){.parts-grid{grid-template-columns:1fr}}
+.part-chip{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;}
+.part-chip-num{font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--gold-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.3rem;}
+.part-chip-label{font-size:var(--fs-xs);color:var(--text2);font-weight:500;line-height:1.4;}
+.land-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:460px;width:100%;box-shadow:var(--shadow);}
+.land-form h3{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:1.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:420px){.form-row{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.fg label{font-size:var(--fs-xs);color:var(--text3);font-weight:500;}
+.fg input,.fg select{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.65rem 0.9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);}
+.fg select option{background:var(--card);}
+.btn-start{width:100%;background:var(--gold);color:#0e0c0a;border:none;border-radius:10px;padding:0.95rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.btn-start:hover{background:var(--gold2);transform:translateY(-1px);}
+
+/* SIM SHELL */
+#sim{display:none;}
+#results-page{display:none;}
+.sim-header{background:var(--surface);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:100;}
+.sim-brand{font-family:'Lora',serif;font-size:1.05rem;color:var(--gold);font-weight:700;}
+.sim-chapter{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);letter-spacing:2px;text-transform:uppercase;}
+.sim-who{font-size:var(--fs-sm);color:var(--text3);background:var(--card);border-radius:6px;padding:0.2rem 0.65rem;border:1px solid var(--border);}
+.progress-wrap{height:3px;background:var(--border);position:sticky;top:54px;z-index:99;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal2));transition:width 0.5s ease;width:0%;}
+.sim-body{max-width:820px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+
+/* SCREEN CARD */
+.sc-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow2);animation:fadeUp 0.5s ease both;}
+.sc-banner{background:linear-gradient(135deg,var(--surface),var(--card2));border-bottom:1px solid var(--border);padding:1.75rem 2rem;display:flex;align-items:center;gap:1.25rem;}
+.sc-icon{width:52px;height:52px;border-radius:50%;background:rgba(212,168,67,0.1);border:1.5px solid rgba(212,168,67,0.25);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.sc-meta{flex:1;}
+.sc-tag{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+.sc-title{font-family:'Lora',serif;font-size:1.4rem;font-weight:700;color:var(--text);line-height:1.3;}
+.sc-body{padding:2rem;}
+
+/* PROSE */
+.prose p{font-size:var(--fs-body);color:var(--text2);margin-bottom:1.1rem;line-height:1.8;}
+.prose p:last-child{margin-bottom:0;}
+.prose strong{color:var(--text);font-weight:600;}
+.callout{background:var(--card2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.1rem 1.35rem;margin:1.35rem 0;font-size:var(--fs-body);color:var(--text2);line-height:1.75;}
+.callout.teal{border-left-color:var(--teal2);}
+.callout.rust{border-left-color:var(--rust);}
+.callout.green{border-left-color:var(--green2);}
+.dialogue{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.6rem;margin:1.35rem 0;position:relative;}
+.dialogue::before{content:'"';position:absolute;top:-0.5rem;left:1rem;font-family:'Lora',serif;font-size:3rem;color:var(--gold-dim);line-height:1;}
+.dialogue-text{font-family:'Lora',serif;font-style:italic;font-size:var(--fs-body);color:var(--text2);line-height:1.75;padding-top:0.5rem;}
+.dialogue-who{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:0.75rem;}
+
+/* DECISION */
+.decision-block{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:1.6rem;margin-top:2rem;}
+.decision-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:1rem;}
+.decision-q{font-family:'Lora',serif;font-style:italic;font-size:1.05rem;color:var(--text);margin-bottom:1.35rem;line-height:1.7;border-left:2px solid var(--gold);padding-left:1rem;}
+.radio-list{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.35rem;}
+.radio-opt{display:flex;align-items:flex-start;gap:0.8rem;padding:0.9rem 1.1rem;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color 0.2s,background 0.2s;}
+.radio-opt:hover{border-color:var(--gold-dim);background:rgba(212,168,67,0.04);}
+.radio-opt.sel{border-color:var(--gold);background:rgba(212,168,67,0.07);}
+.radio-opt input[type=radio]{margin-top:4px;accent-color:var(--gold);flex-shrink:0;}
+.radio-opt-text{font-size:var(--fs-body);color:var(--text2);line-height:1.55;}
+textarea.sim-ta{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:10px;padding:0.9rem 1.1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-body);color:var(--text);resize:vertical;min-height:90px;outline:none;line-height:1.65;transition:border-color 0.2s;}
+textarea.sim-ta:focus{border-color:var(--gold);}
+.wc{font-family:'Fira Code',monospace;font-size:0.68rem;text-align:right;margin-top:0.3rem;color:var(--text4);}
+.wc.ok{color:var(--green2);}.wc.short{color:var(--rust);}
+.conf-wrap{background:var(--card2);border-radius:10px;padding:1.1rem 1.35rem;margin-top:1.25rem;}
+.conf-label{font-size:var(--fs-sm);color:var(--text3);margin-bottom:0.75rem;}
+.conf-row{display:flex;align-items:center;gap:0.75rem;}
+.conf-end{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);white-space:nowrap;}
+input[type=range].slider{flex:1;accent-color:var(--gold);cursor:pointer;}
+input[type=range].slider:disabled{opacity:0.3;cursor:not-allowed;}
+.conf-type-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;}
+.conf-type-label{font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;white-space:nowrap;}
+.conf-type-inp{background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.6rem;font-family:'Fira Code',monospace;font-size:1rem;color:var(--gold);outline:none;width:60px;text-align:center;transition:border-color 0.2s;}
+.conf-type-inp:focus{border-color:var(--gold);}
+.conf-hint{font-size:var(--fs-xs);color:var(--rust);font-family:'Fira Code',monospace;margin-top:0.4rem;display:none;}
+.conf-hint.show{display:block;}
+.conf-val{font-family:'Fira Code',monospace;font-size:1.05rem;font-weight:500;color:var(--gold);min-width:20px;text-align:center;}
+.num-row{display:flex;align-items:center;gap:0.75rem;margin-top:0.75rem;}
+.num-prefix{font-size:1rem;color:var(--text3);font-weight:600;}
+.num-inp{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.6rem 0.9rem;font-family:'Fira Code',monospace;font-size:1.05rem;color:var(--text);outline:none;width:150px;transition:border-color 0.2s;text-align:center;}
+.num-inp:focus{border-color:var(--gold);}
+.num-suffix{font-size:var(--fs-sm);color:var(--text3);}
+
+/* NAV */
+.sim-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0 0;}
+.btn-back{background:transparent;border:1.5px solid var(--border2);border-radius:9px;padding:0.7rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text3);cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{border-color:var(--text3);color:var(--text);}
+.btn-next{background:var(--gold);color:#0e0c0a;border:none;border-radius:9px;padding:0.7rem 1.85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(212,168,67,0.25);}
+.btn-next:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-submit{background:linear-gradient(135deg,var(--teal),var(--teal-dim));color:var(--text);border:none;border-radius:9px;padding:0.7rem 1.85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-submit:hover{transform:translateY(-1px);}
+.step-info{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);letter-spacing:1px;}
+.err{font-size:var(--fs-sm);color:var(--rust);margin-top:0.5rem;display:none;background:rgba(196,67,42,0.08);border:1px solid rgba(196,67,42,0.25);border-radius:8px;padding:0.6rem 0.9rem;}
+.err.show{display:block;}
+
+/* FORMULA BOX */
+.formula-box{background:linear-gradient(135deg,#1a1508,#0e1a18);border:1.5px solid var(--gold-dim);border-radius:16px;padding:2rem;margin:1.5rem 0;}
+.formula-eyebrow{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.formula-main{font-family:'Lora',serif;font-size:1.6rem;font-weight:700;color:var(--gold);margin-bottom:0.5rem;}
+.formula-sub{font-size:var(--fs-sm);color:var(--text3);line-height:1.65;}
+
+/* TIMELINE DIAGRAM */
+.timeline-diagram{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:2rem;margin:1.5rem 0;overflow-x:auto;}
+.tl-inner{min-width:460px;}
+.tl-row{display:flex;align-items:center;gap:0;margin-bottom:1.5rem;}
+.tl-box{background:var(--card2);border:1.5px solid var(--border2);border-radius:10px;padding:0.75rem 1rem;text-align:center;min-width:110px;flex-shrink:0;}
+.tl-box-label{font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.25rem;}
+.tl-box-val{font-family:'Lora',serif;font-size:1.1rem;font-weight:700;color:var(--gold);}
+.tl-arrow{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 0.5rem;}
+.tl-arrow-line{width:100%;height:2px;position:relative;margin-bottom:0.35rem;}
+.tl-arrow-fwd{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.tl-arrow-bwd{background:linear-gradient(90deg,var(--teal2),var(--teal));}
+.tl-arrow-fwd::after{content:'▶';position:absolute;right:-4px;top:-7px;font-size:0.9rem;color:var(--gold2);}
+.tl-arrow-bwd::before{content:'◀';position:absolute;left:-4px;top:-7px;font-size:0.9rem;color:var(--teal2);}
+.tl-arrow-label{font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text3);text-align:center;line-height:1.4;}
+.tl-formula{font-size:0.75rem;font-weight:600;text-align:center;}
+.tl-fwd .tl-formula{color:var(--gold);}
+.tl-bwd .tl-formula{color:var(--teal2);}
+.tl-divider{width:100%;height:1px;background:var(--border);margin:1.25rem 0;}
+.tl-legend{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;}
+.tl-leg-item{display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-xs);color:var(--text3);}
+.tl-leg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* INTERACTIVE GRAPH */
+.graph-section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin:1.5rem 0;}
+.graph-controls{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.75rem;}
+@media(max-width:500px){.graph-controls{grid-template-columns:1fr}}
+.ctrl-group{display:flex;flex-direction:column;gap:0.5rem;}
+.ctrl-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.ctrl-val{font-family:'Fira Code',monospace;font-size:1.1rem;font-weight:500;color:var(--gold);}
+input[type=range].ctrl-slider{width:100%;accent-color:var(--gold);cursor:pointer;height:4px;}
+.graph-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1.5rem;}
+@media(max-width:500px){.graph-stats{grid-template-columns:1fr}}
+.stat-box{background:var(--card2);border-radius:10px;padding:1rem;text-align:center;}
+.stat-label{font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.3rem;}
+.stat-val{font-family:'Lora',serif;font-size:1.2rem;font-weight:700;}
+.stat-val.gold{color:var(--gold);}
+.stat-val.blue{color:var(--blue2);}
+.stat-val.green{color:var(--green2);}
+.chart-wrap{width:100%;overflow-x:auto;}
+canvas{display:block;border-radius:8px;}
+.chart-legend{display:flex;gap:1.25rem;margin-top:1rem;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:0.4rem;font-size:var(--fs-xs);color:var(--text2);}
+.leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+
+/* MATH BOX */
+.math-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.6rem;margin:1.25rem 0;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text2);line-height:2.2;}
+.math-hl{background:rgba(212,168,67,0.12);border-radius:4px;padding:0.1rem 0.4rem;color:var(--gold);font-weight:500;}
+.math-hl-teal{background:rgba(77,184,166,0.12);border-radius:4px;padding:0.1rem 0.4rem;color:var(--teal2);font-weight:500;}
+
+/* RESULTS */
+.res-hero{background:linear-gradient(135deg,var(--surface),var(--card2));border-bottom:1px solid var(--border);padding:3rem 2rem;text-align:center;}
+.res-eyebrow{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.res-title{font-family:'Lora',serif;font-size:2rem;font-weight:700;margin-bottom:0.5rem;}
+.res-student{font-size:var(--fs-sm);color:var(--text3);margin-bottom:2rem;}
+.score-ring{width:100px;height:100px;border-radius:50%;background:rgba(212,168,67,0.08);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;}
+.score-num{font-family:'Lora',serif;font-size:2.1rem;font-weight:700;color:var(--gold);line-height:1;}
+.score-lbl{font-family:'Fira Code',monospace;font-size:0.58rem;color:var(--text4);letter-spacing:1.5px;text-transform:uppercase;margin-top:0.2rem;}
+.res-body{max-width:820px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+.res-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.85rem;margin-bottom:1.5rem;}
+.res-block-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);}
+.res-block-title{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);}
+.badge{font-size:0.68rem;font-weight:600;padding:0.22rem 0.65rem;border-radius:20px;font-family:'Fira Code',monospace;}
+.badge-ok{background:var(--green-dim);color:var(--green2);}
+.badge-warn{background:rgba(196,115,42,0.15);color:var(--amber);}
+.expert-box{background:rgba(58,140,126,0.06);border-left:3px solid var(--teal2);border-radius:0 10px 10px 0;padding:1.1rem 1.35rem;font-size:var(--fs-body);color:var(--text2);line-height:1.75;margin-bottom:1rem;}
+.expert-box .elabel{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--teal2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem;font-weight:600;}
+.mflag{background:rgba(196,67,42,0.06);border:1px solid rgba(196,67,42,0.2);border-radius:10px;padding:1.1rem 1.35rem;display:flex;gap:0.75rem;margin-bottom:0.75rem;}
+.mf-icon{font-size:1.05rem;flex-shrink:0;margin-top:2px;}
+.mf-name{font-size:0.78rem;font-weight:700;color:#e87a60;margin-bottom:0.2rem;font-family:'Fira Code',monospace;}
+.mf-desc{font-size:var(--fs-sm);color:var(--text2);line-height:1.6;}
+.your-ans{background:var(--card2);border-radius:8px;padding:0.85rem 1rem;font-size:var(--fs-sm);color:var(--text2);margin-bottom:0.75rem;}
+.your-ans .albl{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.3rem;}
+.closing-insight{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:2.25rem;text-align:center;margin-bottom:2rem;}
+.ci-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.ci-text{font-family:'Lora',serif;font-style:italic;font-size:1.1rem;color:var(--text2);line-height:1.75;max-width:580px;margin:0 auto;}
+.btn-retry{display:block;margin:0 auto;background:var(--card);border:1.5px solid var(--border2);border-radius:10px;padding:0.8rem 2.25rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-body);font-weight:600;color:var(--text2);cursor:pointer;transition:all 0.2s;}
+.btn-retry:hover{border-color:var(--gold);color:var(--gold);}
+.screen{display:none;}.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* PULL GRAPH */
+.pull-section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin:1.5rem 0;}
+.pull-section-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem;}
+.pull-inputs{display:flex;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:flex-end;}
+.pull-inp-group{display:flex;flex-direction:column;gap:0.35rem;}
+.pull-inp-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.pull-inp{background:var(--card);border:1.5px solid var(--border2);border-radius:8px;padding:0.5rem 0.75rem;font-family:'Fira Code',monospace;font-size:1rem;color:var(--gold);outline:none;width:110px;text-align:center;transition:border-color 0.2s;}
+.pull-inp:focus{border-color:var(--gold);}
+.pull-inp.teal{color:var(--teal2);}
+.pull-inp.teal:focus{border-color:var(--teal2);}
+.pull-formula-display{background:var(--card2);border-radius:10px;padding:0.85rem 1.25rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text2);margin-top:1.25rem;min-height:48px;text-align:center;transition:all 0.3s;}
+.pull-hint{font-size:var(--fs-xs);color:var(--text4);text-align:center;margin-top:0.5rem;font-family:'Fira Code',monospace;}
+svg.pull-svg{width:100%;overflow:visible;display:block;}
+.pull-draggable{cursor:grab;user-select:none;}
+.pull-draggable:active{cursor:grabbing;}
+
+/* ===== COGNIFI STANDARDIZATION KIT — SHARED CSS ===== */
+.cog-back-btn{display:inline-flex;align-items:center;gap:0.4rem;background:transparent;border:1.5px solid var(--border2);color:var(--text3);font-family:'Fira Code',monospace;font-size:0.72rem;letter-spacing:0.5px;padding:0.45rem 0.9rem;border-radius:8px;cursor:pointer;margin-bottom:1.25rem;transition:border-color 0.2s,color 0.2s;}
+.cog-back-btn:hover{border-color:var(--gold);color:var(--gold);}
+.cog-skip-btn{display:block;background:transparent;border:none;color:var(--text4);font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:0.5px;text-decoration:underline;cursor:pointer;margin-top:0.5rem;padding:0;}
+.cog-skip-btn:hover{color:var(--gold);}
+textarea.cog-skipped{opacity:0.55;cursor:not-allowed;}
+.cog-min-words-label{font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;margin-bottom:0.3rem;font-family:'Fira Code',monospace;}
+.cog-feedback-section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border2);}
+.cog-feedback-title{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;color:var(--text);}
+.cog-fb-q{margin-bottom:1.75rem;}
+.cog-fb-label{font-size:var(--fs-sm);color:var(--text3);margin-bottom:0.75rem;}
+.cog-fb-scale{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.cog-fb-opt{flex:1;min-width:90px;text-align:center;background:var(--card2);border:1.5px solid var(--border2);border-radius:8px;padding:0.6rem 0.4rem;cursor:pointer;font-size:var(--fs-xs);color:var(--text3);transition:border-color 0.2s,color 0.2s;}
+.cog-fb-opt:hover{border-color:var(--gold);}
+.cog-fb-opt.sel{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,0.08);}
+.cog-fb-comments{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.75rem;color:var(--text2);font-family:inherit;font-size:var(--fs-sm);resize:vertical;min-height:80px;}
+.cog-fb-submitted{color:var(--green2);font-size:var(--fs-sm);margin-top:1rem;display:none;}
+.cog-fb-submitted.show{display:block;}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="land-eyebrow">CogniFi · TVM World · Book 3</div>
+  <h1 class="land-title">Money Moving Through <em>Time</em></h1>
+  <p class="land-sub">From formulas to feeling — discover why compounding creates wealth and discounting reveals true value.</p>
+  <div class="land-divider"></div>
+  <div class="parts-grid">
+    <div class="part-chip"><div class="part-chip-num">Part A</div><div class="part-chip-label">FV & PV Formulas + Diagram</div></div>
+    <div class="part-chip"><div class="part-chip-num">Part B</div><div class="part-chip-label">Compounding — Grandfather's FD</div></div>
+    <div class="part-chip"><div class="part-chip-num">Part C</div><div class="part-chip-label">Discounting — Surya's Bonus</div></div>
+  </div>
+  <div class="land-form">
+    <h3>Your Details</h3>
+    <div class="form-row">
+      <div class="fg"><label>Full Name</label><input type="text" id="inp-name" placeholder="Your name"></div>
+      <div class="fg"><label>Roll Number</label><input type="text" id="inp-roll" placeholder="Roll / ID"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Programme</label>
+        <select id="inp-prog"><option value="">Select…</option><option>MBA — Finance</option><option>MBA — General</option><option>BBA</option><option>CA / CMA</option><option>Working Professional</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Year</label>
+        <select id="inp-year"><option value="">Select…</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>Final Year</option></select>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startSim()">Begin →</button>
+  </div>
+</div>
+
+<!-- SIMULATION -->
+<div id="sim">
+  <div class="sim-header">
+    <div class="sim-brand">CogniFi</div>
+    <div class="sim-chapter">Book 3 · Compounding & Discounting</div>
+    <div class="sim-who" id="who-badge">—</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+  <div class="sim-body">
+
+    <!-- SCREEN A: FV CONFIRMED + DIAGRAM -->
+    <div class="screen active" id="sA">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">⚡</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part A · Screen 1 — The Two Directions</div>
+            <div class="sc-title">Every Rupee Can Travel Forward or Backward in Time</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Surya has already discovered that ₹1,000 today is not the same as ₹1,000 a year from now. He found this through a forgotten envelope in his locker — and arrived at the formula for future value.</p>
+            <p>Now he realises something deeper. Money can move in <strong>two directions</strong> through time. Forward — from today into the future. Or backward — from the future back to today.</p>
+            <p>These two movements are the foundation of all financial analysis.</p>
+          </div>
+
+          <!-- TIMELINE DIAGRAM -->
+          <div class="timeline-diagram">
+            <div class="tl-inner">
+              <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;">The Two Directions of Money Through Time</div>
+
+              <!-- FORWARD ROW -->
+              <div class="tl-row tl-fwd">
+                <div class="tl-box">
+                  <div class="tl-box-label">Present Value</div>
+                  <div class="tl-box-val">PV</div>
+                </div>
+                <div class="tl-arrow">
+                  <div class="tl-arrow-line tl-arrow-fwd"></div>
+                  <div class="tl-arrow-label" style="color:var(--gold);">× (1 + r)</div>
+                  <div class="tl-formula">Compounding →</div>
+                </div>
+                <div class="tl-box">
+                  <div class="tl-box-label">Future Value</div>
+                  <div class="tl-box-val">FV</div>
+                </div>
+              </div>
+
+              <div class="tl-divider"></div>
+
+              <!-- BACKWARD ROW -->
+              <div class="tl-row tl-bwd">
+                <div class="tl-box" style="border-color:rgba(77,184,166,0.3);">
+                  <div class="tl-box-label">Present Value</div>
+                  <div class="tl-box-val" style="color:var(--teal2);">PV</div>
+                </div>
+                <div class="tl-arrow">
+                  <div class="tl-arrow-line tl-arrow-bwd"></div>
+                  <div class="tl-arrow-label" style="color:var(--teal2);">÷ (1 + r)</div>
+                  <div class="tl-formula" style="color:var(--teal2);">← Discounting</div>
+                </div>
+                <div class="tl-box" style="border-color:rgba(77,184,166,0.3);">
+                  <div class="tl-box-label">Future Value</div>
+                  <div class="tl-box-val" style="color:var(--teal2);">FV</div>
+                </div>
+              </div>
+
+              <div class="tl-divider"></div>
+
+              <!-- FORMULAS SIDE BY SIDE -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div style="background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.2);border-radius:10px;padding:1rem;text-align:center;">
+                  <div style="font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;">Forward · Compounding</div>
+                  <div style="font-family:'Lora',serif;font-size:1.2rem;font-weight:700;color:var(--gold);">FV = PV × (1 + r)</div>
+                </div>
+                <div style="background:rgba(77,184,166,0.06);border:1px solid rgba(77,184,166,0.2);border-radius:10px;padding:1rem;text-align:center;">
+                  <div style="font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--teal2);text-transform:uppercase;margin-bottom:0.5rem;">Backward · Discounting</div>
+                  <div style="font-family:'Lora',serif;font-size:1.2rem;font-weight:700;color:var(--teal2);">PV = FV ÷ (1 + r)</div>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;font-size:var(--fs-sm);color:var(--text3);text-align:center;font-style:italic;">These are not two different formulas. They are the same relationship — viewed from two different positions in time.</div>
+            </div>
+          </div>
+
+          <!-- PV SINGLE PERIOD PRACTICE -->
+          <div class="decision-block">
+            <div class="decision-label">Single Period Practice — PV Calculation</div>
+            <div class="decision-q">"Surya knows he will receive ₹1,100 exactly one year from now. The rate is 10%. What is that promise worth to him today?"</div>
+            <div style="margin-bottom:1rem;">
+              <div class="num-row">
+                <span class="num-prefix">₹</span>
+                <input type="number" class="num-inp" id="pv1-ans" placeholder="?" min="0" max="99999">
+                <span class="num-suffix">today</span>
+              </div>
+              <div style="font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;">Hint: use the discounting formula. Work backward from ₹1,100.</div>
+              <div class="err" id="err-pv1">Please enter your answer</div>
+            </div>
+            <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.5rem;">
+              <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);margin-bottom:0.75rem;">Two-Period Practice</div>
+              <div style="font-size:var(--fs-body);color:var(--text2);margin-bottom:1rem;">Now Surya is promised ₹1,210 in exactly <strong>two years</strong>. Same rate — 10% per year. What is this worth today?</div>
+              <div class="num-row">
+                <span class="num-prefix">₹</span>
+                <input type="number" class="num-inp" id="pv2-ans" placeholder="?" min="0" max="99999">
+                <span class="num-suffix">today</span>
+              </div>
+              <div style="font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;">Hint: you need to discount twice — once for year 2, once for year 1. Or use PV = FV ÷ (1+r)²</div>
+              <div class="err" id="err-pv2">Please enter your answer</div>
+            </div>
+            <div style="margin-top:1.5rem;">
+              <label style="font-size:var(--fs-sm);color:var(--text3);display:block;margin-bottom:0.6rem;">Show your working for both calculations</label>
+              <textarea class="sim-ta" id="ta-sA" placeholder="Walk through both calculations. What changes when you move from one period to two periods? (minimum 15 words)" oninput="wc(this,'wc-sA',15)"></textarea>
+              <div class="wc short" id="wc-sA">0 / 15 words minimum</div>
+              <div class="err" id="err-ta-sA">Please show your working (minimum 15 words)</div>
+            </div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-A" min="1" max="5" placeholder="1–5" oninput="typeConf('A')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-A" min="1" max="5" value="1" disabled oninput="syncConf('A')"><span class="conf-val" id="cv-A">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <div></div>
+            <div class="step-info">Screen A of H</div>
+            <button class="btn-next" onclick="validateA()">Continue to Part B →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN B: GRANDFATHER SETUP -->
+    <div class="screen" id="sB">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">🏥</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part B · Screen 1 — The Hospital Envelope</div>
+            <div class="sc-title">An Old Certificate. A Family Crisis. A Discovery.</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Three weeks after finding his ₹1,000, Surya gets a phone call from his mother. His grandfather — Grandfather — has had a sudden cardiac episode in Vizag. He has been admitted to Apollo Hospital. The treatment will be expensive. The family is scrambling.</p>
+            <p>Surya takes the overnight bus. He arrives at 6 AM. His mother asks him to go through his grandfather's old documents to find the medical insurance papers.</p>
+            <p>Surya sits cross-legged on the floor of his grandfather's room, going through a rusted tin box. Old letters. Ration cards. A railway pass from 1987. Bank passbooks from the 1990s.</p>
+            <p>And then — a stiff envelope, cream coloured, State Bank of India printed on it. Inside is an FD certificate.</p>
+          </div>
+
+          <div style="background:var(--surface);border:1.5px solid var(--gold-dim);border-radius:14px;padding:1.75rem;margin:1.5rem 0;">
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">FD Certificate — State Bank of India</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:var(--fs-sm);">
+              <div><span style="color:var(--text3);">Depositor:</span><br><span style="color:var(--text);font-weight:600;">Venkata Rao (his grandfather)</span></div>
+              <div><span style="color:var(--text3);">Type:</span><br><span style="color:var(--text);font-weight:600;">Cumulative FD — 30 Years</span></div>
+              <div><span style="color:var(--text3);">Amount Deposited:</span><br><span style="color:var(--gold);font-family:'Fira Code',monospace;font-size:1rem;font-weight:700;">₹10,000</span></div>
+              <div><span style="color:var(--text3);">Rate of Interest:</span><br><span style="color:var(--gold);font-family:'Fira Code',monospace;font-size:1rem;font-weight:700;">10% per annum</span></div>
+              <div><span style="color:var(--text3);">Date of Deposit:</span><br><span style="color:var(--text);">This month — 30 years ago</span></div>
+              <div><span style="color:var(--text3);">Maturity Date:</span><br><span style="color:var(--green2);font-weight:600;">This month ✓</span></div>
+            </div>
+          </div>
+
+          <div class="prose">
+            <p>Surya stares at the certificate. ₹10,000. His grandfather had invested ₹10,000 thirty years ago — when his grandfather was roughly Surya's age today — and then simply forgot about it.</p>
+            <p>The FD has matured this month. It has been sitting in a bank, quietly compounding, for thirty years.</p>
+            <p>Surya pulls out his phone. He starts to calculate.</p>
+          </div>
+
+          <div class="decision-block">
+            <div class="decision-label">Prediction — Before You Calculate</div>
+            <div class="decision-q">"₹10,000 invested at 10% per year for 30 years. Before you calculate — what do you think this has become?"</div>
+            <div class="num-row">
+              <span class="num-prefix">₹</span>
+              <input type="number" class="num-inp" id="pred-fd" placeholder="estimate" min="0" max="99999999" style="width:180px;">
+            </div>
+            <div style="font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;">Trust your instinct. No calculation needed yet.</div>
+            <div class="err" id="err-pred-fd">Please enter your estimate</div>
+            <div class="conf-wrap">
+              <div class="conf-label">How confident are you in this estimate? Type a number from 1 to 10 — the slider will follow.</div>
+              <div class="conf-type-row">
+                <span class="conf-type-label">Your confidence:</span>
+                <input type="number" class="conf-type-inp" id="ctype-B" min="1" max="5" placeholder="1–5" oninput="typeConf('B')">
+              </div>
+              <div class="conf-row">
+                <span class="conf-end">Very Unsure</span>
+                <input type="range" class="slider" id="conf-B" min="1" max="5" value="1" disabled oninput="syncConf('B')">
+                <span class="conf-val" id="cv-B">—</span>
+                <span class="conf-end">Very Confident</span>
+              </div>
+              <div class="conf-hint" id="chint-B">Please enter a confidence score (1–10) before continuing</div>
+            </div>
+          </div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sA')">← Back</button>
+            <div class="step-info">Screen B of H</div>
+            <button class="btn-next" onclick="validateB()">See the Compounding Graph →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN C: COMPOUNDING GRAPH -->
+    <div class="screen" id="sC">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">📈</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part B · Screen 2 — The Compounding Effect</div>
+            <div class="sc-title">Watch ₹10,000 Grow — Year by Year</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Surya opens a calculator app and starts entering numbers. But he wants to see more than just the final answer. He wants to see what happened <em>each year</em> — how the money built on itself, layer by layer.</p>
+            <p>First, try dragging the <strong>PV circle</strong> forward along the timeline. See how the formula builds as you move through each year.</p>
+          </div>
+
+          <!-- COMPOUNDING PULL GRAPH -->
+          <div class="pull-section">
+            <div class="pull-section-label" style="color:var(--gold);">⟶ Compounding Pull — Drag PV Forward Through Time</div>
+            <div class="pull-inputs">
+              <div class="pull-inp-group">
+                <span class="pull-inp-label">PV =</span>
+                <input type="number" class="pull-inp" id="comp-pull-pv" placeholder="e.g. 1000" min="1" max="9999999" oninput="renderCompPull()">
+              </div>
+              <div class="pull-inp-group">
+                <span class="pull-inp-label">r =</span>
+                <div style="display:flex;align-items:center;gap:0.35rem;">
+                  <input type="number" class="pull-inp" id="comp-pull-r" placeholder="e.g. 10" min="0.1" max="50" step="0.1" oninput="renderCompPull()" style="width:80px;">
+                  <span style="font-family:'Fira Code',monospace;font-size:0.85rem;color:var(--text3);">%</span>
+                </div>
+              </div>
+              <div style="font-size:var(--fs-xs);color:var(--text4);align-self:center;font-style:italic;">Leave blank to see pure algebra</div>
+            </div>
+            <svg class="pull-svg" id="comp-pull-svg" height="160"></svg>
+            <div class="pull-formula-display" id="comp-pull-formula">
+              <span style="color:var(--text4);">Drag the PV circle →</span>
+            </div>
+            <div class="pull-hint">Drag the gold circle to any year stop. Dots show the continuous curve between integer years.</div>
+          </div>
+
+          <div class="graph-section">
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;">Compounding Explorer — his grandfather's FD</div>
+
+            <div class="graph-controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">Years: <span class="ctrl-val" id="comp-years-val">1</span></div>
+                <input type="range" class="ctrl-slider" id="comp-years" min="1" max="40" value="1" oninput="updateCompGraph()">
+                <div style="display:flex;justify-content:space-between;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text4);"><span>1</span><span>40 years</span></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">Rate: <span class="ctrl-val" id="comp-rate-val">1%</span></div>
+                <input type="range" class="ctrl-slider" id="comp-rate" min="1" max="20" value="1" oninput="updateCompGraph()">
+                <div style="display:flex;justify-content:space-between;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text4);"><span>1%</span><span>20%</span></div>
+              </div>
+            </div>
+
+            <div class="graph-stats">
+              <div class="stat-box">
+                <div class="stat-label">Original Amount</div>
+                <div class="stat-val gold" id="comp-pv">₹10,000</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Interest on Principal</div>
+                <div class="stat-val blue" id="comp-simple">—</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Interest on Interest</div>
+                <div class="stat-val green" id="comp-compound">—</div>
+              </div>
+            </div>
+
+            <div style="background:var(--card2);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+              <div>
+                <span style="font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Total Future Value</span>
+                <div style="font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--gold);" id="comp-fv-display">—</div>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Formula</span>
+                <div style="font-family:'Fira Code',monospace;font-size:0.85rem;color:var(--text2);" id="comp-formula-display">FV = 10,000 × (1.10)³⁰</div>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="comp-canvas" height="280"></canvas>
+            </div>
+            <div class="chart-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:#d4a843;"></div>Principal (₹10,000)</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#4db8d8;"></div>Interest on Principal</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#52c470;"></div>Interest on Interest</div>
+            </div>
+          </div>
+
+          <div class="callout green" id="comp-discovery-note">
+            Move the sliders. Watch what happens to the green bar — Interest on Interest — as years increase. At 30 years and 10%, it dwarfs everything else.
+          </div>
+
+          <div class="decision-block">
+            <div class="decision-label">Compounding Formula</div>
+            <div style="margin-bottom:1.25rem;">
+              <div class="formula-box" style="padding:1.5rem;margin:0;">
+                <div class="formula-eyebrow">For Multiple Periods</div>
+                <div class="formula-main">FV = PV × (1 + r)<sup style="font-size:1rem;">n</sup></div>
+                <div class="formula-sub" style="margin-top:0.75rem;">n = number of periods. Each year the interest itself earns interest — which is why the exponent exists. This is <strong style="color:var(--gold2);">compounding</strong>.</div>
+              </div>
+            </div>
+            <div class="decision-q">"Using the formula — calculate exactly what his grandfather's ₹10,000 has become after 30 years at 10%. Show your working."</div>
+            <div class="num-row">
+              <span class="num-prefix">₹</span>
+              <input type="number" class="num-inp" id="fv-fd-ans" placeholder="?" min="0" max="99999999" style="width:180px;">
+            </div>
+            
+            <div class="err" id="err-fv-fd">Please enter your calculated answer</div>
+            <div style="margin-top:1.25rem;">
+              <textarea class="sim-ta" id="ta-sC" placeholder="In your own words — what is the compounding effect? Why does the Interest on Interest bar grow so much faster than the others? (minimum 15 words)" oninput="wc(this,'wc-sC',15)"></textarea>
+              <div class="wc short" id="wc-sC">0 / 15 words minimum</div>
+              <div class="err" id="err-ta-sC">Please explain the compounding effect (minimum 15 words)</div>
+            </div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-C" min="1" max="5" placeholder="1–5" oninput="typeConf('C')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-C" min="1" max="5" value="1" disabled oninput="syncConf('C')"><span class="conf-val" id="cv-C">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sB')">← Back</button>
+            <div class="step-info">Screen C of H</div>
+            <button class="btn-next" onclick="validateC()">The Family Discovers the Amount →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN D: EMOTIONAL PAYOFF -->
+    <div class="screen" id="sD">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">💛</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part B · Screen 3 — The Relief</div>
+            <div class="sc-title">₹10,000 Became ₹1,74,494</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Surya walks to his mother with the certificate and his phone showing the calculation.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Amma. Grandfather's FD has matured. ₹10,000 invested thirty years ago at 10%. It has become ₹1,74,494. We need to go to SBI today.</div>
+            <div class="dialogue-who">— Surya</div>
+          </div>
+          <div class="prose">
+            <p>His mother looks at the number for a long time. Then she starts crying quietly.</p>
+            <p>The hospital bill comes to ₹1,60,000. The FD covers it entirely — with ₹14,000 remaining.</p>
+            <p>Surya sits in the corridor thinking about what just happened. His grandfather invested ₹10,000 when he was young. He forgot about it. He never added to it. He never touched it. He simply let time and compounding do their work for thirty years.</p>
+            <p>And now, at the moment his family needed it most, that forgotten investment became their rescue.</p>
+          </div>
+          <div class="callout green">
+            <strong>What made this possible:</strong> Not genius. Not luck. Just the mathematics of compounding — interest earning interest, year after year, for thirty years. The longer the time, the more powerful the effect. His grandfather's ₹10,000 grew not by ₹30,000 in simple interest — but by ₹1,64,494. The extra ₹1,34,494 was pure compounding.
+          </div>
+          <div class="decision-block">
+            <div class="decision-label">Reflection</div>
+            <div class="decision-q">"What was your estimate before the calculation — and what does the difference between your estimate and ₹1,74,494 tell you about how humans intuitively think about growth over long time periods?"</div>
+            <div id="pred-comparison" style="background:var(--card2);border-radius:8px;padding:1rem;margin-bottom:1.25rem;font-size:var(--fs-sm);"></div>
+            <textarea class="sim-ta" id="ta-sD" placeholder="What surprised you? What does this reveal about intuition versus compounding mathematics? (minimum 15 words)" oninput="wc(this,'wc-sD',15)"></textarea>
+            <div class="wc short" id="wc-sD">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-sD">Please write your reflection (minimum 15 words)</div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-D" min="1" max="5" placeholder="1–5" oninput="typeConf('D')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-D" min="1" max="5" value="1" disabled oninput="syncConf('D')"><span class="conf-val" id="cv-D">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sC')">← Back</button>
+            <div class="step-info">Screen D of H</div>
+            <button class="btn-next" onclick="validateD()">Continue to Part C — Discounting →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN E: BONUS DECISION SETUP -->
+    <div class="screen" id="sE">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">💼</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part C · Screen 1 — The Bonus Decision</div>
+            <div class="sc-title">₹5,00,000 in Five Years. But What Is It Worth Today?</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Three months after his grandfather's recovery, Surya is back at work in Hyderabad. His company announces a retention scheme. Any employee who stays for five more years will receive a loyalty bonus of <strong>₹5,00,000</strong>.</p>
+            <p>His colleague Anand reads the announcement and grins.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Five lakh! That is huge. I am definitely staying. Five lakh is five lakh.</div>
+            <div class="dialogue-who">— Anand</div>
+          </div>
+          <div class="prose">
+            <p>But Surya thinks differently now. He remembers his grandfather's FD. He remembers compounding. He remembers that money has time value — that a rupee in the future is not the same as a rupee today.</p>
+            <p>He asks himself a question Anand has not asked: <em>"What is ₹5,00,000 five years from now actually worth to me today?"</em></p>
+            <p>To answer this, he needs to go backward in time — to discount the future amount back to today.</p>
+            <p>He assumes he could earn 10% per year on his money if he had it today instead of in five years.</p>
+          </div>
+          <div class="callout rust">
+            Anand says: "₹5 lakh is ₹5 lakh." Surya disagrees. Only one of them has understood time value of money.
+          </div>
+          <div class="decision-block">
+            <div class="decision-label">Prediction — Before You Calculate</div>
+            <div class="decision-q">"₹5,00,000 to be received in five years. Discount rate: 10% per year. Before calculating — what do you think this is worth today?"</div>
+            <div class="num-row">
+              <span class="num-prefix">₹</span>
+              <input type="number" class="num-inp" id="pred-bonus" placeholder="estimate" min="0" max="9999999" style="width:180px;">
+            </div>
+            <div style="font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;">Trust your instinct before seeing the calculation.</div>
+            <div class="err" id="err-pred-bonus">Please enter your estimate</div>
+            <div class="conf-wrap">
+              <div class="conf-label">How confident are you in this estimate? Type a number from 1 to 10 — the slider will follow.</div>
+              <div class="conf-type-row">
+                <span class="conf-type-label">Your confidence:</span>
+                <input type="number" class="conf-type-inp" id="ctype-E" min="1" max="5" placeholder="1–5" oninput="typeConf('E')">
+              </div>
+              <div class="conf-row">
+                <span class="conf-end">Very Unsure</span>
+                <input type="range" class="slider" id="conf-E" min="1" max="5" value="1" disabled oninput="syncConf('E')">
+                <span class="conf-val" id="cv-E">—</span>
+                <span class="conf-end">Very Confident</span>
+              </div>
+              <div class="conf-hint" id="chint-E">Please enter a confidence score (1–10) before continuing</div>
+            </div>
+          </div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sD')">← Back</button>
+            <div class="step-info">Screen E of H</div>
+            <button class="btn-next" onclick="validateE()">See the Discounting Graph →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN F: DISCOUNTING GRAPH -->
+    <div class="screen" id="sF">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">📉</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part C · Screen 2 — The Discounting Effect</div>
+            <div class="sc-title">Watch ₹5,00,000 Shrink as It Moves Further Away</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Surya draws a timeline. ₹5,00,000 sits in the future. He needs to drag it backward to today — discounting it for each year that separates him from the payment.</p>
+            <p>Try dragging the <strong>FV circle</strong> backward along the timeline. Watch the present value shrink with each year you pull it toward today.</p>
+          </div>
+
+          <!-- DISCOUNTING PULL GRAPH -->
+          <div class="pull-section">
+            <div class="pull-section-label" style="color:var(--teal2);">⟵ Discounting Pull — Drag FV Backward Through Time</div>
+            <div class="pull-inputs">
+              <div class="pull-inp-group">
+                <span class="pull-inp-label" style="color:var(--teal2);">FV =</span>
+                <input type="number" class="pull-inp teal" id="disc-pull-fv" placeholder="e.g. 500000" min="1" max="99999999" oninput="renderDiscPull()">
+              </div>
+              <div class="pull-inp-group">
+                <span class="pull-inp-label" style="color:var(--teal2);">r =</span>
+                <div style="display:flex;align-items:center;gap:0.35rem;">
+                  <input type="number" class="pull-inp teal" id="disc-pull-r" placeholder="e.g. 10" min="0.1" max="50" step="0.1" oninput="renderDiscPull()" style="width:80px;">
+                  <span style="font-family:'Fira Code',monospace;font-size:0.85rem;color:var(--text3);">%</span>
+                </div>
+              </div>
+              <div style="font-size:var(--fs-xs);color:var(--text4);align-self:center;font-style:italic;">Leave blank to see pure algebra</div>
+            </div>
+            <svg class="pull-svg" id="disc-pull-svg" height="160"></svg>
+            <div class="pull-formula-display" id="disc-pull-formula" style="color:var(--teal2);">
+              <span style="color:var(--text4);">← Drag the FV circle</span>
+            </div>
+            <div class="pull-hint">Drag the teal circle from Year n back toward Year 0. Each step back divides by (1+r) once more.</div>
+          </div>
+
+          <div class="graph-section">
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:1.5rem;">Discounting Explorer — Surya's Bonus</div>
+
+            <div class="graph-controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">Years Away: <span class="ctrl-val" style="color:var(--teal2);" id="disc-years-val">1</span></div>
+                <input type="range" class="ctrl-slider" id="disc-years" min="1" max="30" value="1" oninput="updateDiscGraph()" style="accent-color:var(--teal2);">
+                <div style="display:flex;justify-content:space-between;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text4);"><span>1</span><span>30 years</span></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">Discount Rate: <span class="ctrl-val" style="color:var(--teal2);" id="disc-rate-val">1%</span></div>
+                <input type="range" class="ctrl-slider" id="disc-rate" min="1" max="20" value="1" oninput="updateDiscGraph()" style="accent-color:var(--teal2);">
+                <div style="display:flex;justify-content:space-between;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text4);"><span>1%</span><span>20%</span></div>
+              </div>
+            </div>
+
+            <div class="graph-stats">
+              <div class="stat-box">
+                <div class="stat-label">Future Amount</div>
+                <div class="stat-val gold">₹5,00,000</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Present Value Today</div>
+                <div class="stat-val" style="color:var(--teal2);" id="disc-pv-display">—</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Discount Applied</div>
+                <div class="stat-val" style="color:var(--rust);" id="disc-discount-display">—</div>
+              </div>
+            </div>
+
+            <div style="background:var(--card2);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+              <div>
+                <span style="font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Present Value</span>
+                <div style="font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--teal2);" id="disc-pv-big">—</div>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Formula</span>
+                <div style="font-family:'Fira Code',monospace;font-size:0.85rem;color:var(--text2);" id="disc-formula-display">PV = 5,00,000 ÷ (1.10)⁵</div>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="disc-canvas" height="280"></canvas>
+            </div>
+            <div class="chart-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:#4db8a6;"></div>Present Value (what it is worth today)</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#5a1e12;"></div>Discount (value lost to time)</div>
+            </div>
+          </div>
+
+          <div class="callout teal">
+            Move the years slider further right. Watch the present value bar shrink. Move the rate slider higher. Notice how a higher rate makes future money worth even less today — because you are giving up a higher return to wait.
+          </div>
+
+          <div class="decision-block">
+            <div class="decision-label">PV Formula — Multiple Periods</div>
+            <div style="margin-bottom:1.25rem;">
+              <div class="formula-box" style="padding:1.5rem;margin:0;border-color:rgba(77,184,166,0.4);">
+                <div class="formula-eyebrow" style="color:var(--teal2);">Discounting — Multiple Periods</div>
+                <div class="formula-main" style="color:var(--teal2);">PV = FV ÷ (1 + r)<sup style="font-size:1rem;">n</sup></div>
+                <div class="formula-sub" style="margin-top:0.75rem;">The further into the future the payment, the greater the discount. Higher rates reduce present value more dramatically. This is <strong style="color:var(--teal2);">discounting</strong>.</div>
+              </div>
+            </div>
+            <div class="decision-q">"Using the formula — what is ₹5,00,000 in 5 years worth today at 10%? Show your calculation."</div>
+            <div class="num-row">
+              <span class="num-prefix">₹</span>
+              <input type="number" class="num-inp" id="pv-bonus-ans" placeholder="?" min="0" max="9999999" style="width:180px;">
+            </div>
+            <div class="err" id="err-pv-bonus">Please enter your calculated answer</div>
+            <div style="margin-top:1.25rem;">
+              <textarea class="sim-ta" id="ta-sF" placeholder="In your own words — what happens to present value as: (a) years increase, and (b) the discount rate increases? Use the graph to guide your answer. (minimum 15 words)" oninput="wc(this,'wc-sF',15)"></textarea>
+              <div class="wc short" id="wc-sF">0 / 15 words minimum</div>
+              <div class="err" id="err-ta-sF">Please explain the discounting effect (minimum 15 words)</div>
+            </div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-F" min="1" max="5" placeholder="1–5" oninput="typeConf('F')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-F" min="1" max="5" value="1" disabled oninput="syncConf('F')"><span class="conf-val" id="cv-F">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sE')">← Back</button>
+            <div class="step-info">Screen F of H</div>
+            <button class="btn-next" onclick="validateF()">Continue to Final Synthesis →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN G: BOTH FORMULAS + SURYA VS DEEPAK -->
+    <div class="screen" id="sG">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">⚖️</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part C · Screen 3 — Surya vs Anand</div>
+            <div class="sc-title">₹5 Lakh Is Not ₹5 Lakh. Explain Why.</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Surya tells Anand what he calculated. ₹5,00,000 in five years, at 10%, is worth only ₹3,10,461 today.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">That cannot be right. Five lakh is five lakh. The number does not change. I do not understand why you are making it complicated.</div>
+            <div class="dialogue-who">— Anand</div>
+          </div>
+
+          <!-- FINAL DUAL FORMULA DISPLAY -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;">
+            <div class="formula-box" style="padding:1.5rem;margin:0;">
+              <div class="formula-eyebrow">Compounding</div>
+              <div class="formula-main" style="font-size:1.2rem;">FV = PV × (1+r)<sup>n</sup></div>
+              <div class="formula-sub" style="margin-top:0.75rem;">his grandfather's ₹10,000 × (1.10)³⁰ = ₹1,74,494</div>
+            </div>
+            <div class="formula-box" style="padding:1.5rem;margin:0;border-color:rgba(77,184,166,0.4);">
+              <div class="formula-eyebrow" style="color:var(--teal2);">Discounting</div>
+              <div class="formula-main" style="font-size:1.2rem;color:var(--teal2);">PV = FV ÷ (1+r)<sup>n</sup></div>
+              <div class="formula-sub" style="margin-top:0.75rem;">₹5,00,000 ÷ (1.10)⁵ = ₹3,10,461 today</div>
+            </div>
+          </div>
+
+          <div class="math-box">
+            <div style="font-size:0.65rem;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:0.75rem;font-family:'Fira Code',monospace;">The Same Relationship — Two Directions</div>
+            <div><span class="math-hl">FV = PV × (1+r)ⁿ</span> → multiply to move forward → <strong style="color:var(--gold);">compounding</strong></div>
+            <div style="margin-top:0.5rem;"><span class="math-hl-teal">PV = FV ÷ (1+r)ⁿ</span> → divide to move backward → <strong style="color:var(--teal2);">discounting</strong></div>
+          </div>
+
+          <div class="decision-block">
+            <div class="decision-label">Final Synthesis — Screen G of H</div>
+            <div class="decision-q">"Anand says ₹5 lakh is ₹5 lakh regardless of when you receive it. Surya disagrees. Who is right — and why? Use both his grandfather's FD and the bonus decision to build your answer."</div>
+            <textarea class="sim-ta" id="ta-sG" placeholder="Explain using both stories. What did his grandfather's FD teach about money growing through time? What did the bonus calculation teach about future promises being worth less today? Why is Anand wrong? (minimum 15 words)" oninput="wc(this,'wc-sG',15)"></textarea>
+            <div class="wc short" id="wc-sG">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-sG">Please write your synthesis — this is the most important question (minimum 15 words)</div>
+            <div class="conf-wrap">
+              <div class="conf-label">After everything — how clearly do you understand compounding and discounting? Type a number from 1 to 10 — the slider will follow.</div>
+              <div class="conf-type-row">
+                <span class="conf-type-label">Your confidence:</span>
+                <input type="number" class="conf-type-inp" id="ctype-G" min="1" max="5" placeholder="1–5" oninput="typeConf('G')">
+              </div>
+              <div class="conf-row">
+                <span class="conf-end">Very Unsure</span>
+                <input type="range" class="slider" id="conf-G" min="1" max="5" value="1" disabled oninput="syncConf('G')">
+                <span class="conf-val" id="cv-G">—</span>
+                <span class="conf-end">Very Confident</span>
+              </div>
+              <div class="conf-hint" id="chint-G">Please enter a confidence score (1–10) before continuing</div>
+            </div>
+          </div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sF')">← Back</button>
+            <div class="step-info">Screen G of H</div>
+            <button class="btn-next" onclick="validateG()">One More Thing →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN H: FVIF & PVIF -->
+    <div class="screen" id="sH">
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-icon">📋</div>
+          <div class="sc-meta">
+            <div class="sc-tag">Part C · Screen 4 — Another Way to See the Same Formula</div>
+            <div class="sc-title">FVIF and PVIF — Names for What You Already Know</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="prose">
+            <p>Surya has now computed future value and present value using the formulas he discovered. But in finance textbooks — and in classrooms for decades before spreadsheets — these calculations were done slightly differently.</p>
+            <p>Not with a different formula. With a different arrangement of the same formula.</p>
+          </div>
+
+          <!-- FVIF SECTION -->
+          <div style="background:rgba(212,168,67,0.05);border:1.5px solid rgba(212,168,67,0.2);border-radius:16px;padding:1.75rem;margin:1.5rem 0;">
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Future Value Interest Factor — FVIF</div>
+            <div class="prose">
+              <p>When Surya calculated ₹10,000 × (1.10)³⁰ = ₹1,74,494 — the part he computed was <strong>(1.10)³⁰ = 17.4494</strong>. This number — the multiplier that converts a present value into a future value — has a name.</p>
+            </div>
+            <div style="background:var(--surface);border-radius:12px;padding:1.35rem;margin:1rem 0;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text2);line-height:2.2;">
+              <div><span style="color:var(--gold);">FVIF(r, n)</span> = (1 + r)ⁿ</div>
+              <div style="margin-top:0.5rem;"><span style="color:var(--text3);">Therefore:</span> &nbsp;FV = PV × <span style="color:var(--gold);">FVIF(r, n)</span></div>
+              <div style="margin-top:0.5rem;color:var(--text4);font-size:0.75rem;">This is not a new formula. It is FV = PV × (1+r)ⁿ — with (1+r)ⁿ given a name.</div>
+            </div>
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.75rem;margin-top:1.25rem;">FVIF Table — verify against what you calculated</div>
+            <div style="overflow-x:auto;">
+              <table id="fvif-table" style="width:100%;border-collapse:collapse;font-size:var(--fs-sm);">
+                <thead>
+                  <tr>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:left;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">n \ r</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">5%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">8%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">10%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">12%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">15%</th>
+                  </tr>
+                </thead>
+                <tbody id="fvif-tbody"></tbody>
+              </table>
+            </div>
+            <div style="font-size:var(--fs-xs);color:var(--text4);margin-top:0.75rem;font-style:italic;">Highlighted cell: FVIF(10%, 30) = 17.4494 — exactly what Surya used for his grandfather's FD.</div>
+          </div>
+
+          <!-- PVIF SECTION -->
+          <div style="background:rgba(77,184,166,0.05);border:1.5px solid rgba(77,184,166,0.2);border-radius:16px;padding:1.75rem;margin:1.5rem 0;">
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:1.25rem;">Present Value Interest Factor — PVIF</div>
+            <div class="prose">
+              <p>When Surya calculated ₹5,00,000 ÷ (1.10)⁵ = ₹3,10,461 — he was dividing by 1.6105. Equivalently, he was multiplying by 1 ÷ 1.6105 = <strong>0.6209</strong>. This multiplier — the one that converts a future value into a present value — also has a name.</p>
+            </div>
+            <div style="background:var(--surface);border-radius:12px;padding:1.35rem;margin:1rem 0;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text2);line-height:2.2;">
+              <div><span style="color:var(--teal2);">PVIF(r, n)</span> = 1 ÷ (1 + r)ⁿ</div>
+              <div style="margin-top:0.5rem;"><span style="color:var(--text3);">Therefore:</span> &nbsp;PV = FV × <span style="color:var(--teal2);">PVIF(r, n)</span></div>
+              <div style="margin-top:0.5rem;color:var(--text4);font-size:0.75rem;">PVIF is always less than 1 — because future money is always worth less than present money.</div>
+            </div>
+            <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.75rem;margin-top:1.25rem;">PVIF Table — verify against what you calculated</div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:var(--fs-sm);">
+                <thead>
+                  <tr>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:left;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">n \ r</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">5%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">8%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--teal2);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">10%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">12%</th>
+                    <th style="background:var(--card2);padding:0.6rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.6rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);">15%</th>
+                  </tr>
+                </thead>
+                <tbody id="pvif-tbody"></tbody>
+              </table>
+            </div>
+            <div style="font-size:var(--fs-xs);color:var(--text4);margin-top:0.75rem;font-style:italic;">Highlighted cell: PVIF(10%, 5) = 0.6209 — exactly what Surya used for the bonus calculation.</div>
+          </div>
+
+          <!-- THE KEY INSIGHT -->
+          <div class="callout teal">
+            <strong>What FVIF and PVIF actually are:</strong> Not new formulas. Not shortcuts. Just the (1+r)ⁿ and 1÷(1+r)ⁿ components pulled out, named, and pre-computed for convenience. Finance textbooks printed these as tables for decades. Spreadsheets compute them instantly. Either way — the mathematics is exactly what you derived yourself.
+          </div>
+
+          <!-- VERIFICATION QUESTION -->
+          <div class="decision-block">
+            <div class="decision-label">Quick Verification</div>
+            <div class="decision-q">"Using the PVIF table above — verify Surya's bonus calculation. Find PVIF(10%, 5) and multiply it by ₹5,00,000. Do you get ₹3,10,461?"</div>
+            <div class="radio-list" id="rg-sH">
+              <label class="radio-opt" onclick="selRad(this,'sH')"><input type="radio" name="sH" value="yes"><span class="radio-opt-text">Yes — PVIF(10%, 5) × ₹5,00,000 = ₹3,10,461. Same answer, different route.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'sH')"><input type="radio" name="sH" value="no"><span class="radio-opt-text">No — I am getting a different number.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'sH')"><input type="radio" name="sH" value="confused"><span class="radio-opt-text">I need to look at the table again.</span></label>
+            </div>
+            <div class="err" id="err-sH">Please select one option</div>
+          </div>
+
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-H" min="1" max="5" placeholder="1–5" oninput="typeConf('H')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-H" min="1" max="5" value="1" disabled oninput="syncConf('H')"><span class="conf-val" id="cv-H">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goS('sG')">← Back</button>
+            <div class="step-info">Screen H of H — Final</div>
+            <button class="btn-submit" onclick="submitAll()">Submit & See Expert Analysis →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results-page">
+  <div class="res-hero">
+    <div class="res-eyebrow">Simulation Complete · Expert Debrief</div>
+    <h1 class="res-title">Compounding & Discounting — Revealed</h1>
+    <p class="res-student" id="res-name">—</p>
+    <div class="score-ring">
+      <div class="score-num" id="res-score">—</div>
+      <div class="score-lbl">Score</div>
+    </div>
+  </div>
+  <div class="res-body">
+
+    <div class="res-block" style="border-color:var(--gold-dim);background:linear-gradient(135deg,#1a1508,#0e1a18);">
+      <div class="res-block-hdr" style="border-bottom-color:var(--gold-dim);">
+        <div class="res-block-title" style="color:var(--gold);">The Two Formulas You Discovered</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="background:rgba(212,168,67,0.06);border:1.5px solid var(--gold-dim);border-radius:12px;padding:1.5rem;text-align:center;">
+          <div style="font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Compounding</div>
+          <div style="font-family:'Lora',serif;font-size:1.4rem;font-weight:700;color:var(--gold);">FV = PV × (1+r)<sup>n</sup></div>
+          <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:0.5rem;">His grandfather's ₹10,000 → ₹1,74,494</div>
+        </div>
+        <div style="background:rgba(77,184,166,0.06);border:1.5px solid rgba(77,184,166,0.3);border-radius:12px;padding:1.5rem;text-align:center;">
+          <div style="font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:0.5rem;">Discounting</div>
+          <div style="font-family:'Lora',serif;font-size:1.4rem;font-weight:700;color:var(--teal2);">PV = FV ÷ (1+r)<sup>n</sup></div>
+          <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:0.5rem;">₹5,00,000 in 5 years → ₹3,10,461 today</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-block">
+      <div class="res-block-hdr"><div class="res-block-title">Your Calculations</div></div>
+      <div id="calc-results"></div>
+    </div>
+
+    <div class="res-block">
+      <div class="res-block-hdr"><div class="res-block-title">Linearity Bias — Your Estimates vs Reality</div></div>
+      <div id="bias-results"></div>
+    </div>
+
+    <div class="res-block">
+      <div class="res-block-hdr"><div class="res-block-title">Reasoning Diagnostics</div></div>
+      <div id="misc-content"></div>
+    </div>
+
+    <div class="closing-insight">
+      <div class="ci-label">The Core Insight</div>
+      <p class="ci-text">"Anand is wrong. ₹5 lakh is not ₹5 lakh regardless of timing. The rupee has a dimension Anand has not seen — time. His grandfather's forgotten ₹10,000 proved that money working through time becomes something entirely different. The bonus calculation proved that money promised in the future is worth less today. Same mathematics. Opposite directions. One truth: money has time value."</p>
+    </div>    <div class="cog-feedback-section">
+      <div class="cog-feedback-title">Quick Feedback</div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">A. How difficult was this simulation?</div>
+        <div class="cog-fb-scale" data-fb="difficulty">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Easy</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Easy</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Moderate</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Difficult</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Very Difficult</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">B. How engaging was the storyline?</div>
+        <div class="cog-fb-scale" data-fb="engagement">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Boring</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Slightly Engaging</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Engaging</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Very Engaging</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Extremely Engaging</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">C. How clearly was the concept explained?</div>
+        <div class="cog-fb-scale" data-fb="conceptClarity">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Unclear</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Unclear</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Neutral</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Clear</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Very Clear</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">D. Additional Comments (optional)</div>
+        <textarea class="cog-fb-comments" id="cog-fb-comments" placeholder="Anything you'd like to share..."></textarea>
+      </div>
+      <button type="button" class="btn-retry" style="margin:0 0 1rem;" onclick="cogSubmitFeedback()">Submit Feedback</button>
+      <div class="cog-fb-submitted" id="cog-fb-submitted-msg">✓ Thank you — your feedback has been recorded.</div>
+    </div>
+
+
+    <button class="btn-retry" onclick="retryAll()">↺ Restart Simulation</button>
+    <div style="text-align:center;margin-top:1rem;font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text4);letter-spacing:2px;">COGNIFI · TVM WORLD · BOOK 3 · COMPOUNDING & DISCOUNTING</div>
+  </div>
+</div>
+
+<script>
+// STATE
+let ST={
+  name:'',roll:'',prog:'',year:'',
+  pv1:null,pv2:null,taA:'',
+  predFD:null,confB:5,
+  fvFD:null,taC:'',
+  taD:'',
+  predBonus:null,confE:5,
+  pvBonus:null,taF:'',
+  taG:'',confG:5,
+  sHAnswer:''
+};
+
+// HELPERS
+function goS(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const t=document.getElementById(id);if(t)t.classList.add('active');
+  const map={sA:0,sB:1,sC:2,sD:3,sE:4,sF:5,sG:6,sH:7};
+  const idx=map[id]||0;
+  document.getElementById('prog-bar').style.width=((idx/7)*100)+'%';
+  if(id==='sC')setTimeout(renderCompPull,80);
+  if(id==='sF')setTimeout(renderDiscPull,80);
+  window.scrollTo(0,0);
+}
+
+function startSim(){
+  const n=document.getElementById('inp-name').value.trim();
+  const r=document.getElementById('inp-roll').value.trim();
+  const p=document.getElementById('inp-prog').value;
+  const y=document.getElementById('inp-year').value;
+  if(!n||!r||!p||!y){alert('Please fill in all fields.');return;}
+  ST.name=n;ST.roll=r;ST.prog=p;ST.year=y;
+  document.getElementById('who-badge').textContent=n;
+  document.getElementById('landing').style.display='none';
+  document.getElementById('sim').style.display='block';
+  goS('sA');
+  setTimeout(()=>{updateCompGraph();updateDiscGraph();},200);
+}
+
+function selRad(el,g){document.querySelectorAll('input[name="'+g+'"]').forEach(r=>r.closest('.radio-opt').classList.remove('sel'));el.classList.add('sel');}
+var COG_CONF_LABELS={1:'Very Unsure',2:'Unsure',3:'Neutral',4:'Confident',5:'Very Confident'};
+function typeConf(sid){
+  const inp=document.getElementById('ctype-'+sid);
+  const slider=document.getElementById('conf-'+sid);
+  const val=document.getElementById('cv-'+sid);
+  const hint=document.getElementById('chint-'+sid);
+  let v=parseInt(inp.value);
+  if(isNaN(v)||v<1||v>5){slider.disabled=true;val.textContent='—';return;}
+  v=Math.max(1,Math.min(5,v));
+  slider.disabled=false;slider.value=v;val.textContent=v+' \u00b7 '+COG_CONF_LABELS[v];
+  if(hint)hint.classList.remove('show');
+}
+function syncConf(sid){
+  const slider=document.getElementById('conf-'+sid);
+  const inp=document.getElementById('ctype-'+sid);
+  const val=document.getElementById('cv-'+sid);
+  if(!slider||slider.disabled)return;
+  const v=parseInt(slider.value);
+  if(!isNaN(v)&&v>=1&&v<=5){inp.value=v;val.textContent=v+' \u00b7 '+COG_CONF_LABELS[v];}
+}
+function getConf(sid){
+  const inp=document.getElementById('ctype-'+sid);
+  if(!inp)return 0;
+  const v=parseInt(inp.value);
+  return(!isNaN(v)&&v>=1&&v<=5)?v:0;
+}
+function isSkipped(el){
+  return !!(el&&el.dataset&&el.dataset.skipped==='true');
+}
+function wc(el,cid,min){
+  if(isSkipped(el)){
+    const d=document.getElementById(cid);
+    if(d){d.textContent='Skipped \u2014 no minimum applies';d.className='wc ok';}
+    return;
+  }
+  const w=el.value.trim().split(/\s+/).filter(x=>x.length>0).length;
+  const d=document.getElementById(cid);
+  d.textContent=w+' / '+min+' words minimum';
+  d.className='wc '+(w>=min?'ok':'short');
+}
+function wcVal(s){return s.trim().split(/\s+/).filter(x=>x.length>0).length;}
+function passesMinWords(el,min){
+  return !!el&&(isSkipped(el)||wcVal(el.value)>=min);
+}
+function showErr(id){const e=document.getElementById(id);if(e){e.classList.add('show');e.scrollIntoView({behavior:'smooth',block:'center'});}}
+function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remove('show');}
+function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+
+// VALIDATE SCREENS
+function validateA(){
+  let ok=true;
+  const p1=document.getElementById('pv1-ans').value;
+  const p2=document.getElementById('pv2-ans').value;
+  const ta=document.getElementById('ta-sA');
+  clearErr('err-pv1');clearErr('err-pv2');clearErr('err-ta-sA');
+  if(!p1){showErr('err-pv1');ok=false;}
+  if(!p2){showErr('err-pv2');ok=false;}
+  if(!passesMinWords(ta,15)){showErr('err-ta-sA');ok=false;}
+  if(!ok)return;
+  ST.pv1=parseFloat(p1);ST.pv2=parseFloat(p2);ST.taA=ta.value;
+  goS('sB');
+}
+
+function validateB(){
+  const p=document.getElementById('pred-fd').value;
+  clearErr('err-pred-fd');
+  const chB=document.getElementById('chint-B');if(chB)chB.classList.remove('show');
+  if(!p){showErr('err-pred-fd');return;}
+  if(getConf('B')===0){if(chB)chB.classList.add('show');return;}
+  ST.predFD=parseFloat(p);
+  ST.confB=getConf('B');
+  goS('sC');
+  setTimeout(updateCompGraph,100);
+}
+
+function validateC(){
+  let ok=true;
+  const fv=document.getElementById('fv-fd-ans').value;
+  const ta=document.getElementById('ta-sC');
+  clearErr('err-fv-fd');clearErr('err-ta-sC');
+  if(!fv){showErr('err-fv-fd');ok=false;}
+  if(!passesMinWords(ta,15)){showErr('err-ta-sC');ok=false;}
+  if(!ok)return;
+  ST.fvFD=parseFloat(fv);ST.taC=ta.value;
+  // Set up D screen
+  document.getElementById('pred-comparison').innerHTML=
+    '<span style="font-family:\'Fira Code\',monospace;font-size:0.65rem;color:var(--text3);">YOUR ESTIMATE</span><br>'+fmt(ST.predFD)+
+    ' <span style="color:var(--text4);">→</span> <span style="font-family:\'Fira Code\',monospace;font-size:0.65rem;color:var(--text3);">ACTUAL</span><br>'+
+    '<span style="color:var(--gold);font-weight:600;">₹1,74,494</span>';
+  goS('sD');
+}
+
+function validateD(){
+  const ta=document.getElementById('ta-sD');
+  clearErr('err-ta-sD');
+  if(!passesMinWords(ta,15)){showErr('err-ta-sD');return;}
+  ST.taD=ta.value;
+  goS('sE');
+}
+
+function validateE(){
+  const p=document.getElementById('pred-bonus').value;
+  clearErr('err-pred-bonus');
+  const chE=document.getElementById('chint-E');if(chE)chE.classList.remove('show');
+  if(!p){showErr('err-pred-bonus');return;}
+  if(getConf('E')===0){if(chE)chE.classList.add('show');return;}
+  ST.predBonus=parseFloat(p);
+  ST.confE=getConf('E');
+  goS('sF');
+  setTimeout(updateDiscGraph,100);
+}
+
+function validateF(){
+  let ok=true;
+  const pv=document.getElementById('pv-bonus-ans').value;
+  const ta=document.getElementById('ta-sF');
+  clearErr('err-pv-bonus');clearErr('err-ta-sF');
+  if(!pv){showErr('err-pv-bonus');ok=false;}
+  if(!passesMinWords(ta,15)){showErr('err-ta-sF');ok=false;}
+  if(!ok)return;
+  ST.pvBonus=parseFloat(pv);ST.taF=ta.value;
+  goS('sG');
+}
+
+function submitAll(){
+  const c=document.querySelector('input[name="sH"]:checked');
+  clearErr('err-sH');
+  if(!c){showErr('err-sH');return;}
+  ST.sHAnswer=c.value;
+  document.getElementById('sim').style.display='none';
+  buildResults();
+  document.getElementById('results-page').style.display='block';
+  window.scrollTo(0,0);
+}
+
+// COMPOUNDING GRAPH
+function updateCompGraph(){
+  const years=parseInt(document.getElementById('comp-years').value);
+  const rate=parseInt(document.getElementById('comp-rate').value)/100;
+  document.getElementById('comp-years-val').textContent=years;
+  document.getElementById('comp-rate-val').textContent=Math.round(rate*100)+'%';
+
+  const pv=10000;
+  const fv=pv*Math.pow(1+rate,years);
+  const simpleInterest=pv*rate*years;
+  const compoundInterest=fv-pv-simpleInterest;
+
+  document.getElementById('comp-fv-display').textContent=fmt(fv);
+  document.getElementById('comp-simple').textContent=fmt(simpleInterest);
+  document.getElementById('comp-compound').textContent=fmt(Math.max(0,compoundInterest));
+  document.getElementById('comp-formula-display').textContent='FV = 10,000 × (1+'+(rate).toFixed(2)+')^'+years;
+
+  const canvas=document.getElementById('comp-canvas');
+  const wrap=canvas.parentElement;
+  const W=wrap.clientWidth||700;
+  canvas.width=W;canvas.height=280;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,280);
+
+  const padding={left:60,right:20,top:20,bottom:30};
+  const chartW=W-padding.left-padding.right;
+  const chartH=280-padding.top-padding.bottom;
+
+  // Calculate max for scale
+  let maxFV=0;
+  for(let y=1;y<=years;y++){maxFV=Math.max(maxFV,pv*Math.pow(1+rate,y));}
+  maxFV=maxFV*1.05;
+
+  const barW=Math.max(2,Math.min(40,(chartW/years)*0.8));
+  const gap=(chartW/years);
+
+  for(let y=1;y<=years;y++){
+    const fvY=pv*Math.pow(1+rate,y);
+    const simInt=pv*rate*y;
+    const compInt=fvY-pv-simInt;
+    const x=padding.left+(y-0.5)*gap-barW/2;
+
+    const pvH=(pv/maxFV)*chartH;
+    const siH=(Math.max(0,simInt)/maxFV)*chartH;
+    const ciH=(Math.max(0,compInt)/maxFV)*chartH;
+
+    const base=padding.top+chartH;
+
+    // Principal
+    ctx.fillStyle='#d4a843';
+    ctx.fillRect(x,base-pvH,barW,pvH);
+    // Simple interest
+    ctx.fillStyle='#4db8d8';
+    ctx.fillRect(x,base-pvH-siH,barW,siH);
+    // Compound interest
+    ctx.fillStyle='#52c470';
+    ctx.fillRect(x,base-pvH-siH-ciH,barW,ciH);
+  }
+
+  // Y axis
+  ctx.strokeStyle='rgba(90,82,72,0.5)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(padding.left,padding.top);ctx.lineTo(padding.left,padding.top+chartH);ctx.stroke();
+  // X axis
+  ctx.beginPath();ctx.moveTo(padding.left,padding.top+chartH);ctx.lineTo(W-padding.right,padding.top+chartH);ctx.stroke();
+
+  // Y labels
+  ctx.fillStyle='#5a5248';ctx.font='11px Fira Code';ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const val=(maxFV/4)*i;
+    const y=padding.top+chartH-(chartH/4)*i;
+    ctx.fillText(fmt(val),padding.left-6,y+4);
+    ctx.strokeStyle='rgba(90,82,72,0.2)';ctx.beginPath();ctx.moveTo(padding.left,y);ctx.lineTo(W-padding.right,y);ctx.stroke();
+  }
+
+  // X labels — show every 5 years
+  ctx.fillStyle='#5a5248';ctx.textAlign='center';
+  for(let y=5;y<=years;y+=5){
+    const x=padding.left+(y-0.5)*gap;
+    ctx.fillText('Yr '+y,x,padding.top+chartH+18);
+  }
+}
+
+// DISCOUNTING GRAPH
+function updateDiscGraph(){
+  const years=parseInt(document.getElementById('disc-years').value);
+  const rate=parseInt(document.getElementById('disc-rate').value)/100;
+  document.getElementById('disc-years-val').textContent=years;
+  document.getElementById('disc-rate-val').textContent=Math.round(rate*100)+'%';
+
+  const fv=500000;
+  const pv=fv/Math.pow(1+rate,years);
+  const discount=fv-pv;
+
+  document.getElementById('disc-pv-display').textContent=fmt(pv);
+  document.getElementById('disc-pv-big').textContent=fmt(pv);
+  document.getElementById('disc-discount-display').textContent=fmt(discount);
+  document.getElementById('disc-formula-display').textContent='PV = 5,00,000 ÷ (1+'+(rate).toFixed(2)+')^'+years;
+
+  const canvas=document.getElementById('disc-canvas');
+  const wrap=canvas.parentElement;
+  const W=wrap.clientWidth||700;
+  canvas.width=W;canvas.height=280;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,280);
+
+  const padding={left:60,right:20,top:20,bottom:30};
+  const chartW=W-padding.left-padding.right;
+  const chartH=280-padding.top-padding.bottom;
+  const maxVal=fv*1.05;
+
+  const barW=Math.max(2,Math.min(40,(chartW/years)*0.8));
+  const gap=(chartW/years);
+
+  for(let y=1;y<=years;y++){
+    const pvY=fv/Math.pow(1+rate,y);
+    const discY=fv-pvY;
+    const x=padding.left+(y-0.5)*gap-barW/2;
+    const base=padding.top+chartH;
+
+    const pvH=(pvY/maxVal)*chartH;
+    const dH=(discY/maxVal)*chartH;
+
+    ctx.fillStyle='#4db8a6';
+    ctx.fillRect(x,base-pvH,barW,pvH);
+    ctx.fillStyle='#5a1e12';
+    ctx.fillRect(x,base-pvH-dH,barW,dH);
+  }
+
+  // Axes
+  ctx.strokeStyle='rgba(90,82,72,0.5)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(padding.left,padding.top);ctx.lineTo(padding.left,padding.top+chartH);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(padding.left,padding.top+chartH);ctx.lineTo(W-padding.right,padding.top+chartH);ctx.stroke();
+
+  ctx.fillStyle='#5a5248';ctx.font='11px Fira Code';ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const val=(maxVal/4)*i;
+    const y=padding.top+chartH-(chartH/4)*i;
+    ctx.fillText(fmt(val),padding.left-6,y+4);
+    ctx.strokeStyle='rgba(90,82,72,0.2)';ctx.beginPath();ctx.moveTo(padding.left,y);ctx.lineTo(W-padding.right,y);ctx.stroke();
+  }
+
+  ctx.fillStyle='#5a5248';ctx.textAlign='center';
+  for(let y=1;y<=years;y+=Math.max(1,Math.floor(years/6))){
+    const x=padding.left+(y-0.5)*gap;
+    ctx.fillText('Yr '+y,x,padding.top+chartH+18);
+  }
+}
+
+// BUILD RESULTS
+function validateG(){
+  let ok=true;
+  const ta=document.getElementById('ta-sG');
+  clearErr('err-ta-sG');
+  const chG=document.getElementById('chint-G');if(chG)chG.classList.remove('show');
+  if(!passesMinWords(ta,15)){showErr('err-ta-sG');ok=false;}
+  if(getConf('G')===0){if(chG)chG.classList.add('show');ok=false;}
+  if(!ok)return;
+  ST.taG=ta.value;
+  ST.confG=getConf('G');
+  goS('sH');
+  setTimeout(buildFactorTables,80);
+}
+
+function buildFactorTables(){
+  const rates=[0.05,0.08,0.10,0.12,0.15];
+  const years=[1,2,3,5,10,20,30];
+
+  // FVIF table
+  const ftbody=document.getElementById('fvif-tbody');
+  if(!ftbody)return;
+  ftbody.innerHTML='';
+  years.forEach(n=>{
+    const tr=document.createElement('tr');
+    let cells=`<td style="padding:0.6rem 0.85rem;border-bottom:1px solid var(--border);font-family:'Fira Code',monospace;font-size:var(--fs-xs);color:var(--text3);">n = ${n}</td>`;
+    rates.forEach(r=>{
+      const val=Math.pow(1+r,n).toFixed(4);
+      const isHighlight=(r===0.10&&n===30)||(r===0.10&&n===5);
+      const goldHL=r===0.10&&n===30;
+      const tealHL=r===0.10&&n===5;
+      const bg=goldHL?'background:rgba(212,168,67,0.12);color:var(--gold);font-weight:700;':
+                tealHL?'background:rgba(77,184,166,0.1);color:var(--teal2);font-weight:600;':
+                'color:var(--text2);';
+      cells+=`<td style="padding:0.6rem 0.85rem;border-bottom:1px solid var(--border);text-align:center;font-family:'Fira Code',monospace;font-size:var(--fs-xs);${bg}">${val}</td>`;
+    });
+    tr.innerHTML=cells;
+    ftbody.appendChild(tr);
+  });
+
+  // PVIF table
+  const ptbody=document.getElementById('pvif-tbody');
+  if(!ptbody)return;
+  ptbody.innerHTML='';
+  years.forEach(n=>{
+    const tr=document.createElement('tr');
+    let cells=`<td style="padding:0.6rem 0.85rem;border-bottom:1px solid var(--border);font-family:'Fira Code',monospace;font-size:var(--fs-xs);color:var(--text3);">n = ${n}</td>`;
+    rates.forEach(r=>{
+      const val=(1/Math.pow(1+r,n)).toFixed(4);
+      const goldHL=r===0.10&&n===30;
+      const tealHL=r===0.10&&n===5;
+      const bg=goldHL?'background:rgba(212,168,67,0.12);color:var(--gold);font-weight:700;':
+                tealHL?'background:rgba(77,184,166,0.1);color:var(--teal2);font-weight:600;':
+                'color:var(--text2);';
+      cells+=`<td style="padding:0.6rem 0.85rem;border-bottom:1px solid var(--border);text-align:center;font-family:'Fira Code',monospace;font-size:var(--fs-xs);${bg}">${val}</td>`;
+    });
+    tr.innerHTML=cells;
+    ptbody.appendChild(tr);
+  });
+}
+
+function buildResults(){
+  document.getElementById('res-name').textContent=ST.name+' · '+ST.roll+' · '+ST.prog;
+
+  let score=0;
+  const correct_pv1=1000;
+  const correct_pv2=1000;
+  const correct_fvFD=174494;
+  const correct_pvBonus=310461;
+
+  if(Math.abs(ST.pv1-correct_pv1)<5)score+=12;
+  else if(Math.abs(ST.pv1-correct_pv1)<50)score+=5;
+  if(Math.abs(ST.pv2-correct_pv2)<5)score+=12;
+  else if(Math.abs(ST.pv2-correct_pv2)<100)score+=5;
+  if(Math.abs(ST.fvFD-correct_fvFD)<500)score+=12;
+  else if(Math.abs(ST.fvFD-correct_fvFD)<5000)score+=5;
+  if(Math.abs(ST.pvBonus-correct_pvBonus)<1000)score+=12;
+  else if(Math.abs(ST.pvBonus-correct_pvBonus)<10000)score+=5;
+  if(wcVal(ST.taC)>=15)score+=5;
+  if(wcVal(ST.taF)>=15)score+=5;
+  if(wcVal(ST.taG)>=15)score+=10;
+  score=Math.min(score,100);
+  document.getElementById('res-score').textContent=score;
+
+  // CALC RESULTS
+  function calcRow(label,yours,correct,tol){
+    const ok=Math.abs(yours-correct)<tol;
+    return`<div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:var(--fs-sm);color:var(--text2);">${label}</span>
+      <div style="text-align:right;">
+        <span style="font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text2);">Your: ${fmt(yours||0)}</span>
+        <span style="margin:0 0.5rem;color:var(--text4);">→</span>
+        <span style="font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:${ok?'var(--green2)':'var(--amber)'};">${fmt(correct)} ${ok?'✓':'✗'}</span>
+      </div>
+    </div>`;
+  }
+  document.getElementById('calc-results').innerHTML=
+    calcRow('PV of ₹1,100 in 1 year at 10%',ST.pv1,1000,5)+
+    calcRow('PV of ₹1,210 in 2 years at 10%',ST.pv2,1000,5)+
+    calcRow('FV of ₹10,000 for 30 years at 10%',ST.fvFD,174494,5000)+
+    calcRow('PV of ₹5,00,000 in 5 years at 10%',ST.pvBonus,310461,10000);
+
+  // BIAS RESULTS
+  const fdBias=ST.predFD?((174494-ST.predFD)/174494*100).toFixed(0):null;
+  const bBias=ST.predBonus?((310461-ST.predBonus)/310461*100).toFixed(0):null;
+  let biasHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="background:var(--card2);border-radius:10px;padding:1.25rem;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.5rem;">Compounding Estimate</div>
+        <div style="font-size:var(--fs-sm);color:var(--text2);">Your estimate: <strong style="color:var(--gold);">${fmt(ST.predFD||0)}</strong></div>
+        <div style="font-size:var(--fs-sm);color:var(--text2);">Actual: <strong style="color:var(--gold);">₹1,74,494</strong></div>
+        <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:0.5rem;">${fdBias?'Underestimated by '+Math.abs(fdBias)+'%':''}</div>
+      </div>
+      <div style="background:var(--card2);border-radius:10px;padding:1.25rem;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:0.5rem;">Discounting Estimate</div>
+        <div style="font-size:var(--fs-sm);color:var(--text2);">Your estimate: <strong style="color:var(--teal2);">${fmt(ST.predBonus||0)}</strong></div>
+        <div style="font-size:var(--fs-sm);color:var(--text2);">Actual: <strong style="color:var(--teal2);">₹3,10,461</strong></div>
+        <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:0.5rem;">${bBias&&parseFloat(bBias)>0?'Overestimated by '+Math.abs(bBias)+'%':bBias?'Underestimated by '+Math.abs(bBias)+'%':''}</div>
+      </div>
+    </div>
+    <div class="expert-box" style="margin-top:1rem;">
+      <div class="elabel">Why Estimates Are Usually Wrong</div>
+      Most people underestimate compounding growth (they think linearly — 10% × 30 years = 300%, so ₹30,000) and overestimate present value of future amounts (₹5 lakh feels like ₹5 lakh). Both errors come from the same source: human intuition is linear. Compounding and discounting are exponential. The gap between your estimate and reality is a direct measure of Linearity Bias — the most important cognitive gap in financial reasoning.
+    </div>`;
+  document.getElementById('bias-results').innerHTML=biasHTML;
+
+  // MISCONCEPTIONS
+  let flags=[];
+  if(ST.predFD&&ST.predFD<100000){flags.push({name:'LINEARITY BIAS — COMPOUNDING',desc:'The FD estimate suggests linear thinking about growth. At 10% for 30 years, ₹10,000 does not grow by 10% × 30 = 300% to ₹40,000. It grows by (1.10)³⁰ = 1,645% to ₹1,74,494. The difference between 300% and 1,645% is entirely explained by interest on interest — the compounding effect that linear intuition misses entirely.'});}
+  if(ST.predBonus&&ST.predBonus>450000){flags.push({name:'NOMINAL FUTURE BIAS',desc:'The bonus estimate was close to ₹5,00,000 — suggesting the future nominal amount was treated as approximately equal to today\'s value. At 10% for five years, ₹5,00,000 is worth only ₹3,10,461 today — 38% less than its face value. This is Anand\'s error: treating future money as equivalent to present money simply because the number is the same.'});}
+  if(Math.abs((ST.pv1||0)-1000)>100){flags.push({name:'SINGLE PERIOD DISCOUNTING ERROR',desc:'The PV of ₹1,100 in 1 year at 10% is ₹1,000 — because ₹1,000 × 1.10 = ₹1,100. Working backward: ₹1,100 ÷ 1.10 = ₹1,000. If your answer differed significantly, check whether you divided by (1+r) rather than multiplied, and whether you used 0.10 rather than 10 as the rate.'});}
+  if(Math.abs((ST.fvFD||0)-174494)>20000){flags.push({name:'MULTI-PERIOD FV CALCULATION ERROR',desc:'The FV of ₹10,000 at 10% for 30 years is ₹1,74,494. Common errors: multiplying by 30 instead of using the exponent (giving ₹40,000), or confusing simple and compound interest. The formula FV = PV × (1+r)ⁿ requires (1.10)³⁰ ≈ 17.45, not 1.10 × 30 = 33.'});}
+  let mHTML='';
+  if(flags.length===0){mHTML='<div style="background:var(--green-dim);border-radius:8px;padding:1rem 1.25rem;color:var(--green2);font-size:var(--fs-sm);">✓ No significant reasoning gaps detected. Your estimates, calculations, and reasoning demonstrate solid understanding of both compounding and discounting.</div>';}
+  else{flags.forEach(f=>{mHTML+=`<div class="mflag"><div class="mf-icon">⚠️</div><div><div class="mf-name">${f.name}</div><div class="mf-desc">${f.desc}</div></div></div>`;});}
+  document.getElementById('misc-content').innerHTML=mHTML;
+}
+
+function retryAll(){
+  ST={name:ST.name,roll:ST.roll,prog:ST.prog,year:ST.year,pv1:null,pv2:null,taA:'',predFD:null,confB:5,fvFD:null,taC:'',taD:'',predBonus:null,confE:5,pvBonus:null,taF:'',taG:'',confG:5,sHAnswer:''};
+  document.querySelectorAll('input[type=number]').forEach(i=>i.value='');
+  document.querySelectorAll('textarea').forEach(t=>{t.value='';t.readOnly=false;delete t.dataset.skipped;t.classList.remove('cog-skipped');t.style.outline='none';});
+  document.querySelectorAll('.wc').forEach(w=>{w.textContent='0 / 15 words minimum';w.className='wc short';});
+  document.querySelectorAll('.err').forEach(e=>e.classList.remove('show'));
+  ['B','E','G'].forEach(id=>{
+    const s=document.getElementById('conf-'+id),c=document.getElementById('cv-'+id),t=document.getElementById('ctype-'+id),h=document.getElementById('chint-'+id);
+    if(s){s.value=1;s.disabled=true;}
+    if(c)c.textContent='—';
+    if(t)t.value='';
+    if(h)h.classList.remove('show');
+  });
+  document.getElementById('results-page').style.display='none';
+  document.getElementById('sim').style.display='block';
+  goS('sA');setTimeout(()=>{updateCompGraph();updateDiscGraph();},200);
+}
+
+// ── PULL GRAPHS ─────────────────────────────────────────────────────────────
+
+// Shared SVG helpers
+function svgEl(tag,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  return el;
+}
+
+function superscript(n){
+  const map={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  return String(n).split('').map(c=>map[c]||c).join('');
+}
+
+function fmtAlg(val){
+  if(val===null||val===undefined||isNaN(val))return null;
+  return '₹'+Math.round(val).toLocaleString('en-IN');
+}
+
+// ── COMPOUNDING PULL ────────────────────────────────────────────────────────
+let compPullYear=0; // current dragged year (0..N)
+const COMP_N=5;     // integer stops
+const COMP_EXT=7;   // dotted extension "n"
+
+function renderCompPull(){
+  const svg=document.getElementById('comp-pull-svg');
+  if(!svg)return;
+  const W=svg.parentElement.clientWidth||700;
+  svg.setAttribute('viewBox',`0 0 ${W} 160`);
+  svg.setAttribute('width',W);
+  svg.innerHTML='';
+
+  const pvRaw=parseFloat(document.getElementById('comp-pull-pv').value);
+  const rRaw=parseFloat(document.getElementById('comp-pull-r').value);
+  const hasPV=!isNaN(pvRaw)&&pvRaw>0;
+  const hasR=!isNaN(rRaw)&&rRaw>0;
+  const r=hasR?rRaw/100:null;
+
+  const PAD_L=40,PAD_R=40;
+  const TL_Y=90; // timeline y
+  const stops=COMP_N; // year 0..5
+
+  // Total width including dotted extension
+  const totalStops=stops+2; // 0,1,2,3,4,5,n
+  const stepW=(W-PAD_L-PAD_R)/(totalStops);
+
+  function xAtYear(y){
+    if(y<=stops)return PAD_L+y*stepW;
+    return PAD_L+stops*stepW+stepW*1.5; // "n" position
+  }
+
+  // Draw continuous curve dots between year 0..5
+  for(let y=0;y<=stops-1;y++){
+    for(let f=0;f<=10;f++){
+      const t=y+f/10;
+      const x=PAD_L+t*stepW;
+      const dot=svgEl('circle',{cx:x,cy:TL_Y,r:1.5,fill:'rgba(212,168,67,0.25)'});
+      svg.appendChild(dot);
+    }
+  }
+
+  // Dotted extension line year5 → n
+  const dashed=svgEl('line',{
+    x1:xAtYear(stops),y1:TL_Y,
+    x2:xAtYear(stops)+stepW*1.5,y2:TL_Y,
+    stroke:'rgba(212,168,67,0.3)',
+    'stroke-width':1.5,
+    'stroke-dasharray':'4 4'
+  });
+  svg.appendChild(dashed);
+
+  // Integer year stops
+  for(let y=0;y<=stops;y++){
+    const x=xAtYear(y);
+    const tick=svgEl('line',{x1:x,y1:TL_Y-6,x2:x,y2:TL_Y+6,stroke:'#5a5248','stroke-width':1.5});
+    svg.appendChild(tick);
+    const lbl=svgEl('text',{x:x,y:TL_Y+22,'text-anchor':'middle',fill:'#5a5248','font-size':11,'font-family':'Fira Code,monospace'});
+    lbl.textContent='Yr '+y;
+    svg.appendChild(lbl);
+  }
+
+  // "n" stop label
+  const nx=xAtYear(stops)+stepW*1.5;
+  const nTick=svgEl('line',{x1:nx,y1:TL_Y-6,x2:nx,y2:TL_Y+6,stroke:'rgba(212,168,67,0.4)','stroke-width':1.5,'stroke-dasharray':'3 2'});
+  svg.appendChild(nTick);
+  const nLbl=svgEl('text',{x:nx,y:TL_Y+22,'text-anchor':'middle',fill:'rgba(212,168,67,0.5)','font-size':11,'font-family':'Fira Code,monospace'});
+  nLbl.textContent='Yr n';
+  svg.appendChild(nLbl);
+
+  // Draggable circle at current position
+  const yr=Math.min(compPullYear,stops);
+  const isN=compPullYear>stops;
+  const cx=isN?nx:xAtYear(yr);
+  const cy=TL_Y;
+
+  // Circle glow
+  const glow=svgEl('circle',{cx,cy,r:22,fill:'rgba(212,168,67,0.08)'});
+  svg.appendChild(glow);
+
+  const circ=svgEl('circle',{cx,cy,r:16,fill:'#1e1a16',stroke:'#d4a843','stroke-width':2.5,class:'pull-draggable',id:'comp-circ'});
+  svg.appendChild(circ);
+
+  // Label inside circle
+  const n=isN?'n':yr;
+  let label='PV';
+  if(n===0)label='PV';
+  else if(n===1)label='PV(1+r)';
+  else if(n==='n')label='PV(1+r)ⁿ';
+  else label=`PV(1+r)${superscript(n)}`;
+
+  const lines=label.split('\n');
+  if(lines.length===1){
+    const lt=svgEl('text',{x:cx,y:cy+4,'text-anchor':'middle',fill:'#d4a843','font-size':9,'font-family':'Fira Code,monospace','font-weight':'500'});
+    lt.textContent=label;
+    svg.appendChild(lt);
+  }else{
+    lines.forEach((l,i)=>{
+      const lt=svgEl('text',{x:cx,y:cy-3+i*10,'text-anchor':'middle',fill:'#d4a843','font-size':8,'font-family':'Fira Code,monospace','font-weight':'500'});
+      lt.textContent=l;
+      svg.appendChild(lt);
+    });
+  }
+
+  // Value below circle if values entered
+  if(hasPV&&hasR&&n!=='n'&&typeof n==='number'&&n>0){
+    const fv=pvRaw*Math.pow(1+r,n);
+    const vLbl=svgEl('text',{x:cx,y:cy-28,'text-anchor':'middle',fill:'#e8c875','font-size':10,'font-family':'Fira Code,monospace'});
+    vLbl.textContent=fmtAlg(fv);
+    svg.appendChild(vLbl);
+  }
+
+  // Update formula display
+  const fd=document.getElementById('comp-pull-formula');
+  if(fd){
+    const nShow=isN?'n':yr;
+    if(yr===0&&!isN){
+      fd.innerHTML=`<span style="color:var(--text3)">Drag the PV circle → to see the formula build</span>`;
+    }else{
+      const expStr=nShow==='n'?'ⁿ':superscript(nShow);
+      let algStr=`FV = PV × (1 + r)${expStr}`;
+      let valStr='';
+      if(hasPV&&hasR&&nShow!=='n'){
+        const fv=pvRaw*Math.pow(1+r,Number(nShow));
+        valStr=`<span style="color:var(--text4);margin-left:1rem;">= ${fmtAlg(fv)}</span>`;
+      }
+      fd.innerHTML=`<span style="color:var(--gold)">${algStr}</span>${valStr}`;
+    }
+  }
+
+  // Drag logic
+  setupCompDrag(svg,xAtYear,stepW,nx,stops,W);
+}
+
+function setupCompDrag(svg,xAtYear,stepW,nx,stops,W){
+  const circ=document.getElementById('comp-circ');
+  if(!circ)return;
+
+  function getYear(clientX){
+    const rect=svg.getBoundingClientRect();
+    const x=clientX-rect.left;
+    const PAD_L=40;
+    // Check if near "n" position
+    if(x>nx-stepW*0.5)return stops+1;
+    // Find nearest integer year
+    let best=0,bestDist=Infinity;
+    for(let y=0;y<=stops;y++){
+      const yx=xAtYear(y);
+      const d=Math.abs(x-yx);
+      if(d<bestDist){bestDist=d;best=y;}
+    }
+    return best;
+  }
+
+  function onMove(e){
+    const clientX=e.touches?e.touches[0].clientX:e.clientX;
+    compPullYear=getYear(clientX);
+    renderCompPull();
+  }
+
+  function onEnd(){
+    document.removeEventListener('mousemove',onMove);
+    document.removeEventListener('mouseup',onEnd);
+    document.removeEventListener('touchmove',onMove);
+    document.removeEventListener('touchend',onEnd);
+  }
+
+  circ.addEventListener('mousedown',e=>{e.preventDefault();document.addEventListener('mousemove',onMove);document.addEventListener('mouseup',onEnd);});
+  circ.addEventListener('touchstart',e=>{e.preventDefault();document.addEventListener('touchmove',onMove,{passive:false});document.addEventListener('touchend',onEnd);},{passive:false});
+}
+
+// ── DISCOUNTING PULL ────────────────────────────────────────────────────────
+let discPullYear=0; // 0=leftmost (year n), counting up = moving right; display is reversed
+const DISC_N=5;
+
+function renderDiscPull(){
+  const svg=document.getElementById('disc-pull-svg');
+  if(!svg)return;
+  const W=svg.parentElement.clientWidth||700;
+  svg.setAttribute('viewBox',`0 0 ${W} 160`);
+  svg.setAttribute('width',W);
+  svg.innerHTML='';
+
+  const fvRaw=parseFloat(document.getElementById('disc-pull-fv').value);
+  const rRaw=parseFloat(document.getElementById('disc-pull-r').value);
+  const hasFV=!isNaN(fvRaw)&&fvRaw>0;
+  const hasR=!isNaN(rRaw)&&rRaw>0;
+  const r=hasR?rRaw/100:null;
+
+  const PAD_L=40,PAD_R=40;
+  const TL_Y=90;
+  const stops=DISC_N; // 5 years only — no "n" extension
+  const stepW=(W-PAD_L-PAD_R)/stops;
+
+  // In discounting: left=Year0(PV), right=Year5(FV)
+  function xAtPos(pos){return PAD_L+pos*stepW;}
+
+  // Continuous dots between integer years
+  for(let y=0;y<=stops-1;y++){
+    for(let f=0;f<=10;f++){
+      const t=y+f/10;
+      const x=PAD_L+t*stepW;
+      const dot=svgEl('circle',{cx:x,cy:TL_Y,r:1.5,fill:'rgba(77,184,166,0.25)'});
+      svg.appendChild(dot);
+    }
+  }
+
+  // Year labels — Yr 0 through Yr 5
+  for(let y=0;y<=stops;y++){
+    const x=xAtPos(y);
+    const tick=svgEl('line',{x1:x,y1:TL_Y-6,x2:x,y2:TL_Y+6,stroke:'#5a5248','stroke-width':1.5});
+    svg.appendChild(tick);
+    const lbl=svgEl('text',{x,y:TL_Y+22,'text-anchor':'middle',fill:'#5a5248','font-size':11,'font-family':'Fira Code,monospace'});
+    lbl.textContent='Yr '+y;
+    svg.appendChild(lbl);
+  }
+
+  // discPullYear: 0=at Yr5(FV), increases=moving left toward Yr0
+  const maxPos=stops; // 5
+  const svgPos=maxPos-discPullYear;
+  const clampedSvgPos=Math.max(0,Math.min(maxPos,svgPos));
+  const cx=xAtPos(clampedSvgPos);
+  const cy=TL_Y;
+
+  const glow=svgEl('circle',{cx,cy,r:22,fill:'rgba(77,184,166,0.08)'});
+  svg.appendChild(glow);
+  const circ=svgEl('circle',{cx,cy,r:16,fill:'#1e1a16',stroke:'#4db8a6','stroke-width':2.5,class:'pull-draggable',id:'disc-circ'});
+  svg.appendChild(circ);
+
+  // Label inside circle
+  const stepsFromFV=discPullYear;
+  const isAtYear0=clampedSvgPos===0;
+  let label;
+  if(stepsFromFV===0) label='FV';
+  else if(isAtYear0) label='PV';
+  else if(stepsFromFV===1) label='FV÷(1+r)';
+  else label=`FV÷(1+r)${superscript(stepsFromFV)}`;
+
+  const lt=svgEl('text',{x:cx,y:cy+4,'text-anchor':'middle',fill:'#4db8a6','font-size':8.5,'font-family':'Fira Code,monospace','font-weight':'500'});
+  lt.textContent=label;
+  svg.appendChild(lt);
+
+  // Computed value above circle
+  if(hasFV&&hasR&&stepsFromFV>0){
+    const steps=isAtYear0?maxPos:stepsFromFV;
+    const pv=fvRaw/Math.pow(1+r,steps);
+    const vLbl=svgEl('text',{x:cx,y:cy-28,'text-anchor':'middle',fill:isAtYear0?'#e8c875':'#4db8a6','font-size':10,'font-family':'Fira Code,monospace'});
+    vLbl.textContent=fmtAlg(pv);
+    svg.appendChild(vLbl);
+  }
+
+  // Formula display
+  const fd=document.getElementById('disc-pull-formula');
+  if(fd){
+    if(stepsFromFV===0){
+      fd.innerHTML=`<span style="color:var(--text3)">← Drag the FV circle left to discount</span>`;
+    }else if(isAtYear0){
+      // At Year 0: show PV = FV/(1+r)^5 = FV/(1+r)^n
+      let algStr=`PV = FV ÷ (1 + r)⁵ = FV ÷ (1 + r)ⁿ`;
+      let valStr='';
+      if(hasFV&&hasR){
+        const pv=fvRaw/Math.pow(1+r,maxPos);
+        valStr=`<span style="color:var(--text4);margin-left:1rem;">= ${fmtAlg(pv)}</span>`;
+      }
+      fd.innerHTML=`<span style="color:var(--teal2)">${algStr}</span>${valStr}`;
+    }else{
+      const expStr=superscript(stepsFromFV);
+      let algStr=`PV = FV ÷ (1 + r)${expStr}`;
+      let valStr='';
+      if(hasFV&&hasR){
+        const pv=fvRaw/Math.pow(1+r,stepsFromFV);
+        valStr=`<span style="color:var(--text4);margin-left:1rem;">= ${fmtAlg(pv)}</span>`;
+      }
+      fd.innerHTML=`<span style="color:var(--teal2)">${algStr}</span>${valStr}`;
+    }
+  }
+
+  setupDiscDrag(svg,xAtPos,stepW,stops,maxPos,W);
+}
+
+function setupDiscDrag(svg,xAtPos,stepW,stops,maxPos,W){
+  const circ=document.getElementById('disc-circ');
+  if(!circ)return;
+
+  function getSvgPos(clientX){
+    const rect=svg.getBoundingClientRect();
+    const x=clientX-rect.left;
+    let best=0,bestDist=Infinity;
+    for(let p=0;p<=stops;p++){
+      const px=xAtPos(p);
+      const d=Math.abs(x-px);
+      if(d<bestDist){bestDist=d;best=p;}
+    }
+    return best;
+  }
+
+  function onMove(e){
+    const clientX=e.touches?e.touches[0].clientX:e.clientX;
+    const svgPos=getSvgPos(clientX);
+    discPullYear=maxPos-svgPos;
+    renderDiscPull();
+  }
+
+  function onEnd(){
+    document.removeEventListener('mousemove',onMove);
+    document.removeEventListener('mouseup',onEnd);
+    document.removeEventListener('touchmove',onMove);
+    document.removeEventListener('touchend',onEnd);
+  }
+
+  circ.addEventListener('mousedown',e=>{e.preventDefault();document.addEventListener('mousemove',onMove);document.addEventListener('mouseup',onEnd);});
+  circ.addEventListener('touchstart',e=>{e.preventDefault();document.addEventListener('touchmove',onMove,{passive:false});document.addEventListener('touchend',onEnd);},{passive:false});
+}
+
+window.addEventListener('resize',()=>{renderCompPull();renderDiscPull();});
+
+/* ===== COGNIFI STANDARDIZATION KIT — BACK BUTTON, SKIP, ANALYTICS ===== */
+(function(){
+  var __cogOrigNav = goS;
+  var __cogHistory = [];
+  var __cogCurrent = 'sA';
+  window.COG_ANALYTICS = window.COG_ANALYTICS || {
+    score:null, confidence:{}, difficulty:null, engagement:null, conceptClarity:null,
+    comments:'', skipped:[], screenTimes:{}, totalTimeMs:0, sessionStart:Date.now()
+  };
+  var __cogScreenEnteredAt = Date.now();
+  function __cogLogTime(id){
+    var now=Date.now();
+    var elapsed=now-__cogScreenEnteredAt;
+    window.COG_ANALYTICS.screenTimes[__cogCurrent]=(window.COG_ANALYTICS.screenTimes[__cogCurrent]||0)+elapsed;
+    window.COG_ANALYTICS.totalTimeMs=now-window.COG_ANALYTICS.sessionStart;
+    __cogScreenEnteredAt=now;
+  }
+  goS = function(id){
+    __cogLogTime(id);
+    if(id!==__cogCurrent){__cogHistory.push(__cogCurrent);}
+    __cogCurrent=id;
+    __cogOrigNav(id);
+  };
+  window.cogBack=function(){
+    if(__cogHistory.length===0){
+      var sim=document.getElementById('sim'),land=document.getElementById('landing');
+      if(sim&&land){sim.style.display='none';land.style.display='block';window.scrollTo(0,0);}
+      return;
+    }
+    var prev=__cogHistory.pop();
+    __cogLogTime(prev);
+    __cogCurrent=prev;
+    __cogOrigNav(prev);
+  };
+  function __cogInjectBackButtons(){
+    document.querySelectorAll('.screen').forEach(function(scr){
+      if(scr.querySelector(':scope > .cog-back-btn'))return;
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='cog-back-btn';
+      btn.textContent='\u2190 Back';
+      btn.onclick=function(){cogBack();};
+      scr.insertBefore(btn,scr.firstChild);
+    });
+  }
+  function __cogWireSkip(){
+    document.querySelectorAll('textarea.sim-ta').forEach(function(ta){
+      if(ta.dataset.cogWired)return;
+      ta.dataset.cogWired='1';
+      var label=document.createElement('div');
+      label.className='cog-min-words-label';
+      label.textContent='Please write at least 15 words.';
+      ta.insertAdjacentElement('beforebegin',label);
+      var card=ta.closest('.screen')||ta.parentElement;
+      var candidates=card?card.querySelectorAll('button'):[];
+      var btn=null;
+      for(var i=0;i<candidates.length;i++){
+        var b=candidates[i];
+        if(ta.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING){btn=b;break;}
+      }
+      if(!btn)return;
+      var skipBtn=document.createElement('button');
+      skipBtn.type='button';
+      skipBtn.className='cog-skip-btn';
+      skipBtn.textContent='[ Skip Question ]';
+      skipBtn.onclick=function(){
+        ta.value='User chose not to answer';
+        ta.dataset.skipped='true';
+        ta.readOnly=true;
+        ta.classList.add('cog-skipped');
+        var oninputAttr=ta.getAttribute('oninput')||'';
+        var wcMatch=oninputAttr.match(/'([^']+)'/);
+        if(wcMatch){
+          var wcEl=document.getElementById(wcMatch[1]);
+          if(wcEl){wcEl.textContent='Skipped \u2014 no minimum applies';wcEl.className='wc ok';}
+        }
+        var err=document.getElementById('err-'+ta.id);
+        if(err)err.classList.remove('show');
+        ta.style.outline='none';
+        var taId=ta.id||('ta_'+Math.random());
+        if(window.COG_ANALYTICS.skipped.indexOf(taId)===-1)window.COG_ANALYTICS.skipped.push(taId);
+        
+      };
+      ta.insertAdjacentElement('afterend',skipBtn);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    __cogInjectBackButtons();
+    __cogWireSkip();
+  });
+  var __cogObserver=new MutationObserver(function(){__cogInjectBackButtons();__cogWireSkip();});
+  document.addEventListener('DOMContentLoaded',function(){
+    var simBody=document.querySelector('.sim-body')||document.body;
+    __cogObserver.observe(simBody,{childList:true,subtree:true});
+  });
+})();
+
+/* ===== COGNIFI STANDARDIZATION KIT — END-OF-BOOK FEEDBACK ===== */
+(function(){
+  function __cogWireFeedback(){
+    document.querySelectorAll('.cog-fb-scale').forEach(function(scale){
+      if(scale.dataset.cogWired)return;
+      scale.dataset.cogWired='1';
+      var field=scale.getAttribute('data-fb');
+      scale.querySelectorAll('.cog-fb-opt').forEach(function(opt){
+        opt.onclick=function(){
+          scale.querySelectorAll('.cog-fb-opt').forEach(function(o){o.classList.remove('sel');});
+          opt.classList.add('sel');
+          window.COG_ANALYTICS[field]=parseInt(opt.getAttribute('data-val'));
+        };
+      });
+    });
+  }
+  window.cogSubmitFeedback=function(){
+    var c=document.getElementById('cog-fb-comments');
+    window.COG_ANALYTICS.comments=c?c.value:'';
+    var scoreEl=document.getElementById('res-score');var scoreTxt=scoreEl?scoreEl.textContent.trim():'';var scoreNum=parseInt(scoreTxt);window.COG_ANALYTICS.score=isNaN(scoreNum)?window.COG_ANALYTICS.score:scoreNum;
+    var msg=document.getElementById('cog-fb-submitted-msg');
+    if(msg)msg.classList.add('show');
+  };
+  document.addEventListener('DOMContentLoaded',__cogWireFeedback);
+  var __cogFbObserver=new MutationObserver(__cogWireFeedback);
+  document.addEventListener('DOMContentLoaded',function(){
+    __cogFbObserver.observe(document.body,{childList:true,subtree:true});
+  });
+})();
+</script>
+<style>
+.cog-return-journey-btn{display:inline-block;margin:1.75rem auto 0;background:transparent;border:1.5px solid var(--border2);color:var(--text2);border-radius:10px;padding:0.75rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.cog-return-journey-btn:hover{border-color:var(--gold);color:var(--gold2);}
+.cog-return-journey-wrap{width:100%;text-align:center;margin-top:0.5rem;}
+.cog-start-card{animation:fadeUp 0.6s ease both;}
+.cog-restart-book-link{display:block;width:auto;margin:0.6rem auto 0;background:none;border:none;color:var(--text4);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;text-decoration:underline;cursor:pointer;text-align:center;}
+.cog-restart-book-link:hover{color:var(--text3);}
+.cog-start-card .cog-start-sub{font-size:0.85rem;color:var(--text3);text-align:center;margin-bottom:1.1rem;}
+</style>
+<script>
+/* ===== COGNIFI JOURNEY INTEGRATION KIT =====
+   (1) Registration is collected exactly once, in CogniFi_TVM_Master.html.
+       The book's own landing page (title, subtitle, episode tiles, theme)
+       is left fully intact. Only the registration card inside it is
+       swapped for a single "Start Book" button.
+   (2) Clicking that button pre-fills this book's own (hidden) registration
+       fields from the stored identity and calls the book's own unmodified
+       startSim() — story, scoring, and analytics logic are invoked, never
+       altered.
+   (3) If no identity exists in localStorage (book opened directly, never
+       registered), the learner is redirected to the Journey Hub.
+   (4) Writes completion/progress to the shared localStorage key
+       'cognifi_progress' and adds a "Return to Journey" button on results.
+*/
+(function(){
+  var MODULE_ID = 'cd';
+  var REG_KEY = 'cognifi_registration';
+  var PROG_KEY = 'cognifi_progress';
+  var MODULE_TITLE = 'Compounding & Discounting';
+  var __cogLastCompletionEntry = null;
+  var __cogModuleCompletedSent = false;
+
+  /* ===== COGNIFI ANALYTICS LOGGER — fire-and-forget, never blocks the learner ===== */
+  var LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbx0suQGY7kTx7djYMteDyoS3l9xlIzYF-iC97cQAxo6qicjVfQzhnckBxTbvHdwovKJ/exec";
+  function cogGetLearner(){
+    try{
+      var r = JSON.parse(localStorage.getItem(REG_KEY));
+      if(!r) return {};
+      return {
+        sessionId: r.sessionId || '',
+        name: r.name || '', email: r.email || '', rollNumber: r.roll || '',
+        programme: r.customProgramme ? (r.programme + ' - ' + r.customProgramme) : (r.programme || ''),
+        year: r.year || '', mobile: r.mobile || ''
+      };
+    }catch(e){ return {}; }
+  }
+  var COG_SCREEN_MAP = {
+    "landing": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_01", episodeId:"book3_info_01", questionId:"book3_info_01", questionType:"navigation", questionTitle:"Money Moving ThroughTime"},
+    "sA": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_02", episodeId:"book3_ep_01", questionId:"book3_q_01", questionType:"numeric", questionTitle:"\"Surya knows he will receive \u20b91,100 exactly one year from now. The rate is 10%. What is that promise worth to him today?\""},
+    "sB": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_03", episodeId:"book3_ep_02", questionId:"book3_q_02", questionType:"numeric", questionTitle:"\"\u20b910,000 invested at 10% per year for 30 years. Before you calculate \u2014 what do you think this has become?\""},
+    "sC": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_04", episodeId:"book3_ep_03", questionId:"book3_q_03", questionType:"component_builder", questionTitle:"\"Using the formula \u2014 calculate exactly what his grandfather's \u20b910,000 has become after 30 years at 10%. Show your working.\""},
+    "sD": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_05", episodeId:"book3_ep_04", questionId:"book3_q_04", questionType:"numeric", questionTitle:"\"What was your estimate before the calculation \u2014 and what does the difference between your estimate and \u20b91,74,494 tell you about how humans "},
+    "sE": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_06", episodeId:"book3_ep_05", questionId:"book3_q_05", questionType:"numeric", questionTitle:"\"\u20b95,00,000 to be received in five years. Discount rate: 10% per year. Before calculating \u2014 what do you think this is worth today?\""},
+    "sF": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_07", episodeId:"book3_ep_06", questionId:"book3_q_06", questionType:"component_builder", questionTitle:"\"Using the formula \u2014 what is \u20b95,00,000 in 5 years worth today at 10%? Show your calculation.\""},
+    "sG": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_08", episodeId:"book3_ep_07", questionId:"book3_q_07", questionType:"numeric", questionTitle:"\"Anand says \u20b95 lakh is \u20b95 lakh regardless of when you receive it. Surya disagrees. Who is right \u2014 and why? Use both his grandfather's FD and"},
+    "sH": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_09", episodeId:"book3_ep_08", questionId:"book3_q_08", questionType:"mcq", questionTitle:"\"Using the PVIF table above \u2014 verify Surya's bonus calculation. Find PVIF(10%, 5) and multiply it by \u20b95,00,000. Do you get \u20b93,10,461?\""},
+    "results-page": {bookId:"book3", module:"Compounding & Discounting", screenId:"book3_screen_10", episodeId:"book3_info_02", questionId:"book3_info_02", questionType:"navigation", questionTitle:"results-page"},
+  };
+  var COG_INPUT_ID_OVERRIDES = {};
+  // Identifier standardization: resolves the current screen (including
+  // landing/results, which are not ".screen.active" elements) against
+  // COG_SCREEN_MAP, and merges the standardized bookId/screenId/episodeId/
+  // questionId/questionType/questionTitle into EVERY event — without
+  // removing or altering any existing field already in the payload.
+  function __cogSlugify(s){
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+  function __cogGetCurrentScreenId(){
+    // results-page/landing are checked BY VISIBILITY first, not last: they
+    // are not part of the .screen/.active system at all, and a stale
+    // .screen.active reference can otherwise persist after jumping to
+    // results (results-page is shown via direct style.display, never via
+    // goScreen/goS, so nothing ever clears the previous screen's "active"
+    // class). Checking actual visibility first avoids misattributing
+    // results-stage events to whatever screen happened to be active before.
+    var results = document.getElementById('results-page');
+    if(results && results.style.display === 'block') return 'results-page';
+    var landing = document.getElementById('landing');
+    if(landing && landing.style.display !== 'none') return 'landing';
+    var active = document.querySelector('.screen.active');
+    if(active) return active.id;
+    return null;
+  }
+  function logEvent(eventType, payload){
+    try{
+      var learner = cogGetLearner();
+      // Some events (episode_committed in particular) snapshot their own
+      // correct screen BEFORE a deferred/post-transition moment, since by
+      // the time logEvent actually runs the visible screen has already
+      // changed (to a debrief screen or results-page). Those callers pass
+      // __cogScreenOverride with the snapshotted id; everything else falls
+      // back to a live lookup, which is correct for synchronous events.
+      var screenKey = (payload && payload.__cogScreenOverride) ? payload.__cogScreenOverride : __cogGetCurrentScreenId();
+      var mapEntry = (screenKey && COG_SCREEN_MAP[screenKey]) ? COG_SCREEN_MAP[screenKey] : null;
+
+      var idFields = {};
+      if(mapEntry){
+        idFields.bookId = mapEntry.bookId;
+        idFields.module = mapEntry.module;
+        idFields.screenId = mapEntry.screenId;
+        idFields.episodeId = mapEntry.episodeId;
+        idFields.questionId = mapEntry.questionId;
+        idFields.questionType = mapEntry.questionType;
+        idFields.questionTitle = mapEntry.questionTitle;
+      }
+      if(eventType === 'confidence_selected'){ idFields.questionType = 'confidence'; }
+      else if(eventType === 'feedback_rating_selected' || eventType === 'feedback_submitted'){ idFields.questionType = 'feedback'; }
+      else if(["screen_enter", "back_clicked", "next_clicked", "restart_clicked", "module_started", "module_skipped", "journey_completed"].indexOf(eventType) !== -1){ idFields.questionType = 'navigation'; }
+
+      if(payload && payload.fieldName && mapEntry){
+        var fid = payload.fieldName;
+        idFields.inputId = (COG_INPUT_ID_OVERRIDES[fid]) ? COG_INPUT_ID_OVERRIDES[fid] : (mapEntry.questionId + '_' + __cogSlugify(fid));
+        idFields.inputLabel = payload.fieldLabel || fid;
+      }
+
+      var body = Object.assign({
+        eventType: eventType, event: eventType,
+        timestamp: new Date().toISOString(),
+        learner: learner.email || learner.name || 'unknown',
+        student: learner.email || learner.name || 'unknown'
+      }, learner, payload || {}, idFields);
+      delete body.__cogScreenOverride;
+      if(typeof fetch === 'function'){
+        fetch(LOG_ENDPOINT, {
+          method: 'POST', mode: 'no-cors',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify(body)
+        }).catch(function(){});
+      }
+    }catch(e){ /* fail silently */ }
+  }
+
+  function loadReg(){
+    try{ return JSON.parse(localStorage.getItem(REG_KEY)); }catch(e){ return null; }
+  }
+  function loadProgress(){
+    try{ return JSON.parse(localStorage.getItem(PROG_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function saveProgress(p){
+    try{ localStorage.setItem(PROG_KEY, JSON.stringify(p)); }catch(e){}
+  }
+
+  var reg = loadReg();
+  var hasIdentity = !!(reg && reg.name && reg.roll && reg.programme && (reg.programme === 'Other' || reg.year));
+
+  if(!hasIdentity){
+    window.location.href = 'CogniFi_TVM_Master.html';
+    return; // stop — nothing below this point runs without identity
+  }
+
+  __cogReplaceRegistrationCard(reg);
+  __cogWireProgressTracking();
+  __cogFixBackButtonDisplay();
+  __cogWireAnalyticsEvents();
+  __cogReplacePrimaryEndButton();
+
+  function __cogSelectMatch(selectEl, desiredValue){
+    if(!selectEl || !desiredValue) return false;
+    for(var i=0;i<selectEl.options.length;i++){
+      if(selectEl.options[i].value === desiredValue){ selectEl.value = desiredValue; return true; }
+    }
+    return false;
+  }
+
+  function __cogReplaceRegistrationCard(reg){
+    var formEl = document.querySelector('#landing .land-form');
+    if(!formEl) return;
+
+    // Pre-fill the book's own fields so its own startSim() validation passes untouched.
+    var nameEl = document.getElementById('inp-name');
+    var rollEl = document.getElementById('inp-roll');
+    var progEl = document.getElementById('inp-prog');
+    var yearEl = document.getElementById('inp-year');
+    if(nameEl) nameEl.value = reg.name;
+    if(rollEl) rollEl.value = reg.roll;
+    var progOk = __cogSelectMatch(progEl, reg.programme);
+    var yearOk = __cogSelectMatch(yearEl, reg.year);
+    if(progEl && !progOk && progEl.options.length > 1) progEl.value = progEl.options[1].value;
+    if(yearEl && !yearOk && yearEl.options.length > 1) yearEl.value = yearEl.options[1].value;
+
+    // Hide only the registration card. Title, subtitle, episode tiles, theme — untouched.
+    formEl.style.display = 'none';
+
+    var card = document.createElement('div');
+    card.className = 'land-form cog-start-card';
+    card.innerHTML =
+      '<h3>Ready When You Are</h3>'+
+      '<div class="cog-start-sub">Continuing as <strong>'+ (reg.name || '') +'</strong></div>'+
+      '<button type="button" class="btn-start" id="cogStartBookBtn">Start Book \u2192</button>';
+    formEl.parentNode.insertBefore(card, formEl.nextSibling);
+
+    document.getElementById('cogStartBookBtn').onclick = function(){
+      logEvent('module_started', { module: MODULE_TITLE });
+      if(typeof window.startSim === 'function'){
+        try{ window.startSim(); }catch(e){}
+      }
+    };
+  }
+
+  // End-of-book navigation fix: the original "Restart Simulation" button
+  // (matched by its retryAll() onclick — NOT by .btn-retry alone, since the
+  // Submit Feedback button reuses that same class) is repurposed in place,
+  // via JS only. Its HTML markup is never edited. The original restart
+  // behavior is preserved as a small secondary link underneath, so it isn't
+  // silently lost.
+  function __cogReplacePrimaryEndButton(){
+    var btn = document.querySelector('[onclick^="retryAll"]');
+    if(!btn) return;
+
+    btn.removeAttribute('onclick');
+    btn.textContent = 'Continue Your TVM Journey \u2192';
+    btn.onclick = function(){
+      // Idempotent safety net: __cogMarkComplete() (via the wrapped
+      // buildResults()) already marks this module completed in
+      // cognifi_progress by the time this screen is reachable. This just
+      // guarantees it even in an edge case where that hasn't run yet —
+      // never overwrites a more complete existing entry.
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      if(entry.status !== 'completed'){
+        entry.status = 'completed';
+        entry.completedAt = entry.completedAt || new Date().toISOString();
+        p[MODULE_ID] = entry;
+        saveProgress(p);
+      }
+      __cogSendModuleCompletedOnce(); // fire-and-forget — never blocks navigation
+      window.location.href = 'CogniFi_TVM_Master.html';
+    };
+
+    var restartLink = document.createElement('button');
+    restartLink.type = 'button';
+    restartLink.className = 'cog-restart-book-link';
+    restartLink.textContent = 'Restart This Book';
+    restartLink.onclick = function(){
+      if(typeof window.retryAll === 'function'){
+        try{ window.retryAll(); }catch(e){}
+      }
+    };
+    btn.parentNode.insertBefore(restartLink, btn.nextSibling);
+  }
+
+  function __cogAvgConfidence(confObj){
+    if(!confObj || typeof confObj !== 'object') return null;
+    var vals = Object.keys(confObj).map(function(k){ return confObj[k]; }).filter(function(v){ return typeof v === 'number' && !isNaN(v); });
+    if(!vals.length) return null;
+    return Math.round((vals.reduce(function(a,b){return a+b;},0) / vals.length) * 10) / 10;
+  }
+
+  // Targeted fix: the pre-existing cogBack() restores the landing page with
+  // style.display='block' instead of 'flex', breaking its centering. This wraps
+  // cogBack to correct ONLY that specific value, after the original runs — it
+  // never touches display when the page is intentionally set to 'none'.
+  function __cogFixBackButtonDisplay(){
+    var __cogOrigCogBack = window.cogBack;
+    if(typeof __cogOrigCogBack !== 'function') return;
+    window.cogBack = function(){
+      var ret = __cogOrigCogBack.apply(this, arguments);
+      var landing = document.getElementById('landing');
+      if(landing && landing.style.display === 'block'){
+        landing.style.display = 'flex';
+      }
+      return ret;
+    };
+  }
+
+  // screen_enter / choice_selected / episode_committed — observational only.
+  // Never calls preventDefault/stopPropagation; never wraps story, scoring, or
+  // navigation logic itself beyond emitting a log line after it runs.
+  function __cogWireAnalyticsEvents(){
+    // Reads the question/decision text for the active screen, where present
+    // (".decision-q" is the consistent class used across all six books for
+    // this). Read-only DOM text extraction — never alters content, just
+    // gives the dashboard a human-readable label alongside the screen id.
+    function __cogGetEpisodeTitle(activeScreen){
+      if(!activeScreen) return '';
+      var q = activeScreen.querySelector('.decision-q');
+      return q ? q.textContent.trim().slice(0, 150) : '';
+    }
+
+    // Generic, book-agnostic scrape of every answerable control on a screen —
+    // number/text inputs, checked radio/checkbox, selects, textareas, and any
+    // element whose id/class suggests a computed read-only total (e.g. Book 1
+    // Episode 6's #rate-total). Read-only DOM extraction, keyed by element id
+    // (falling back to name) — never alters any value, never replaces any
+    // existing per-field handler. This is what populates allCurrentResponses.
+    function __cogScrapeScreenResponses(activeScreen){
+      var out = {};
+      if(!activeScreen) return out;
+      activeScreen.querySelectorAll('input[type="number"], input[type="text"]').forEach(function(inp){
+        var key = inp.id || inp.name;
+        if(key) out[key] = inp.value;
+      });
+      activeScreen.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked').forEach(function(inp){
+        var key = inp.name || inp.id || 'choice';
+        out[key] = inp.value;
+      });
+      activeScreen.querySelectorAll('select').forEach(function(sel){
+        var key = sel.id || sel.name;
+        if(key) out[key] = sel.value;
+      });
+      activeScreen.querySelectorAll('textarea').forEach(function(ta){
+        var key = ta.id || ta.name;
+        if(key) out[key] = ta.value;
+      });
+      activeScreen.querySelectorAll('[id*="total" i], [class*="total" i]').forEach(function(el){
+        if(el.id && out[el.id] === undefined) out[el.id] = el.textContent.trim();
+      });
+      return out;
+    }
+
+    // Best-effort human-readable label for a field, used in answer_updated.
+    // Tries an associated <label for>, then a sibling/row "name" element
+    // (the convention used by Book 1's rate-component rows), then falls
+    // back to the placeholder attribute, then the field id itself.
+    function __cogGetFieldLabel(el){
+      if(!el) return '';
+      if(el.id){
+        var lbl = document.querySelector('label[for="'+el.id+'"]');
+        if(lbl) return lbl.textContent.trim().slice(0, 100);
+      }
+      var row = el.closest('.rate-row, .fg, .cog-fb-q, .decision-block');
+      if(row){
+        var nameEl = row.querySelector('.rate-name, .fb-label, .cog-fb-label, label');
+        if(nameEl) return nameEl.textContent.trim().slice(0, 100);
+      }
+      return el.getAttribute('placeholder') || el.id || el.name || '';
+    }
+
+    // Reports confidence on a consistent 1-5 scale for the dashboard, without
+    // changing any existing confidence UI (which remains whatever scale it
+    // already used, e.g. 1-10 in this suite — that widget is untouched).
+    // This is a reporting-layer normalization only.
+    function __cogNormalizeConfidence1to5(raw, rawMin, rawMax){
+      // The underlying confidence widgets in this suite are now natively
+      // 1-5 (standardized — see the shared typeConf/getConf/etc. functions),
+      // so this defaults to a straight pass-through clamp, not a rescale.
+      // rawMin/rawMax params are kept for any future non-1-5 source.
+      var n = parseFloat(raw);
+      if(isNaN(n)) return null;
+      rawMin = (rawMin === undefined) ? 1 : rawMin;
+      rawMax = (rawMax === undefined) ? 5 : rawMax;
+      if(rawMax === rawMin) return null;
+      var scaled = 1 + ((n - rawMin) / (rawMax - rawMin)) * 4;
+      return Math.max(1, Math.min(5, Math.round(scaled)));
+    }
+
+    // screen_enter: wrap whichever screen-transition function this book actually
+    // uses (name differs by book — goScreen or goS), after the existing kit's
+    // own wrap, so this never replaces or skips the original transition.
+    var navName = (typeof window.goScreen === 'function') ? 'goScreen'
+                : (typeof window.goS === 'function') ? 'goS' : null;
+    if(navName){
+      var __cogOrigNav2 = window[navName];
+      window[navName] = function(id){
+        var ret = __cogOrigNav2.apply(this, arguments);
+        logEvent('screen_enter', { module: MODULE_TITLE, screen: id });
+        return ret;
+      };
+    }
+
+    // choice_selected: every MCQ/option-selection function in this suite is
+    // invoked via an onclick starting with "sel" (selRad, selCheck, selectFC,
+    // selRadCheck, etc.) — this listens passively for that click, it does not
+    // intercept or replace the selection itself.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[onclick^="sel"]');
+      if(!el) return;
+      // A click on a <label> wrapping a radio/checkbox <input> fires TWICE —
+      // once targeting the label (the real user gesture), once forwarded by
+      // the browser's native label-activation behavior targeting the input
+      // itself. Both bubble to this listener. Only the first (label-targeted)
+      // one should be processed, or every selection double-logs.
+      if(e.target.tagName === 'INPUT') return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var inputEl = el.querySelector('input');
+      var selectedChoice = inputEl ? inputEl.value : (el.textContent || '').trim().slice(0, 60);
+
+      // answer_changed: only meaningful for mutually-exclusive radio groups.
+      // Read the PREVIOUSLY checked option in this same group before the
+      // native click default-action toggles it (capture phase runs first).
+      var previousChoice = null;
+      if(inputEl && inputEl.type === 'radio' && inputEl.name && activeScreen){
+        var prevChecked = activeScreen.querySelector('input[name="'+inputEl.name+'"]:checked');
+        previousChoice = prevChecked ? prevChecked.value : null;
+      }
+
+      var episodeTitle = __cogGetEpisodeTitle(activeScreen);
+
+      logEvent('choice_selected', { module: MODULE_TITLE, episode: screenId, selectedChoice: selectedChoice, episodeTitle: episodeTitle });
+
+      if(previousChoice !== null && previousChoice !== selectedChoice){
+        logEvent('answer_changed', {
+          module: MODULE_TITLE, episode: screenId,
+          previousChoice: previousChoice, newChoice: selectedChoice, episodeTitle: episodeTitle
+        });
+      }
+
+      logEvent('answer_updated', {
+        module: MODULE_TITLE, screen: screenId, episode: screenId,
+        questionTitle: episodeTitle, questionType: 'mcq',
+        fieldName: inputEl ? (inputEl.name || inputEl.id) : '', fieldLabel: __cogGetFieldLabel(inputEl || el),
+        value: selectedChoice, previousValue: previousChoice,
+        allCurrentResponses: __cogScrapeScreenResponses(activeScreen)
+      });
+    }, true); // capture phase — must read state before the original handler can act on it
+
+    // episode_committed: fires on every click of the existing .btn-next commit
+    // button, reading whatever answer/reasoning/confidence inputs are present
+    // on the currently active screen at that moment. In Book 1 this lines up
+    // 1:1 with each of the 5 episodes. In the other books, .btn-next is reused
+    // as an internal commit gate at multiple sub-steps within an episode, so
+    // this fires once per gate, not once per episode — by design, flagged in
+    // the integration notes, not a bug.
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest('.btn-next');
+      if(!btn) return;
+      var activeScreen = document.querySelector('.screen.active');
+      if(!activeScreen) return;
+      // Snapshot state BEFORE the original handler (e.g. validateAndDebrief) runs.
+      var screenId = activeScreen.id;
+      var checkedInput = activeScreen.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked');
+      var answer = checkedInput ? checkedInput.value : null;
+      var textareaEl = activeScreen.querySelector('textarea');
+      var reasoning = textareaEl ? textareaEl.value : null;
+      var confEl = activeScreen.querySelector('input[id^="ctype-"], input[type="range"][id^="conf-"]');
+      var confidence = confEl ? confEl.value : null;
+      // Only actually log once the screen has changed — confirms the book's own
+      // validation accepted the commit. If validation rejected it (missing
+      // answer, reasoning too short, etc.) the screen stays the same and
+      // nothing is logged, since nothing was actually committed.
+      setTimeout(function(){
+        var nowActive = document.querySelector('.screen.active');
+        if(nowActive && nowActive.id !== screenId){
+          logEvent('episode_committed', {
+            module: MODULE_TITLE, episode: screenId,
+            answer: answer, reasoning: reasoning, confidence: confidence,
+            confidenceNormalized: __cogNormalizeConfidence1to5(confidence),
+            episodeTitle: __cogGetEpisodeTitle(activeScreen),
+            allCurrentResponses: __cogScrapeScreenResponses(activeScreen),
+            __cogScreenOverride: screenId
+          });
+        }
+      }, 0);
+    }, true); // capture phase — snapshot must happen before the original handler runs
+
+    // next_clicked: raw click signal on the commit/continue buttons, fired
+    // immediately regardless of whether validation later accepts it. This is
+    // intentionally broader than episode_committed (which only fires on a
+    // validated, accepted commit) — it captures attempted-forward-navigation
+    // intent for research purposes.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('.btn-next, .btn-continue');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('next_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // back_clicked: covers both back mechanisms in this suite — the
+    // dynamically-injected .cog-back-btn (calls cogBack()) and the static
+    // per-screen .btn-back (calls goScreen/goS directly).
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('.cog-back-btn, .btn-back');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('back_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // restart_clicked: the genuine "Restart Simulation" button. Matched by
+    // its onclick prefix specifically — .btn-retry is also reused by the
+    // unrelated "Submit Feedback" button in this suite, so a plain class
+    // match would have misfired on every feedback submission.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[onclick^="retryAll"]');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('restart_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // confidence_selected: covers both confidence-widget interaction paths in
+    // this suite — typing a number (.conf-type-inp / .conf-num-inp) and
+    // dragging the paired range slider (input.slider). Debounced 500ms so a
+    // slider drag or a multi-keystroke number entry logs once, not per tick.
+    // This ALSO populates window.COG_ANALYTICS.confidence — which the
+    // pre-existing kit declares but nothing was ever writing into, which is
+    // why confidenceSummary on module_completed has always been empty.
+    var __cogConfDebounce = {};
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t.matches || !t.matches('.conf-type-inp, .conf-num-inp, input.slider')) return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var val = t.value;
+      var key = screenId + ':' + (t.id || '');
+      clearTimeout(__cogConfDebounce[key]);
+      __cogConfDebounce[key] = setTimeout(function(){
+        var num = parseInt(val, 10);
+        if(!isNaN(num)){
+          window.COG_ANALYTICS = window.COG_ANALYTICS || {};
+          window.COG_ANALYTICS.confidence = window.COG_ANALYTICS.confidence || {};
+          window.COG_ANALYTICS.confidence[screenId] = num;
+        }
+        logEvent('confidence_selected', {
+          module: MODULE_TITLE, episode: screenId, confidenceValue: val,
+          confidenceNormalized: __cogNormalizeConfidence1to5(val),
+          episodeTitle: __cogGetEpisodeTitle(document.querySelector('.screen.active')),
+          fieldName: t.id, fieldLabel: 'Confidence'
+        });
+      }, 500);
+    }, true);
+
+    // answer_updated: unified event for number/text/textarea/select fields —
+    // MCQ/radio/checkbox selections are already covered above (choice_selected
+    // also fires answer_updated there). Confidence fields are intentionally
+    // excluded here (they have their own confidence_selected event already).
+    // Debounced 500ms per field so typing settles before logging.
+    var __cogAnswerUpdateDebounce = {};
+    var __cogPrevFieldValues = {};
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t.matches) return;
+      if(t.matches('.conf-type-inp, .conf-num-inp, input.slider')) return; // own event already
+      if(!t.matches('input[type="number"], input[type="text"], textarea, select')) return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var fieldKey = t.id || t.name || '';
+      if(!fieldKey) return;
+      var debounceKey = screenId + ':' + fieldKey;
+      var newVal = t.value;
+      clearTimeout(__cogAnswerUpdateDebounce[debounceKey]);
+      __cogAnswerUpdateDebounce[debounceKey] = setTimeout(function(){
+        var prevVal = __cogPrevFieldValues[debounceKey];
+        if(prevVal === newVal) return; // settled to the same value — nothing to report
+        __cogPrevFieldValues[debounceKey] = newVal;
+        var qType = (t.tagName === 'TEXTAREA') ? 'text' : (t.tagName === 'SELECT' ? 'dropdown' : (t.type === 'number' ? 'numeric' : 'text'));
+        logEvent('answer_updated', {
+          module: MODULE_TITLE, screen: screenId, episode: screenId,
+          questionTitle: __cogGetEpisodeTitle(activeScreen), questionType: qType,
+          fieldName: fieldKey, fieldLabel: __cogGetFieldLabel(t),
+          value: newVal, previousValue: (prevVal !== undefined ? prevVal : null),
+          allCurrentResponses: __cogScrapeScreenResponses(activeScreen)
+        });
+      }, 500);
+    }, true);
+
+    // feedback_rating_selected: passive listener alongside the pre-existing
+    // .cog-fb-opt onclick (which sets window.COG_ANALYTICS[field]) — never
+    // replaces it, just observes the same click.
+    document.addEventListener('click', function(e){
+      var opt = e.target.closest('.cog-fb-opt');
+      if(!opt) return;
+      var scale = opt.closest('.cog-fb-scale');
+      var field = scale ? scale.getAttribute('data-fb') : null;
+      var fieldMap = { difficulty: 'difficulty', engagement: 'engagement', conceptClarity: 'clarity' };
+      var val = opt.getAttribute('data-val');
+      logEvent('feedback_rating_selected', {
+        module: MODULE_TITLE,
+        feedbackType: fieldMap[field] || field || '',
+        selectedValue: val !== null ? parseInt(val, 10) : null
+      });
+    }, true);
+
+    // feedback_submitted + the deferred module_completed enrichment: wraps
+    // the pre-existing global cogSubmitFeedback() — runs AFTER it, never
+    // replaces its logic (setting comments/score on COG_ANALYTICS, showing
+    // the submitted message all still happen exactly as before).
+    var __cogOrigSubmitFeedback = window.cogSubmitFeedback;
+    if(typeof __cogOrigSubmitFeedback === 'function'){
+      window.cogSubmitFeedback = function(){
+        var ret = __cogOrigSubmitFeedback.apply(this, arguments);
+        var a = window.COG_ANALYTICS || {};
+        logEvent('feedback_submitted', {
+          module: MODULE_TITLE,
+          difficultyRating: (a.difficulty !== undefined && a.difficulty !== null) ? a.difficulty : null,
+          engagementRating: (a.engagement !== undefined && a.engagement !== null) ? a.engagement : null,
+          clarityRating: (a.conceptClarity !== undefined && a.conceptClarity !== null) ? a.conceptClarity : null,
+          comments: a.comments || ''
+        });
+        __cogSendModuleCompletedOnce();
+        return ret;
+      };
+    }
+    // episode_committed for the FINAL episode in Books 1-4, which commits via
+    // submitAll() — a structurally different function from validateAndDebrief,
+    // never covered by the .btn-next listener above. This is the actual fix
+    // for "component builder / final screen not tracked". Snapshots state
+    // BEFORE the original submitAll() runs (same capture-discipline as the
+    // .btn-next listener), and only logs if validation actually accepted the
+    // submission (sim hides / results show) — never logs a rejected attempt.
+    var __cogOrigSubmitAll = window.submitAll;
+    if(typeof __cogOrigSubmitAll === 'function'){
+      window.submitAll = function(){
+        var activeScreen = document.querySelector('.screen.active');
+        var screenId = activeScreen ? activeScreen.id : '';
+        var responses = __cogScrapeScreenResponses(activeScreen);
+        var checkedInput = activeScreen ? activeScreen.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked') : null;
+        var answer = checkedInput ? checkedInput.value : null;
+        var textareaEl = activeScreen ? activeScreen.querySelector('textarea') : null;
+        var reasoning = textareaEl ? textareaEl.value : null;
+        var confEl = activeScreen ? activeScreen.querySelector('input[id^="ctype-"], input[type="range"][id^="conf-"]') : null;
+        var confidence = confEl ? confEl.value : null;
+        // Prefer an id-based match (the precise leaf value element, e.g.
+        // #rate-total) over a class-based one — a combined selector's
+        // querySelector() returns the first DOM-order match regardless of
+        // specificity, which was wrongly grabbing the wrapping container
+        // (label + value concatenated) instead of just the value.
+        var totalEl = activeScreen ? (activeScreen.querySelector('[id*="total" i]') || activeScreen.querySelector('[class*="total" i]')) : null;
+        var totalCalculatedValue = totalEl ? totalEl.textContent.trim() : null;
+
+        var ret = __cogOrigSubmitAll.apply(this, arguments);
+
+        var simEl = document.getElementById('sim');
+        var resultsEl = document.getElementById('results-page');
+        var accepted = simEl && resultsEl && simEl.style.display === 'none' && resultsEl.style.display === 'block';
+        if(accepted){
+          var __cogCorrect3 = (typeof __cogLookupCorrectAnswer === 'function') ? __cogLookupCorrectAnswer(screenId) : null;
+          logEvent('episode_committed', {
+            module: MODULE_TITLE, episode: screenId,
+            answer: answer, reasoning: reasoning, confidence: confidence,
+            confidenceNormalized: __cogNormalizeConfidence1to5(confidence),
+            episodeTitle: __cogGetEpisodeTitle(activeScreen),
+            correctChoice: __cogCorrect3, isCorrect: (__cogCorrect3 !== null && answer !== null) ? (answer === __cogCorrect3) : null,
+            allCurrentResponses: responses,
+            totalCalculatedValue: totalCalculatedValue,
+            __cogScreenOverride: screenId
+          });
+        }
+        return ret;
+      };
+    }
+
+  }
+
+  // Sends module_completed exactly once, with whatever feedback ratings are
+  // available at the time it's sent. Called from two places — whichever
+  // happens first: (1) feedback_submitted, the common case, giving the
+  // fullest data; (2) the Return to Journey click, a safety net for learners
+  // who reach results but never submit feedback. The existing localStorage
+  // progress write (entry.status='completed' etc.) is unchanged and still
+  // happens immediately in __cogMarkComplete() — only the timing of this
+  // ANALYTICS event was moved, so a learner who skips feedback still gets a
+  // module_completed row, just without ratings.
+  function __cogSendModuleCompletedOnce(){
+    if(__cogModuleCompletedSent || !__cogLastCompletionEntry) return;
+    __cogModuleCompletedSent = true;
+    var entry = __cogLastCompletionEntry;
+    var a = window.COG_ANALYTICS || {};
+    logEvent('module_completed', {
+      module: MODULE_TITLE, score: entry.score, status: 'Completed',
+      confidenceSummary: entry.confidenceAvg, completionTimestamp: entry.completedAt,
+      timeSpentMs: entry.timeSpentMs,
+      difficultyRating: (a.difficulty !== undefined && a.difficulty !== null) ? a.difficulty : null,
+      engagementRating: (a.engagement !== undefined && a.engagement !== null) ? a.engagement : null,
+      clarityRating: (a.conceptClarity !== undefined && a.conceptClarity !== null) ? a.conceptClarity : null
+    });
+  }
+
+  function __cogWireProgressTracking(){
+    document.addEventListener('DOMContentLoaded', function(){
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      if(entry.status !== 'completed'){
+        entry.status = 'inprogress';
+        if(!entry.startTime) entry.startTime = Date.now();
+        p[MODULE_ID] = entry;
+        saveProgress(p);
+      }
+    });
+
+    var __cogOrigBuildResults = window.buildResults;
+    if(typeof __cogOrigBuildResults === 'function'){
+      window.buildResults = function(){
+        var ret = __cogOrigBuildResults.apply(this, arguments);
+        __cogMarkComplete();
+        return ret;
+      };
+    }
+
+    function __cogMarkComplete(){
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      var scoreEl = document.getElementById('res-score');
+      var scoreTxt = scoreEl ? scoreEl.textContent.trim() : '';
+      var scoreNum = parseInt(scoreTxt, 10);
+      var analytics = window.COG_ANALYTICS || {};
+      var startTime = entry.startTime || analytics.sessionStart || Date.now();
+
+      entry.status = 'completed';
+      entry.score = isNaN(scoreNum) ? (entry.score !== undefined ? entry.score : null) : scoreNum;
+      entry.confidence = analytics.confidence || entry.confidence || {};
+      entry.confidenceAvg = __cogAvgConfidence(entry.confidence);
+      entry.timeSpentMs = Date.now() - startTime;
+      entry.startTime = startTime;
+      entry.completedAt = new Date().toISOString();
+
+      p[MODULE_ID] = entry;
+      saveProgress(p);
+      __cogLastCompletionEntry = entry; // module_completed is now sent from
+      // feedback_submitted (preferred) or the Return-to-Journey click
+      // (fallback) — see __cogSendModuleCompletedOnce() — so it can include
+      // difficulty/engagement/clarity ratings given after this point.
+      __cogInjectReturnButton();
+    }
+
+    function __cogInjectReturnButton(){
+      var hero = document.querySelector('#results-page .res-hero');
+      if(!hero || hero.querySelector('.cog-return-journey-btn')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'cog-return-journey-wrap';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cog-return-journey-btn';
+      btn.textContent = '\u2190 Return to Journey';
+      btn.onclick = function(){ __cogSendModuleCompletedOnce(); window.location.href = 'CogniFi_TVM_Master.html'; };
+      wrap.appendChild(btn);
+      hero.appendChild(wrap);
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      var rp = document.getElementById('results-page');
+      if(rp && rp.style.display === 'block') __cogInjectReturnButton();
+    });
+  }
+})();
+</script>
+</body>
+</html>

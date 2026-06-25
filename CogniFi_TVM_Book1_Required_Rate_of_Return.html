@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CogniFi — Required Rate of Return</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0e0c0a;--surface:#161410;--card:#1e1a16;--card2:#252018;
+  --border:#2e2820;--border2:#3a3228;
+  --gold:#d4a843;--gold2:#e8c875;--gold-dim:#7a5e20;
+  --amber:#c4732a;--teal:#3a8c7e;--teal2:#4db8a6;--teal-dim:#1e4a44;
+  --rust:#c4432a;--rust-dim:#5a1e12;--green:#3a8c52;--green2:#52c470;--green-dim:#1a3e26;
+  --text:#f0ebe0;--text2:#c8c0b0;--text3:#8a8070;--text4:#5a5248;
+  --shadow:0 8px 40px rgba(0,0,0,0.6);--shadow2:0 2px 16px rgba(0,0,0,0.4);
+  --fs-body:17px;--fs-sm:15px;--fs-xs:13px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:var(--fs-body);line-height:1.75;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.4;}
+
+/* LANDING */
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;position:relative;overflow:hidden;}
+#landing::before{content:'';position:absolute;top:-20%;left:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(212,168,67,0.06) 0%,transparent 70%);pointer-events:none;}
+#landing::after{content:'';position:absolute;bottom:-10%;right:-10%;width:50%;height:60%;background:radial-gradient(ellipse,rgba(58,140,126,0.05) 0%,transparent 70%);pointer-events:none;}
+.land-eyebrow{font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;animation:fadeUp 0.8s ease both;}
+.land-title{font-family:'Lora',serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;text-align:center;line-height:1.15;max-width:640px;margin-bottom:0.75rem;animation:fadeUp 0.8s 0.1s ease both;}
+.land-title em{font-style:italic;color:var(--gold);}
+.land-sub{font-size:1.05rem;color:var(--text3);text-align:center;max-width:480px;font-weight:300;margin-bottom:3rem;animation:fadeUp 0.8s 0.2s ease both;}
+.land-divider{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:0 auto 3rem;animation:fadeUp 0.8s 0.25s ease both;}
+.episodes-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;max-width:600px;width:100%;margin-bottom:3rem;animation:fadeUp 0.8s 0.3s ease both;}
+@media(max-width:580px){.episodes-preview{grid-template-columns:repeat(2,1fr)}}
+.ep-chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.75rem;text-align:center;}
+.ep-chip-num{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--gold-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.25rem;}
+.ep-chip-label{font-size:var(--fs-xs);color:var(--text2);font-weight:500;}
+.land-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:480px;width:100%;animation:fadeUp 0.8s 0.4s ease both;box-shadow:var(--shadow);}
+.land-form h3{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:1.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:420px){.form-row{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.fg label{font-size:var(--fs-xs);color:var(--text3);font-weight:500;letter-spacing:0.3px;}
+.fg input,.fg select{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.65rem 0.9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,67,0.1);}
+.fg select option{background:var(--card);}
+.btn-start{width:100%;background:var(--gold);color:#0e0c0a;border:none;border-radius:10px;padding:0.95rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:0.3px;transition:all 0.2s;margin-top:0.5rem;}
+.btn-start:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,168,67,0.3);}
+
+/* SIM */
+#sim{display:none;}#results-page{display:none;}
+.sim-header{background:var(--surface);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:100;}
+.sim-brand{font-family:'Lora',serif;font-size:1.05rem;color:var(--gold);font-weight:700;}
+.sim-chapter{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);letter-spacing:2px;text-transform:uppercase;}
+.sim-who{font-size:var(--fs-sm);color:var(--text3);background:var(--card);border-radius:6px;padding:0.2rem 0.65rem;border:1px solid var(--border);}
+.progress-wrap{height:3px;background:var(--border);position:sticky;top:54px;z-index:99;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal2));transition:width 0.5s ease;width:0%;}
+.sim-body{max-width:800px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+
+/* EP CARD */
+.ep-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow2);animation:fadeUp 0.5s ease both;}
+.ep-banner{background:linear-gradient(135deg,var(--surface),var(--card2));border-bottom:1px solid var(--border);padding:2rem;display:flex;align-items:center;gap:1.25rem;}
+.ep-icon{width:54px;height:54px;border-radius:50%;background:rgba(212,168,67,0.1);border:1.5px solid rgba(212,168,67,0.25);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.ep-meta{flex:1;}
+.ep-tag{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.35rem;}
+.ep-title{font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--text);line-height:1.3;}
+.ep-body{padding:2rem;}
+
+/* PROSE */
+.prose p{font-size:var(--fs-body);color:var(--text2);margin-bottom:1.1rem;line-height:1.8;}
+.prose p:last-child{margin-bottom:0;}
+.prose strong{color:var(--text);font-weight:600;}
+.callout{background:var(--card2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.1rem 1.35rem;margin:1.35rem 0;font-size:var(--fs-body);color:var(--text2);line-height:1.75;}
+.callout.teal{border-left-color:var(--teal2);}
+.callout.rust{border-left-color:var(--rust);}
+.callout.green{border-left-color:var(--green2);}
+.dialogue{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.6rem;margin:1.35rem 0;position:relative;}
+.dialogue::before{content:'"';position:absolute;top:-0.5rem;left:1rem;font-family:'Lora',serif;font-size:3rem;color:var(--gold-dim);line-height:1;}
+.dialogue-text{font-family:'Lora',serif;font-style:italic;font-size:var(--fs-body);color:var(--text2);line-height:1.75;padding-top:0.5rem;}
+.dialogue-who{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:0.75rem;}
+
+/* DECISION */
+.decision-block{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:1.6rem;margin-top:2rem;}
+.decision-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:1rem;}
+.decision-q{font-family:'Lora',serif;font-style:italic;font-size:1.05rem;color:var(--text);margin-bottom:1.35rem;line-height:1.7;border-left:2px solid var(--gold);padding-left:1rem;}
+.radio-list{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.35rem;}
+.radio-opt{display:flex;align-items:flex-start;gap:0.8rem;padding:0.9rem 1.1rem;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color 0.2s,background 0.2s;}
+.radio-opt:hover{border-color:var(--gold-dim);background:rgba(212,168,67,0.04);}
+.radio-opt.sel{border-color:var(--gold);background:rgba(212,168,67,0.07);}
+.radio-opt input[type=radio]{margin-top:4px;accent-color:var(--gold);flex-shrink:0;}
+.radio-opt-text{font-size:var(--fs-body);color:var(--text2);line-height:1.55;}
+.radio-opt-text strong{color:var(--text);}
+textarea.sim-ta{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:10px;padding:0.9rem 1.1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-body);color:var(--text);resize:vertical;min-height:100px;outline:none;line-height:1.65;transition:border-color 0.2s,box-shadow 0.2s;}
+textarea.sim-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,67,0.08);}
+.wc{font-family:'Fira Code',monospace;font-size:0.68rem;color:var(--text4);text-align:right;margin-top:0.3rem;}
+.wc.ok{color:var(--green2);}.wc.short{color:var(--rust);}
+.conf-wrap{background:var(--card2);border-radius:10px;padding:1.1rem 1.35rem;margin-top:1.35rem;}
+.conf-label{font-size:var(--fs-sm);color:var(--text3);margin-bottom:0.75rem;}
+.conf-row{display:flex;align-items:center;gap:0.75rem;}
+.conf-end{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);white-space:nowrap;}
+input[type=range].slider{flex:1;accent-color:var(--gold);cursor:pointer;}
+input[type=range].slider:disabled{opacity:0.3;cursor:not-allowed;}
+.conf-type-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;}
+.conf-type-label{font-size:var(--fs-xs);color:var(--text3);font-family:'Fira Code',monospace;white-space:nowrap;}
+.conf-type-inp{background:var(--surface);border:1.5px solid var(--border2);border-radius:7px;padding:0.4rem 0.6rem;font-family:'Fira Code',monospace;font-size:1rem;color:var(--gold);outline:none;width:60px;text-align:center;transition:border-color 0.2s;}
+.conf-type-inp:focus{border-color:var(--gold);}
+.conf-hint{font-size:var(--fs-xs);color:var(--rust);font-family:'Fira Code',monospace;margin-top:0.4rem;display:none;}
+.conf-hint.show{display:block;}
+.conf-val{font-family:'Fira Code',monospace;font-size:1.05rem;font-weight:500;color:var(--gold);min-width:20px;text-align:center;}
+.num-inp{background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.55rem 0.8rem;font-family:'Fira Code',monospace;font-size:1rem;color:var(--text);outline:none;text-align:center;width:90px;transition:border-color 0.2s;}
+.num-inp:focus{border-color:var(--gold);}
+
+/* NAV */
+.sim-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0 0;}
+.btn-back{background:transparent;border:1.5px solid var(--border2);border-radius:9px;padding:0.7rem 1.6rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);color:var(--text3);cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{border-color:var(--text3);color:var(--text);}
+.btn-next{background:var(--gold);color:#0e0c0a;border:none;border-radius:9px;padding:0.7rem 1.85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(212,168,67,0.25);}
+.btn-next:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-submit{background:linear-gradient(135deg,var(--teal),var(--teal-dim));color:var(--text);border:none;border-radius:9px;padding:0.7rem 1.85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(58,140,126,0.2);}
+.btn-submit:hover{transform:translateY(-1px);}
+.step-info{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text4);letter-spacing:1px;}
+.err{font-size:var(--fs-sm);color:var(--rust);margin-top:0.5rem;display:none;background:rgba(196,67,42,0.08);border:1px solid rgba(196,67,42,0.25);border-radius:8px;padding:0.6rem 0.9rem;}
+.err.show{display:block;}
+.ep-divider{display:flex;align-items:center;gap:1rem;margin:2.5rem 0;color:var(--text4);font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;}
+.ep-divider::before,.ep-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* DEBRIEF SCREEN */
+.debrief-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow2);animation:fadeUp 0.5s ease both;}
+.debrief-banner{background:linear-gradient(135deg,var(--teal-dim),#0e2e28);border-bottom:1px solid rgba(77,184,166,0.2);padding:2rem;text-align:center;}
+.debrief-icon{font-size:2.5rem;margin-bottom:0.75rem;}
+.debrief-eyebrow{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);margin-bottom:0.5rem;}
+.debrief-term{font-family:'Lora',serif;font-size:2rem;font-weight:700;color:var(--text);margin-bottom:0.25rem;}
+.debrief-body{padding:2.5rem;}
+.debrief-definition{background:var(--surface);border-left:3px solid var(--teal2);border-radius:0 12px 12px 0;padding:1.35rem 1.6rem;margin-bottom:1.5rem;font-size:var(--fs-body);color:var(--text2);line-height:1.8;}
+.debrief-definition strong{color:var(--teal2);}
+.debrief-story{background:rgba(212,168,67,0.05);border:1px solid rgba(212,168,67,0.15);border-radius:12px;padding:1.35rem 1.6rem;margin-bottom:1.5rem;}
+.debrief-story-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.debrief-story-text{font-size:var(--fs-body);color:var(--text2);line-height:1.8;}
+.debrief-formula{background:var(--card2);border-radius:10px;padding:1.1rem 1.35rem;margin-bottom:1.5rem;font-family:'Fira Code',monospace;font-size:var(--fs-sm);color:var(--text3);line-height:2;}
+.formula-discovered{color:var(--gold);font-weight:500;}
+.formula-pending{color:var(--text4);}
+.btn-continue{width:100%;background:var(--gold);color:#0e0c0a;border:none;border-radius:10px;padding:1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.btn-continue:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,168,67,0.3);}
+
+/* RATE BUILDER */
+.rate-builder{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.6rem;margin-top:1.35rem;}
+.rate-builder h4{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:1.35rem;}
+.rate-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0.75rem;padding:0.85rem 0;border-bottom:1px solid var(--border);}
+.rate-row:last-child{border-bottom:none;}
+.rate-name{font-size:var(--fs-body);color:var(--text2);font-weight:500;}
+.rate-sub{font-size:var(--fs-xs);color:var(--text4);display:block;margin-top:0.15rem;}
+.rate-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;margin-top:0.75rem;border-top:1px solid var(--gold-dim);}
+.rate-total-label{font-weight:600;font-size:var(--fs-body);color:var(--text);}
+.rate-total-val{font-family:'Fira Code',monospace;font-size:1.15rem;color:var(--gold);}
+
+/* RESULTS */
+.res-hero{background:linear-gradient(135deg,var(--surface),var(--card2));border-bottom:1px solid var(--border);padding:3rem 2rem;text-align:center;}
+.res-eyebrow{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.res-title{font-family:'Lora',serif;font-size:2.2rem;font-weight:700;margin-bottom:0.5rem;}
+.res-student{font-size:var(--fs-sm);color:var(--text3);margin-bottom:2rem;}
+.score-ring{width:100px;height:100px;border-radius:50%;background:rgba(212,168,67,0.08);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;}
+.score-num{font-family:'Lora',serif;font-size:2.1rem;font-weight:700;color:var(--gold);line-height:1;}
+.score-label{font-family:'Fira Code',monospace;font-size:0.58rem;color:var(--text4);letter-spacing:1.5px;text-transform:uppercase;margin-top:0.2rem;}
+.res-body{max-width:800px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+.res-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.85rem;margin-bottom:1.5rem;}
+.res-block-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.35rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);}
+.res-block-title{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);}
+.badge{font-size:0.68rem;font-weight:600;padding:0.22rem 0.65rem;border-radius:20px;font-family:'Fira Code',monospace;letter-spacing:0.5px;}
+.badge-ok{background:var(--green-dim);color:var(--green2);}
+.badge-warn{background:rgba(196,115,42,0.15);color:var(--amber);}
+.badge-err{background:var(--rust-dim);color:#e87a60;}
+.expert-box{background:rgba(58,140,126,0.06);border-left:3px solid var(--teal2);border-radius:0 10px 10px 0;padding:1.1rem 1.35rem;font-size:var(--fs-body);color:var(--text2);line-height:1.75;margin-bottom:1rem;}
+.expert-box .elabel{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--teal2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem;font-weight:600;}
+.misconception-flag{background:rgba(196,67,42,0.06);border:1px solid rgba(196,67,42,0.2);border-radius:10px;padding:1.1rem 1.35rem;display:flex;gap:0.75rem;margin-bottom:0.75rem;}
+.mf-icon{font-size:1.05rem;flex-shrink:0;margin-top:2px;}
+.mf-name{font-size:0.78rem;font-weight:700;color:#e87a60;margin-bottom:0.2rem;font-family:'Fira Code',monospace;letter-spacing:0.5px;}
+.mf-desc{font-size:var(--fs-sm);color:var(--text2);line-height:1.6;}
+.concept-reveal{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1rem;}
+.cr-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.35rem;background:rgba(212,168,67,0.06);border-bottom:1px solid var(--border);}
+.cr-ep{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.cr-name{font-weight:700;font-size:var(--fs-body);color:var(--text);}
+.cr-body{padding:1.1rem 1.35rem;font-size:var(--fs-body);color:var(--text2);line-height:1.75;}
+.closing-insight{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:2.25rem;text-align:center;margin-bottom:2rem;}
+.ci-label{font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.ci-text{font-family:'Lora',serif;font-style:italic;font-size:1.15rem;color:var(--text2);line-height:1.75;max-width:580px;margin:0 auto;}
+.btn-retry{display:block;margin:0 auto;background:var(--card);border:1.5px solid var(--border2);border-radius:10px;padding:0.8rem 2.25rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-body);font-weight:600;color:var(--text2);cursor:pointer;transition:all 0.2s;}
+.btn-retry:hover{border-color:var(--gold);color:var(--gold);}
+.screen{display:none;}.screen.active{display:block;}
+.cmp-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);}
+.cmp-table th{background:var(--card2);padding:0.65rem 0.9rem;text-align:left;font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.cmp-table td{padding:0.65rem 0.9rem;border-bottom:1px solid var(--border);}
+.cmp-table tr:last-child td{border-bottom:none;}
+.val-ok{color:var(--green2);font-family:'Fira Code',monospace;font-weight:500;}
+.val-stu{font-family:'Fira Code',monospace;}
+.your-ans{background:var(--card2);border-radius:8px;padding:0.9rem 1.1rem;font-size:var(--fs-sm);color:var(--text2);margin-bottom:0.75rem;}
+.your-ans .alabel{font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.3rem;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== COGNIFI STANDARDIZATION KIT — SHARED CSS ===== */
+.cog-back-btn{display:inline-flex;align-items:center;gap:0.4rem;background:transparent;border:1.5px solid var(--border2);color:var(--text3);font-family:'Fira Code',monospace;font-size:0.72rem;letter-spacing:0.5px;padding:0.45rem 0.9rem;border-radius:8px;cursor:pointer;margin-bottom:1.25rem;transition:border-color 0.2s,color 0.2s;}
+.cog-back-btn:hover{border-color:var(--gold);color:var(--gold);}
+.cog-skip-btn{display:block;background:transparent;border:none;color:var(--text4);font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:0.5px;text-decoration:underline;cursor:pointer;margin-top:0.5rem;padding:0;}
+.cog-skip-btn:hover{color:var(--gold);}
+textarea.cog-skipped{opacity:0.55;cursor:not-allowed;}
+.cog-min-words-label{font-size:var(--fs-xs);color:var(--text4);margin-top:0.4rem;margin-bottom:0.3rem;font-family:'Fira Code',monospace;}
+.cog-feedback-section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border2);}
+.cog-feedback-title{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;color:var(--text);}
+.cog-fb-q{margin-bottom:1.75rem;}
+.cog-fb-label{font-size:var(--fs-sm);color:var(--text3);margin-bottom:0.75rem;}
+.cog-fb-scale{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.cog-fb-opt{flex:1;min-width:90px;text-align:center;background:var(--card2);border:1.5px solid var(--border2);border-radius:8px;padding:0.6rem 0.4rem;cursor:pointer;font-size:var(--fs-xs);color:var(--text3);transition:border-color 0.2s,color 0.2s;}
+.cog-fb-opt:hover{border-color:var(--gold);}
+.cog-fb-opt.sel{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,0.08);}
+.cog-fb-comments{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:8px;padding:0.75rem;color:var(--text2);font-family:inherit;font-size:var(--fs-sm);resize:vertical;min-height:80px;}
+.cog-fb-submitted{color:var(--green2);font-size:var(--fs-sm);margin-top:1rem;display:none;}
+.cog-fb-submitted.show{display:block;}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="land-eyebrow">CogniFi · TVM World · Book 1</div>
+  <h1 class="land-title">Required Rate of <em>Return</em></h1>
+  <p class="land-sub">Six episodes. Six hard lessons. One concept discovered through living it — not reading about it.</p>
+  <div class="land-divider"></div>
+  <div class="episodes-preview">
+    <div class="ep-chip"><div class="ep-chip-num">Ep 01</div><div class="ep-chip-label">The Cost of Waiting</div></div>
+    <div class="ep-chip"><div class="ep-chip-num">Ep 02</div><div class="ep-chip-label">The Price Surprise</div></div>
+    <div class="ep-chip"><div class="ep-chip-num">Ep 03</div><div class="ep-chip-label">The Reliable Friend</div></div>
+    <div class="ep-chip"><div class="ep-chip-num">Ep 04</div><div class="ep-chip-label">Money That Wasn't There</div></div>
+    <div class="ep-chip"><div class="ep-chip-num">Ep 05</div><div class="ep-chip-label">Five Years Later</div></div>
+    <div class="ep-chip"><div class="ep-chip-num">Ep 06</div><div class="ep-chip-label">The First Fair Loan</div></div>
+  </div>
+  <div class="land-form">
+    <h3>Your Details</h3>
+    <div class="form-row">
+      <div class="fg"><label>Full Name</label><input type="text" id="inp-name" placeholder="Your name"></div>
+      <div class="fg"><label>Roll Number</label><input type="text" id="inp-roll" placeholder="Roll / ID"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Programme</label>
+        <select id="inp-prog"><option value="">Select…</option><option>MBA — Finance</option><option>MBA — General</option><option>BBA</option><option>CA / CMA</option><option>Working Professional</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Year</label>
+        <select id="inp-year"><option value="">Select…</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>Final Year</option></select>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startSim()">Begin — Episode 1 →</button>
+  </div>
+</div>
+
+<!-- SIMULATION -->
+<div id="sim">
+  <div class="sim-header">
+    <div class="sim-brand">CogniFi</div>
+    <div class="sim-chapter">Book 1 · Required Rate of Return</div>
+    <div class="sim-who" id="who-badge">—</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+  <div class="sim-body">
+
+    <!-- EP1 STORY -->
+    <div class="screen active" id="s-ep1">
+      <div class="ep-card">
+        <div class="ep-banner">
+          <div class="ep-icon">🎮</div>
+          <div class="ep-meta">
+            <div class="ep-tag">Episode 01 · The Cost of Waiting</div>
+            <div class="ep-title">The Console You Never Got to Play</div>
+          </div>
+        </div>
+        <div class="ep-body">
+          <div class="prose">
+            <p>You are <strong>Surya</strong>. 23 years old. Six months into your first job at a software company in Hyderabad. You send a fixed amount home to Vizag every month, eat dal rice most evenings, and share a flat with two colleagues.</p>
+            <p>For two years during MBA, you and your four closest friends had a plan. After you all got jobs, you would each save ₹5,000 a month. After one year you would pool the money and buy a gaming console together — because after college you were scattered across four cities. The console was never just about gaming. It was about staying connected.</p>
+            <p>By March you had saved ₹60,000. The plan was working.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya bhai, I need a small favour. Something urgent has come up — I'll explain later. Can you transfer ₹60,000 right now? I promise I'll return it in exactly one year. You know me.</div>
+            <div class="dialogue-who">— Divya, your cousin. 11:47 PM.</div>
+          </div>
+          <div class="prose">
+            <p>Divya rarely asks for anything. The urgency in her voice is real. You do not ask questions — she is family, and family does not need to explain. You transfer the money.</p>
+            <p>Your friends buy the console without you. They say it is fine — you will join when you save up again. But the group calls start without you. The inside jokes about levels and characters grow without you. By month three they have stopped explaining the references. By month six the calls are shorter when you join.</p>
+            <p>Eleven months later, Divya calls. Cheerful. Unhurried.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya! I'm transferring your ₹60,000 right now. Thank you so much. And now I can finally tell you why I needed it so urgently — there was this incredible flash sale that night, everything 40% off. I got things worth ₹1,00,000 for just ₹60,000. I saved ₹40,000 in one night! Such perfect timing, no?</div>
+            <div class="dialogue-who">— Divya. Delighted. Unaware of what she took from you.</div>
+          </div>
+          <div class="prose">
+            <p>She is not cruel. She has no idea. She got her timing. You missed yours. You check your bank — ₹60,000 received. Every rupee returned.</p>
+          </div>
+          <div class="callout">
+            You did not lose money. Divya returned it all. And yet something about this feels deeply wrong. Your friends are at a level you will spend months trying to reach. The year of shared calls, inside jokes, and memories — gone. Getting back the same number of rupees did not restore any of it.
+          </div>
+          <div class="decision-block">
+            <div class="decision-label">Decision Point · Episode 1</div>
+            <div class="decision-q">"Divya returned every rupee. Financially, Surya lost nothing. But something feels unfair. What did Surya actually lose — and what would have made this arrangement feel fair?"</div>
+            <div class="radio-list" id="rg-ep1">
+              <label class="radio-opt" onclick="selRad(this,'ep1')"><input type="radio" name="ep1" value="A"><span class="radio-opt-text">Nothing — Divya returned the full amount. It was a fair transaction.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep1')"><input type="radio" name="ep1" value="B"><span class="radio-opt-text">He lost time — but time is personal and cannot be compensated financially.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep1')"><input type="radio" name="ep1" value="C"><span class="radio-opt-text">He lost real experiences and opportunities that the returned money cannot restore — getting back the same rupees is not the same as getting back what was sacrificed.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep1')"><input type="radio" name="ep1" value="D"><span class="radio-opt-text">The timing was unfortunate but there is nothing Surya could have charged for — it was just bad luck, not something deserving compensation.</span></label>
+            </div>
+            <div class="err" id="err-ep1">Please select an option</div>
+            <textarea class="sim-ta" id="ta-ep1" placeholder="What extra amount — if any — should Divya have returned, and why? Explain what Surya gave up that the returned ₹60,000 did not compensate for. (minimum 15 words)" oninput="wc(this,'wc-ep1',15)"></textarea>
+            <div class="wc short" id="wc-ep1">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-ep1">Please write your reasoning (minimum 15 words)</div>
+            <div class="conf-wrap">
+              <div class="conf-label">How clearly do you understand what Surya lost? Type a number from 1 to 10 — the slider will follow.</div>
+              <div class="conf-type-row">
+                <span class="conf-type-label">Your confidence:</span>
+                <input type="number" class="conf-type-inp" id="ctype-ep1" min="1" max="5" placeholder="1–5" oninput="typeConf('ep1')">
+              </div>
+              <div class="conf-row">
+                <span class="conf-end">Very Unsure</span>
+                <input type="range" class="slider" id="conf-ep1" min="1" max="5" value="1" disabled oninput="syncConf('ep1')">
+                <span class="conf-val" id="cv-ep1">—</span>
+                <span class="conf-end">Very Confident</span>
+              </div>
+              <div class="conf-hint" id="chint-ep1">Please enter a confidence score (1–10) before continuing</div>
+            </div>
+          </div>
+          <div class="sim-nav">
+            <div></div>
+            <div class="step-info">Episode 1 of 6</div>
+            <button class="btn-next" onclick="validateAndDebrief(1)">See What This Teaches →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEBRIEF 1 -->
+    <div class="screen" id="s-db1">
+      <div class="debrief-card">
+        <div class="debrief-banner">
+          <div class="debrief-icon">💡</div>
+          <div class="debrief-eyebrow">Episode 1 · Concept Revealed</div>
+          <div class="debrief-term">Real Interest Rate</div>
+        </div>
+        <div class="debrief-body">
+          <div class="debrief-definition">
+            <strong>Real Interest Rate</strong> is the compensation a lender deserves simply for giving up the use of money today — for waiting. It exists independently of inflation and risk. Even if prices never changed and repayment was guaranteed, waiting has a cost because present money has value that future money cannot restore. The real interest rate is the price of time itself — your personal compensation for choosing to wait rather than act.
+          </div>
+          <div class="debrief-story">
+            <div class="debrief-story-label">In Surya's Story</div>
+            <div class="debrief-story-text">Divya got her timing — a flash sale worth ₹40,000 in savings. Surya gave up his timing — a year of shared gaming experiences with his closest friends. The money returned was identical. The present opportunity sacrificed was real and irreversible. What Surya deserved — and did not receive — was compensation for that sacrifice. That compensation is the Real Interest Rate.</div>
+          </div>
+          <button class="btn-continue" onclick="goScreen('s-ep2')">Continue to Episode 2 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EP2 STORY -->
+    <div class="screen" id="s-ep2">
+      <div class="ep-card">
+        <div class="ep-banner">
+          <div class="ep-icon">🏍️</div>
+          <div class="ep-meta">
+            <div class="ep-tag">Episode 02 · The Purchasing Power Surprise</div>
+            <div class="ep-title">The Bike That Kept Getting Further Away</div>
+          </div>
+        </div>
+        <div class="ep-body">
+          <div class="prose">
+            <p>Eighteen months later. You have been saving again — this time for something you have wanted since childhood. Your uncle used to ride a Royal Enfield Bullet. The sound of it on Sunday mornings is one of your oldest memories. Now Royal Enfield has relaunched with the <strong>Meteor 350</strong> — same soul, new machine.</p>
+            <p>You have saved precisely ₹1,47,500. You have visited the showroom twice. This Friday you were going to book it.</p>
+          </div>
+          <div class="callout teal"><strong>Current Meteor 350 showroom price: ₹1,47,500</strong><br>Your savings: ₹1,47,500 — exact. You have been careful about this.</div>
+          <div class="prose">
+            <p>On Wednesday, Ravi — your colleague from Kolkata — stops you after lunch. He relocated to Hyderabad six months ago. Moving costs cleaned out his savings. His family is sending money but a joint account issue with his father has frozen the transfer for months. His salary is steady. He just needs a bridge.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya bhai, I need ₹35,000 for six months. My salary is regular — I'll return it with something extra for your trouble. I know this is a big ask.</div>
+            <div class="dialogue-who">— Ravi Shankar. Genuine. Slightly embarrassed.</div>
+          </div>
+          <div class="prose">
+            <p>You remember Divya. This time you will not repeat that mistake. You tell Ravi you will lend — but you want compensation for waiting. He agrees. You settle on an amount that feels fair for six months. The bike booking will have to wait until October.</p>
+            <p>October arrives. Ravi repays — full principal plus exactly what you agreed. Reliable. Grateful. Everything you hoped.</p>
+            <p>You go to the Royal Enfield showroom the same evening.</p>
+          </div>
+          <div class="callout rust"><strong>Meteor 350 showroom price today: ₹1,53,800</strong><br>Six months ago it was ₹1,47,500. Same model. Same colour. Same showroom. Just — more expensive.<br><br>What Ravi returned: ₹1,47,500 + your agreed compensation.<br>What the bike costs today: ₹1,53,800.<br><br>You are short. Not by much. But short.</div>
+          <div class="prose">
+            <p>You sit on the Meteor 350 in the showroom. You run your hand along the petrol tank — the same shape as your uncle's old Bullet. The salesperson gives you space.</p>
+            <p>You charged Ravi for the waiting. You did not charge for the fact that prices would rise while you waited. These are two separate things. You knew one. You forgot the other.</p>
+          </div>
+          <div class="decision-block">
+            <div class="decision-label">Decision Point · Episode 2</div>
+            <div class="decision-q">"Surya charged for waiting this time. Ravi repaid fully and on time. And Surya still came up short for the bike. What did he charge for — and what completely separate thing did he forget to charge for?"</div>
+            <div class="radio-list" id="rg-ep2">
+              <label class="radio-opt" onclick="selRad(this,'ep2')"><input type="radio" name="ep2" value="A"><span class="radio-opt-text">He simply did not charge enough for waiting — the rate was too low.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep2')"><input type="radio" name="ep2" value="B"><span class="radio-opt-text">He charged for waiting but forgot that prices rise over time — the rupee returned buys less than the rupee lent. These are two different problems.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep2')"><input type="radio" name="ep2" value="C"><span class="radio-opt-text">He should not have lent at all — keeping savings intact would have avoided this entirely.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep2')"><input type="radio" name="ep2" value="D"><span class="radio-opt-text">Ravi should compensate for the price rise since it happened during his loan period.</span></label>
+            </div>
+            <div class="err" id="err-ep2">Please select an option</div>
+            <textarea class="sim-ta" id="ta-ep2" placeholder="Surya now knows two separate things he should charge for when lending. What are they? Explain each in your own words — no textbook language needed. (minimum 15 words)" oninput="wc(this,'wc-ep2',15)"></textarea>
+            <div class="wc short" id="wc-ep2">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-ep2">Please write your reasoning (minimum 15 words)</div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-ep2" min="1" max="5" placeholder="1–5" oninput="typeConf('ep2')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-ep2" min="1" max="5" value="1" disabled oninput="syncConf('ep2')"><span class="conf-val" id="cv-ep2">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goScreen('s-db1')">← Back</button>
+            <div class="step-info">Episode 2 of 6</div>
+            <button class="btn-next" onclick="validateAndDebrief(2)">See What This Teaches →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEBRIEF 2 -->
+    <div class="screen" id="s-db2">
+      <div class="debrief-card">
+        <div class="debrief-banner">
+          <div class="debrief-icon">💡</div>
+          <div class="debrief-eyebrow">Episode 2 · Concept Revealed</div>
+          <div class="debrief-term">Inflation Premium</div>
+        </div>
+        <div class="debrief-body">
+          <div class="debrief-definition">
+            <strong>Inflation Premium</strong> is the additional compensation a lender requires to offset the loss in purchasing power over the loan period. The rupee you receive back is numerically identical to the rupee you lent — but it buys less. This is not the same as the Real Interest Rate, which compensates for the sacrifice of waiting. The Inflation Premium compensates specifically for the erosion of what those rupees can purchase. Both are needed. Neither replaces the other.
+          </div>
+          <div class="debrief-story">
+            <div class="debrief-story-label">In Surya's Story</div>
+            <div class="debrief-story-text">Surya charged Ravi for waiting — the Real Interest Rate he discovered from Divya's episode. He forgot that in six months, the Meteor 350 would cost more. The purchasing power of ₹1,47,500 had quietly eroded. He received the same number of rupees. He could buy less with them. The Inflation Premium is the charge that would have covered that gap.</div>
+          </div>
+          <button class="btn-continue" onclick="goScreen('s-ep3')">Continue to Episode 3 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EP3 STORY -->
+    <div class="screen" id="s-ep3">
+      <div class="ep-card">
+        <div class="ep-banner">
+          <div class="ep-icon">📉</div>
+          <div class="ep-meta">
+            <div class="ep-tag">Episode 03 · The Reliable Friend Who Could Not</div>
+            <div class="ep-title">Even the Best People Cannot Always Repay</div>
+          </div>
+        </div>
+        <div class="ep-body">
+          <div class="prose">
+            <p>You now charge for two things — waiting and rising prices. You feel more prepared than before.</p>
+            <p><strong>Meera</strong> calls from Bangalore. Your MBA batchmate. The most organised person in your study group — colour-coded notebooks, always early with assignments. She has joined a startup as a marketing manager. She wants to complete a professional certification. The course costs ₹60,000 upfront. Her company reimburses 60% after completion. She just needs a one-year bridge for the rest — but asks for ₹60,000 total to manage cash flow.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya, I would not ask if I had another option. My company will reimburse the bulk of it. My salary is stable. I'll repay in exactly one year with compensation for waiting and for price rises — whatever you think is fair.</div>
+            <div class="dialogue-who">— Meera. Meticulous as always. She has even calculated the timeline.</div>
+          </div>
+          <div class="prose"><p>You lend. You charge for both things you now know. You feel covered.</p></div>
+          <div class="ep-divider">Six months pass</div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya, I have to tell you something. The startup shut down three weeks ago. Funding dried up — the founders couldn't raise the next round. I am not hiding from you. I am job hunting. I will repay — I just don't know exactly when. I am so sorry.</div>
+            <div class="dialogue-who">— Meera. Honest. Not making excuses.</div>
+          </div>
+          <div class="prose">
+            <p>You do not blame her. A startup shutting down is not a character flaw. At twelve months she has found a new job at a lower salary. She repays ₹30,000 — half. The rest she genuinely cannot manage yet. That evening you sit with this. You charged for two things. You missed a third.</p>
+          </div>
+          <div class="callout rust">Meera is not a bad person. She did not choose this. She called you immediately when it happened. She repaid what she could. And you still lost ₹30,000 — because life interrupted in a way nobody predicted when you made the agreement.</div>
+          <div class="decision-block">
+            <div class="decision-label">Decision Point · Episode 3</div>
+            <div class="decision-q">"Surya charged for waiting and for rising prices. Meera was the most reliable person he knew. He still lost half his money — not because she was dishonest, but because circumstances changed. What was the third thing he forgot to charge for?"</div>
+            <div class="radio-list" id="rg-ep3">
+              <label class="radio-opt" onclick="selRad(this,'ep3')"><input type="radio" name="ep3" value="A"><span class="radio-opt-text">He simply should have charged more — the total rate was too low for a one-year loan.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep3')"><input type="radio" name="ep3" value="B"><span class="radio-opt-text">He forgot to charge for the possibility that even a reliable borrower might not be able to repay — not because of dishonesty, but because life changes in unpredictable ways.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep3')"><input type="radio" name="ep3" value="C"><span class="radio-opt-text">He should never lend to anyone who works at a startup — the risk is too high regardless.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep3')"><input type="radio" name="ep3" value="D"><span class="radio-opt-text">There is nothing he could have done — sometimes lending is just unlucky.</span></label>
+            </div>
+            <div class="err" id="err-ep3">Please select an option</div>
+            <textarea class="sim-ta" id="ta-ep3" placeholder="If the risk of non-repayment has nothing to do with the borrower's character — what does it have to do with? How should Surya account for it next time? (minimum 15 words)" oninput="wc(this,'wc-ep3',15)"></textarea>
+            <div class="wc short" id="wc-ep3">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-ep3">Please write your reasoning (minimum 15 words)</div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-ep3" min="1" max="5" placeholder="1–5" oninput="typeConf('ep3')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-ep3" min="1" max="5" value="1" disabled oninput="syncConf('ep3')"><span class="conf-val" id="cv-ep3">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goScreen('s-db2')">← Back</button>
+            <div class="step-info">Episode 3 of 6</div>
+            <button class="btn-next" onclick="validateAndDebrief(3)">See What This Teaches →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEBRIEF 3 -->
+    <div class="screen" id="s-db3">
+      <div class="debrief-card">
+        <div class="debrief-banner">
+          <div class="debrief-icon">💡</div>
+          <div class="debrief-eyebrow">Episode 3 · Concept Revealed</div>
+          <div class="debrief-term">Default Risk Premium</div>
+        </div>
+        <div class="debrief-body">
+          <div class="debrief-definition">
+            <strong>Default Risk Premium</strong> is the additional compensation a lender requires for bearing the possibility that the borrower may not repay — not because they are dishonest, but because the future is uncertain. Even the most reliable borrower carries some probability that circumstances will change. This premium is not a judgment of character. It is the price of uncertainty itself. A lender who does not charge it is silently absorbing that risk for free.
+          </div>
+          <div class="debrief-story">
+            <div class="debrief-story-label">In Surya's Story</div>
+            <div class="debrief-story-text">Meera was the most organised person in the MBA batch. She had a corporate reimbursement lined up. She called Surya immediately when her startup shut down. None of this helped — she could only repay half. The Default Risk Premium would not have prevented the loss. But it would have meant Surya had earned extra on earlier successful loans to absorb losses like this one. That is exactly how it works in professional lending.</div>
+          </div>
+          <button class="btn-continue" onclick="goScreen('s-ep4')">Continue to Episode 4 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EP4 STORY -->
+    <div class="screen" id="s-ep4">
+      <div class="ep-card">
+        <div class="ep-banner">
+          <div class="ep-icon">🏠</div>
+          <div class="ep-meta">
+            <div class="ep-tag">Episode 04 · The Money That Was There But Was Not</div>
+            <div class="ep-title">Yours On Paper. Unreachable In Life.</div>
+          </div>
+        </div>
+        <div class="ep-body">
+          <div class="prose">
+            <p>You now charge for three things. You feel genuinely careful. <strong>Suresh</strong> lives two floors above you in the same apartment building. Six years in the building — the watchman speaks well of him. Senior accountant at a manufacturing firm. No drama.</p>
+            <p>He knocks on a Sunday afternoon. His daughter Priya has been selected for state-level badminton training. Coaching fees, equipment, and tournament travel: ₹80,000 upfront. A proud father — you can see it in how he talks about her.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya, I have three acres of agricultural land near Warangal. A buyer has shown serious interest — the sale should happen in eight or nine months. I just need this as a bridge. One year at most. My daughter has worked her whole life for this selection.</div>
+            <div class="dialogue-who">— Suresh. A father asking for his daughter's future.</div>
+          </div>
+          <div class="prose"><p>You lend ₹80,000. You charge for all three things. You even see the land documents — three acres, agricultural classification. The repayment plan is concrete.</p></div>
+          <div class="ep-divider">Month 10</div>
+          <div class="prose">
+            <p>A colleague mentions an HMDA approved plot scheme near Kompally — government approved, transparent pricing. Registration window: three weeks only. Price: ₹4,50,000 for 150 square yards. You have ₹3,70,000 saved. You need ₹80,000 more — exactly what Suresh owes you. You call him.</p>
+          </div>
+          <div class="dialogue">
+            <div class="dialogue-text">Surya, I am so sorry. The land mutation paperwork is stuck at the tehsildar's office. The buyer is genuine but I cannot access any funds until registration completes. Please try to manage from somewhere else. I feel terrible.</div>
+            <div class="dialogue-who">— Suresh. Not making excuses. Genuinely unable.</div>
+          </div>
+          <div class="prose"><p>You miss the Kompally window. At fourteen months Suresh repays everything — principal, all compensation, plus extra for the two-month delay. A fair man. You check the plots that evening. Registration closed eleven months ago. Those plots now resell at ₹6,20,000 — ₹1,70,000 above what you would have paid.</p></div>
+          <div class="callout rust">Suresh returned more than he owed. You received everything plus delay compensation. And you lost ₹1,70,000 in opportunity — not because of non-repayment, not because of price rises, not even because of the delay. Because your money was technically yours but practically unavailable at the exact moment your life needed it.</div>
+          <div class="callout"><strong>Notice:</strong> Suresh had assets — three acres of land. He was not poor. He simply could not convert them to cash on demand. Having wealth and having liquidity are completely different things.</div>
+          <div class="decision-block">
+            <div class="decision-label">Decision Point · Episode 4</div>
+            <div class="decision-q">"Suresh repaid everything — more than originally owed, including delay compensation. Surya got back more than he expected. And he still lost something real. What was the fourth thing he forgot to charge for — and how is it different from the possibility of non-repayment?"</div>
+            <div class="radio-list" id="rg-ep4">
+              <label class="radio-opt" onclick="selRad(this,'ep4')"><input type="radio" name="ep4" value="A"><span class="radio-opt-text">He should have charged more for the possibility of non-repayment — the delay is covered by default risk premium.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep4')"><input type="radio" name="ep4" value="B"><span class="radio-opt-text">He forgot to charge for the cost of not having his money available when his life needed it — separate from whether full repayment eventually happened.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep4')"><input type="radio" name="ep4" value="C"><span class="radio-opt-text">Agricultural land is an unreliable backing — he should not have accepted it as a repayment plan.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep4')"><input type="radio" name="ep4" value="D"><span class="radio-opt-text">The Kompally plot was speculation — Surya should not have counted on that kind of investment.</span></label>
+            </div>
+            <div class="err" id="err-ep4">Please select an option</div>
+            <textarea class="sim-ta" id="ta-ep4" placeholder="Why is the cost of locked-away money different from the risk of non-repayment? Surya got everything back — how did he still lose something real? (minimum 15 words)" oninput="wc(this,'wc-ep4',15)"></textarea>
+            <div class="wc short" id="wc-ep4">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-ep4">Please write your reasoning (minimum 15 words)</div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-ep4" min="1" max="5" placeholder="1–5" oninput="typeConf('ep4')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-ep4" min="1" max="5" value="1" disabled oninput="syncConf('ep4')"><span class="conf-val" id="cv-ep4">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goScreen('s-db3')">← Back</button>
+            <div class="step-info">Episode 4 of 6</div>
+            <button class="btn-next" onclick="validateAndDebrief(4)">See What This Teaches →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEBRIEF 4 -->
+    <div class="screen" id="s-db4">
+      <div class="debrief-card">
+        <div class="debrief-banner">
+          <div class="debrief-icon">💡</div>
+          <div class="debrief-eyebrow">Episode 4 · Concept Revealed</div>
+          <div class="debrief-term">Liquidity Risk Premium</div>
+        </div>
+        <div class="debrief-body">
+          <div class="debrief-definition">
+            <strong>Liquidity Risk Premium</strong> is the compensation a lender requires for giving up access to their money for the duration of the loan. Even when the borrower repays fully and on time, the lender's money was unavailable during that period. Life does not pause for loan schedules. An opportunity missed because your capital was locked away is a real cost — one that has nothing to do with whether the borrower defaults or not. Suresh's agricultural land taught this lesson from the borrower's side: assets are not the same as liquidity.
+          </div>
+          <div class="debrief-story">
+            <div class="debrief-story-label">In Surya's Story</div>
+            <div class="debrief-story-text">Suresh repaid everything — principal, all agreed compensation, plus extra for the two-month delay. By every measure the loan was honoured. Yet Surya lost ₹1,70,000 in unrealised appreciation on the Kompally plot. That loss was not caused by default. It was caused by illiquidity — his money being unavailable at the exact moment his life needed it. The Liquidity Risk Premium would have charged Suresh for exactly this possibility from the beginning.</div>
+          </div>
+          <button class="btn-continue" onclick="goScreen('s-ep5')">Continue to Episode 5 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EP5 STORY -->
+    <div class="screen" id="s-ep5">
+      <div class="ep-card">
+        <div class="ep-banner">
+          <div class="ep-icon">⏳</div>
+          <div class="ep-meta">
+            <div class="ep-tag">Episode 05 · Five Years That Changed Everything</div>
+            <div class="ep-title">The Same Rate. The Same Borrower. A Completely Different Life.</div>
+          </div>
+        </div>
+        <div class="ep-body">
+          <div class="prose">
+            <p>You charge for four things now. You feel genuinely sophisticated about lending. <strong>Karthik</strong> — your closest friend from MBA — is starting a fintech startup in Bangalore. His cash flow model is clear: early revenue at twelve months, full scale at five years. He approaches both you and your friend <strong>Deepak</strong> — same age, same salary, same savings as you.</p>
+          </div>
+          <div class="callout teal"><strong>To Deepak:</strong> ₹1,00,000 for one year — from early revenue.<br><strong>To you (Surya):</strong> ₹2,00,000 for five years — when the platform scales.</div>
+          <div class="prose">
+            <p>You and Deepak compare notes. You charge similarly — same four components, same logic. The only difference is duration. Neither of you thinks much about that.</p>
+          </div>
+          <div class="ep-divider">Deepak's story — Year 1</div>
+          <div class="prose"><p>Karthik repays Deepak at twelve months. Full amount, everything agreed. Deepak's life is roughly as it was a year ago. The rate feels fair. He reinvests and moves forward. Clean.</p></div>
+          <div class="ep-divider">Your story — Years 1 through 5</div>
+          <div class="prose">
+            <p><strong>Year 1:</strong> You get married. Expenses rise significantly.</p>
+            <p><strong>Year 2:</strong> You and your wife move to a larger flat. Higher rent. Your locked money feels further away.</p>
+            <p><strong>Year 3:</strong> Your first child is born. An entirely new category of expenses arrives.</p>
+            <p><strong>Year 4:</strong> A property opportunity appears — a builder floor at a reasonable price. Down payment needed: ₹2,00,000. Your money is with Karthik. The opportunity passes.</p>
+            <p><strong>Year 5:</strong> Market interest rates have risen. Banks offer fixed deposit rates well above what you charged Karthik five years ago. Karthik repays — full amount, everything honoured. He built something real.</p>
+          </div>
+          <div class="callout rust">You received everything you were owed. But looking at what you charged Karthik five years ago — when you were unmarried, living simply — compared to where you are now, the rate feels completely wrong. Not because Karthik did anything wrong. Not because inflation was higher than expected. Not because he failed to repay. Because five years transformed your life in ways that one year simply cannot.</div>
+          <div class="prose">
+            <p>You meet Deepak for dinner after Karthik's repayment. You compare carefully. Same framework. Same four components. Same borrower. Same trust. Deepak feels his rate was fair. You feel yours was not — despite full repayment. The only variable between you is duration.</p>
+          </div>
+          <div class="decision-block">
+            <div class="decision-label">Decision Point · Episode 5</div>
+            <div class="decision-q">"Deepak and Surya charged identically — same components, same logic, same borrower. Deepak felt his rate was fair. Surya felt his was not — even after full repayment. The only difference was duration. What is the fifth thing Surya forgot to charge for — and why cannot it be explained by inflation, default risk, or liquidity?"</div>
+            <div class="radio-list" id="rg-ep5">
+              <label class="radio-opt" onclick="selRad(this,'ep5')"><input type="radio" name="ep5" value="A"><span class="radio-opt-text">Surya's estimate of rising prices was simply too low for a five-year period — it is a rising prices problem.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep5')"><input type="radio" name="ep5" value="B"><span class="radio-opt-text">Surya should have charged more carefully for the possibility of non-repayment over five years — that is where the difference comes from.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep5')"><input type="radio" name="ep5" value="C"><span class="radio-opt-text">Five years is long enough that the lender's own life and the financial environment change structurally — in ways that make the original rate feel inadequate even when everything else was accounted for. This horizon uncertainty deserves its own separate compensation.</span></label>
+              <label class="radio-opt" onclick="selRad(this,'ep5')"><input type="radio" name="ep5" value="D"><span class="radio-opt-text">Surya was unlucky with personal life events — there is no financial principle that could have addressed this.</span></label>
+            </div>
+            <div class="err" id="err-ep5">Please select an option</div>
+            <textarea class="sim-ta" id="ta-ep5" placeholder="Why is a five-year loan fundamentally different from a one-year loan — even when the borrower is identical, rising prices are accounted for, non-repayment risk is charged for, and repayment is fully on time? What is the extra uncertainty that a longer horizon creates? (minimum 15 words)" oninput="wc(this,'wc-ep5',15)"></textarea>
+            <div class="wc short" id="wc-ep5">0 / 15 words minimum</div>
+            <div class="err" id="err-ta-ep5">Please write your reasoning (minimum 15 words)</div>
+          </div>
+          <div class="conf-wrap"><div class="conf-label">How confident are you in this answer? (1 = Very Unsure, 5 = Very Confident)</div><div class="conf-type-row"><span class="conf-type-label">Your confidence:</span><input type="number" class="conf-type-inp" id="ctype-ep5" min="1" max="5" placeholder="1–5" oninput="typeConf('ep5')"></div><div class="conf-row"><span class="conf-end">Very Unsure</span><input type="range" class="slider" id="conf-ep5" min="1" max="5" value="1" disabled oninput="syncConf('ep5')"><span class="conf-val" id="cv-ep5">—</span><span class="conf-end">Very Confident</span></div></div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goScreen('s-db4')">← Back</button>
+            <div class="step-info">Episode 5 of 6</div>
+            <button class="btn-next" onclick="validateAndDebrief(5)">See What This Teaches →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEBRIEF 5 -->
+    <div class="screen" id="s-db5">
+      <div class="debrief-card">
+        <div class="debrief-banner">
+          <div class="debrief-icon">💡</div>
+          <div class="debrief-eyebrow">Episode 5 · Concept Revealed</div>
+          <div class="debrief-term">Maturity Risk Premium</div>
+        </div>
+        <div class="debrief-body">
+          <div class="debrief-definition">
+            <strong>Maturity Risk Premium</strong> is the additional compensation a lender requires for the structural uncertainty that longer time horizons carry — beyond inflation, beyond default risk, beyond liquidity. Over five years, the lender's own circumstances change, market interest rates shift, and the original terms that felt fair at signing feel wrong at repayment. This is not the same as inflation (which affects all periods similarly) or default (which is about the borrower's ability to repay) or liquidity (which is about access to funds). It is specifically about the compounding unknowability of long horizons. A one-year loan and a five-year loan to an identical borrower should never carry the same rate.
+          </div>
+          <div class="debrief-story">
+            <div class="debrief-story-label">In Surya's Story</div>
+            <div class="debrief-story-text">Surya and Deepak charged identically. Both faced the same inflation environment. Both lent to the same Karthik. Both were repaid fully. Deepak was satisfied after one year. Surya was not satisfied after five. The difference was not any of the four things Surya already charged for. It was the fifth — the horizon itself. Five years transformed his marriage, his family, his property aspirations, and the market around him. One year could not have done the same. The Maturity Risk Premium is the charge for accepting that long-duration uncertainty.</div>
+          </div>
+          <button class="btn-continue" onclick="goScreen('s-ep6')">Continue to Episode 6 — The First Fair Loan →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EP6 STORY -->
+    <div class="screen" id="s-ep6">
+      <div class="ep-card">
+        <div class="ep-banner">
+          <div class="ep-icon">✅</div>
+          <div class="ep-meta">
+            <div class="ep-tag">Episode 06 · The First Fair Loan</div>
+            <div class="ep-title">This Time, You Know Exactly What You Are Doing.</div>
+          </div>
+        </div>
+        <div class="ep-body">
+          <div class="prose">
+            <p>Five episodes. Five hard lessons. Each time you thought you were covered. Each time one more thing was missing.</p>
+            <p>Now someone new approaches you. <strong>Vikrant</strong> — a stranger introduced through a former colleague. 30 years old, stable manufacturing job, clear repayment plan backed by a maturing recurring deposit. He needs ₹1,00,000 for two years.</p>
+            <p>For the first time — you sit down and deliberately, consciously charge for every single thing you have learned through Divya, Ravi, Meera, Suresh, and Karthik.</p>
+          </div>
+          <div class="callout green"><strong>Your task:</strong> Build the complete interest rate. You have lived every component through real experience. Now put a number to each one.</div>
+          <div class="decision-block">
+            <div class="decision-label">Decision Point · Episode 6 — Build the Complete Rate</div>
+            <div class="decision-q">"Charge for everything — all five things you have learned. Assign a percentage per year to each component, then add them to get the total annual rate you would charge Vikrant."</div>
+            <div class="rate-builder">
+              <h4>Rate Component Builder — ₹1,00,000 · 2 Years · Vikrant</h4>
+              <div class="rate-row">
+                <div class="rate-name">Real Interest Rate <span class="rate-sub">Compensation for sacrificing present use of your money for 2 years</span></div>
+                <input type="number" class="num-inp" id="r-real" placeholder="%" min="0" max="20" step="0.5" oninput="calcRate()">
+                <span style="color:var(--text3);font-size:var(--fs-sm)">%</span>
+              </div>
+              <div class="rate-row">
+                <div class="rate-name">Inflation Premium <span class="rate-sub">Compensation for rising prices — the rupee returned buys less</span></div>
+                <input type="number" class="num-inp" id="r-inf" placeholder="%" min="0" max="20" step="0.5" oninput="calcRate()">
+                <span style="color:var(--text3);font-size:var(--fs-sm)">%</span>
+              </div>
+              <div class="rate-row">
+                <div class="rate-name">Default Risk Premium <span class="rate-sub">Compensation for the possibility of non-repayment through changed circumstances</span></div>
+                <input type="number" class="num-inp" id="r-def" placeholder="%" min="0" max="20" step="0.5" oninput="calcRate()">
+                <span style="color:var(--text3);font-size:var(--fs-sm)">%</span>
+              </div>
+              <div class="rate-row">
+                <div class="rate-name">Liquidity Risk Premium <span class="rate-sub">Compensation for money locked away for 2 years regardless of what life brings</span></div>
+                <input type="number" class="num-inp" id="r-liq" placeholder="%" min="0" max="20" step="0.5" oninput="calcRate()">
+                <span style="color:var(--text3);font-size:var(--fs-sm)">%</span>
+              </div>
+              <div class="rate-row">
+                <div class="rate-name">Maturity Risk Premium <span class="rate-sub">Compensation for 2-year horizon uncertainty — how your life and the market may change</span></div>
+                <input type="number" class="num-inp" id="r-mat" placeholder="%" min="0" max="20" step="0.5" oninput="calcRate()">
+                <span style="color:var(--text3);font-size:var(--fs-sm)">%</span>
+              </div>
+              <div class="rate-total-row">
+                <span class="rate-total-label">Total Annual Rate for Vikrant</span>
+                <span class="rate-total-val" id="rate-total">0.0% per year</span>
+              </div>
+            </div>
+            <div class="err" id="err-ep6-rate">Please fill in all five components before submitting</div>
+            <div style="margin-top:1.5rem;">
+              <textarea class="sim-ta" id="ta-ep6" placeholder="Vikrant asks: why are you charging this rate? Explain to him — in plain language, no textbook required — what each of the five components is for and why it matters. (minimum 15 words)" oninput="wc(this,'wc-ep6',15)"></textarea>
+              <div class="wc short" id="wc-ep6">0 / 15 words minimum</div>
+              <div class="err" id="err-ta-ep6">Please explain your rate to Vikrant (minimum 15 words)</div>
+            </div>
+            <div class="conf-wrap">
+              <div class="conf-label">After six episodes — how clearly do you now understand why money has time value? Type a number from 1 to 10 — the slider will follow.</div>
+              <div class="conf-type-row">
+                <span class="conf-type-label">Your confidence:</span>
+                <input type="number" class="conf-type-inp" id="ctype-ep6" min="1" max="5" placeholder="1–5" oninput="typeConf('ep6')">
+              </div>
+              <div class="conf-row">
+                <span class="conf-end">Very Unsure</span>
+                <input type="range" class="slider" id="conf-ep6" min="1" max="5" value="1" disabled oninput="syncConf('ep6')">
+                <span class="conf-val" id="cv-ep6">—</span>
+                <span class="conf-end">Very Confident</span>
+              </div>
+              <div class="conf-hint" id="chint-ep6">Please enter a confidence score (1–10) before continuing</div>
+            </div>
+          </div>
+          <div class="sim-nav">
+            <button class="btn-back" onclick="goScreen('s-db5')">← Back</button>
+            <div class="step-info">Episode 6 of 6</div>
+            <button class="btn-submit" onclick="submitAll()">Submit & See Full Expert Analysis →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sim-body -->
+</div><!-- /sim -->
+
+<!-- RESULTS -->
+<div id="results-page">
+  <div class="res-hero">
+    <div class="res-eyebrow">Simulation Complete · Expert Debrief</div>
+    <h1 class="res-title">Required Rate of Return — Complete</h1>
+    <p class="res-student" id="res-name">—</p>
+    <div class="score-ring"><div class="score-num" id="res-score">—</div><div class="score-label">Score</div></div>
+  </div>
+  <div class="res-body">
+
+    <div class="res-block" style="border-color:var(--gold-dim);background:linear-gradient(135deg,#1a1508,#0e1a18);">
+      <div class="res-block-hdr" style="border-bottom-color:var(--gold-dim);">
+        <div class="res-block-title" style="color:var(--gold);">The Formula You Built Through Experience</div>
+      </div>
+      <p style="font-size:var(--fs-sm);color:var(--text3);margin-bottom:1.75rem;font-style:italic;">You discovered each component through a lived story — not a lecture. Here is what it all adds up to.</p>
+
+      <div style="text-align:center;margin-bottom:1.25rem;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">The Complete Answer</div>
+        <div style="font-family:'Lora',serif;font-size:2rem;font-weight:700;color:var(--gold);letter-spacing:0.5px;">Required Rate of Return</div>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.4);border:1.5px solid var(--gold-dim);border-radius:14px;padding:2rem 2.25rem;">
+        <div style="font-family:'Fira Code',monospace;font-size:1rem;color:var(--text2);line-height:2.6;">
+          <div style="margin-bottom:0.75rem;">
+            <span style="color:var(--gold);font-size:1.15rem;font-weight:600;">Required Rate of Return</span>
+            <span style="color:var(--text4);"> =</span>
+          </div>
+          <div style="padding-left:1.5rem;border-left:2px solid var(--gold-dim);">
+            <div style="margin-bottom:0.35rem;"><span style="color:var(--teal2);font-size:1.05rem;font-weight:500;">Real Interest Rate</span> <span style="color:var(--text4);font-size:0.85rem;">&nbsp;&nbsp;&nbsp;← Episode 1 · Divya</span></div>
+            <div style="margin-bottom:0.35rem;"><span style="color:var(--text4);margin-right:0.5rem;">+</span><span style="color:var(--amber);font-size:1.05rem;font-weight:500;">Inflation Premium</span> <span style="color:var(--text4);font-size:0.85rem;">&nbsp;&nbsp;&nbsp;← Episode 2 · Ravi</span></div>
+            <div style="margin-bottom:0.35rem;"><span style="color:var(--text4);margin-right:0.5rem;">+</span><span style="color:var(--rust);font-size:1.05rem;font-weight:500;">Default Risk Premium</span> <span style="color:var(--text4);font-size:0.85rem;">&nbsp;&nbsp;&nbsp;← Episode 3 · Meera</span></div>
+            <div style="margin-bottom:0.35rem;"><span style="color:var(--text4);margin-right:0.5rem;">+</span><span style="color:var(--gold2);font-size:1.05rem;font-weight:500;">Liquidity Risk Premium</span> <span style="color:var(--text4);font-size:0.85rem;">&nbsp;&nbsp;&nbsp;← Episode 4 · Suresh</span></div>
+            <div><span style="color:var(--text4);margin-right:0.5rem;">+</span><span style="color:var(--teal2);font-size:1.05rem;font-weight:500;">Maturity Risk Premium</span> <span style="color:var(--text4);font-size:0.85rem;">&nbsp;&nbsp;&nbsp;← Episode 5 · Karthik</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-block">
+      <div class="res-block-hdr"><div class="res-block-title">Your Rate for Vikrant vs Market Benchmark</div></div>
+      <table class="cmp-table">
+        <thead><tr><th>Component</th><th>Your Rate</th><th>Typical India Benchmark</th></tr></thead>
+        <tbody id="rate-cmp-body"></tbody>
+      </table>
+      <p style="font-size:0.78rem;color:var(--text4);margin-top:1rem;font-style:italic;">Benchmarks approximate for India 2024–25. Real rate ~1–2%, Inflation ~4–5%, Default (low risk borrower) ~0.5–2%, Liquidity (2yr) ~0.5–1%, Maturity (2yr) ~0.5–1%. Total typical range: 7–11%.</p>
+    </div>
+
+    <div class="res-block">
+      <div class="res-block-hdr"><div class="res-block-title">Your Episode Answers — Expert Review</div></div>
+      <div id="ep-answers"></div>
+    </div>
+
+    <div class="res-block" id="misc-block">
+      <div class="res-block-hdr"><div class="res-block-title">Reasoning Diagnostics</div></div>
+      <div id="misc-content"></div>
+    </div>
+
+    <div class="closing-insight">
+      <div class="ci-label">The Fundamental Insight</div>
+      <p class="ci-text">"Interest is not a fee for using money. It is compensation for five real sacrifices: the present consumption you delayed, the purchasing power you surrendered, the risk of non-repayment you absorbed, the liquidity you gave up, and the long-horizon uncertainty you accepted. Without all five, every lender is subsidising every borrower — silently, unknowingly, exactly as Surya did, again and again, until he learned."</p>
+    </div>    <div class="cog-feedback-section">
+      <div class="cog-feedback-title">Quick Feedback</div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">A. How difficult was this simulation?</div>
+        <div class="cog-fb-scale" data-fb="difficulty">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Easy</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Easy</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Moderate</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Difficult</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Very Difficult</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">B. How engaging was the storyline?</div>
+        <div class="cog-fb-scale" data-fb="engagement">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Boring</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Slightly Engaging</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Engaging</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Very Engaging</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Extremely Engaging</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">C. How clearly was the concept explained?</div>
+        <div class="cog-fb-scale" data-fb="conceptClarity">
+          <div class="cog-fb-opt" data-val="1">1<br>Very Unclear</div>
+          <div class="cog-fb-opt" data-val="2">2<br>Unclear</div>
+          <div class="cog-fb-opt" data-val="3">3<br>Neutral</div>
+          <div class="cog-fb-opt" data-val="4">4<br>Clear</div>
+          <div class="cog-fb-opt" data-val="5">5<br>Very Clear</div>
+        </div>
+      </div>
+      <div class="cog-fb-q">
+        <div class="cog-fb-label">D. Additional Comments (optional)</div>
+        <textarea class="cog-fb-comments" id="cog-fb-comments" placeholder="Anything you'd like to share..."></textarea>
+      </div>
+      <button type="button" class="btn-retry" style="margin:0 0 1rem;" onclick="cogSubmitFeedback()">Submit Feedback</button>
+      <div class="cog-fb-submitted" id="cog-fb-submitted-msg">✓ Thank you — your feedback has been recorded.</div>
+    </div>
+
+
+    <button class="btn-retry" onclick="retryAll()">↺ Restart Simulation</button>
+    <div style="text-align:center;margin-top:1rem;font-family:'Fira Code',monospace;font-size:0.62rem;color:var(--text4);letter-spacing:2px;">COGNIFI · TVM WORLD · BOOK 1 · REQUIRED RATE OF RETURN</div>
+  </div>
+</div>
+
+<script>
+let S={name:'',roll:'',prog:'',year:'',
+  ep1:{choice:'',text:'',conf:5},ep2:{choice:'',text:''},ep3:{choice:'',text:''},
+  ep4:{choice:'',text:''},ep5:{choice:'',text:''},
+  ep6:{real:0,inf:0,def:0,liq:0,mat:0,total:0,text:'',conf:5}};
+
+const correctAnswers={ep1:'C',ep2:'B',ep3:'B',ep4:'B',ep5:'C'};
+const minWords=[0,15,15,15,15,15];
+
+const allScreens=['s-ep1','s-db1','s-ep2','s-db2','s-ep3','s-db3','s-ep4','s-db4','s-ep5','s-db5','s-ep6'];
+
+function startSim(){
+  const n=document.getElementById('inp-name').value.trim();
+  const r=document.getElementById('inp-roll').value.trim();
+  const p=document.getElementById('inp-prog').value;
+  const y=document.getElementById('inp-year').value;
+  if(!n||!r||!p||!y){alert('Please fill in all fields.');return;}
+  S.name=n;S.roll=r;S.prog=p;S.year=y;
+  document.getElementById('who-badge').textContent=n;
+  document.getElementById('landing').style.display='none';
+  document.getElementById('sim').style.display='block';
+  updateProg('s-ep1');
+  window.scrollTo(0,0);
+}
+
+function goScreen(id){
+  allScreens.forEach(s=>{const el=document.getElementById(s);if(el)el.classList.remove('active');});
+  const t=document.getElementById(id);
+  if(t)t.classList.add('active');
+  updateProg(id);
+  window.scrollTo(0,0);
+}
+
+function updateProg(id){
+  const idx=allScreens.indexOf(id);
+  const pct=idx>=0?((idx)/(allScreens.length-1))*100:0;
+  document.getElementById('prog-bar').style.width=pct+'%';
+}
+
+function selRad(el,group){
+  document.querySelectorAll('input[name="'+group+'"]').forEach(r=>{r.closest('.radio-opt').classList.remove('sel');});
+  el.classList.add('sel');
+}
+
+var COG_CONF_LABELS={1:'Very Unsure',2:'Unsure',3:'Neutral',4:'Confident',5:'Very Confident'};
+function typeConf(sid){
+  const inp=document.getElementById('ctype-'+sid);
+  const slider=document.getElementById('conf-'+sid);
+  const val=document.getElementById('cv-'+sid);
+  const hint=document.getElementById('chint-'+sid);
+  let v=parseInt(inp.value);
+  if(isNaN(v)||v<1||v>5){slider.disabled=true;val.textContent='—';return;}
+  v=Math.max(1,Math.min(5,v));
+  slider.disabled=false;slider.value=v;val.textContent=v+' \u00b7 '+COG_CONF_LABELS[v];
+  if(hint)hint.classList.remove('show');
+}
+function syncConf(sid){
+  const slider=document.getElementById('conf-'+sid);
+  const inp=document.getElementById('ctype-'+sid);
+  const val=document.getElementById('cv-'+sid);
+  if(!slider||slider.disabled)return;
+  const v=parseInt(slider.value);
+  if(!isNaN(v)&&v>=1&&v<=5){inp.value=v;val.textContent=v+' \u00b7 '+COG_CONF_LABELS[v];}
+}
+function getConf(sid){
+  const inp=document.getElementById('ctype-'+sid);
+  if(!inp)return 0;
+  const v=parseInt(inp.value);
+  return(!isNaN(v)&&v>=1&&v<=5)?v:0;
+}
+
+function isSkipped(el){
+  return !!(el&&el.dataset&&el.dataset.skipped==='true');
+}
+
+function wc(el,cid,min){
+  if(isSkipped(el)){
+    const d=document.getElementById(cid);
+    if(d){d.textContent='Skipped — no minimum applies';d.className='wc ok';}
+    return;
+  }
+  const w=el.value.trim().split(/\s+/).filter(x=>x.length>0).length;
+  const d=document.getElementById(cid);
+  d.textContent=w+' / '+min+' words minimum';
+  d.className='wc '+(w>=min?'ok':'short');
+}
+
+function wcVal(str,el){
+  return str.trim().split(/\s+/).filter(x=>x.length>0).length;
+}
+
+function passesMinWords(el,min){
+  return !!el&&(isSkipped(el)||wcVal(el.value,el)>=min);
+}
+
+function calcRate(){
+  const ids=['real','inf','def','liq','mat'];
+  let t=0;
+  ids.forEach(id=>{t+=parseFloat(document.getElementById('r-'+id).value)||0;});
+  document.getElementById('rate-total').textContent=t.toFixed(1)+'% per year';
+  S.ep6.real=parseFloat(document.getElementById('r-real').value)||0;
+  S.ep6.inf=parseFloat(document.getElementById('r-inf').value)||0;
+  S.ep6.def=parseFloat(document.getElementById('r-def').value)||0;
+  S.ep6.liq=parseFloat(document.getElementById('r-liq').value)||0;
+  S.ep6.mat=parseFloat(document.getElementById('r-mat').value)||0;
+  S.ep6.total=t;
+}
+
+function validateAndDebrief(ep){
+  let ok=true;
+  let firstErrEl=null;
+  const choice=document.querySelector('input[name="ep'+ep+'"]:checked');
+  const ta=document.getElementById('ta-ep'+ep);
+  clearErr('err-ep'+ep);clearErr('err-ta-ep'+ep);
+  if(ep===1){const ch=document.getElementById('chint-ep1');if(ch)ch.classList.remove('show');}
+  // Remove highlight from radio list and textarea
+  const rl=document.getElementById('rg-ep'+ep);
+  if(rl)rl.style.outline='none';
+  if(ta)ta.style.outline='none';
+
+  if(!choice){
+    showErr('err-ep'+ep);
+    if(rl){rl.style.outline='2px solid var(--rust)';rl.style.borderRadius='10px';}
+    if(!firstErrEl)firstErrEl=document.getElementById('err-ep'+ep);
+    ok=false;
+  }
+  if(!passesMinWords(ta,minWords[ep])){
+    showErr('err-ta-ep'+ep);
+    ta.style.outline='2px solid var(--rust)';
+    if(!firstErrEl)firstErrEl=ta;
+    ok=false;
+  }else{
+    clearErr('err-ta-ep'+ep);
+    if(ta)ta.style.outline='none';
+  }
+  if(ep===1&&getConf('ep1')===0){
+    document.getElementById('chint-ep1').classList.add('show');
+    if(!firstErrEl)firstErrEl=document.getElementById('chint-ep1');
+    ok=false;
+  }
+  if(!ok){
+    if(firstErrEl)firstErrEl.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  // Clear highlights on success
+  if(rl)rl.style.outline='none';
+  if(ta)ta.style.outline='none';
+  S['ep'+ep].choice=choice.value;
+  S['ep'+ep].text=ta.value;
+  if(ep===1)S.ep1.conf=getConf('ep1');
+  goScreen('s-db'+ep);
+}
+
+function submitAll(){
+  let ok=true;
+  let firstErrEl=null;
+  clearErr('err-ep6-rate');clearErr('err-ta-ep6');
+  const ch6=document.getElementById('chint-ep6');if(ch6)ch6.classList.remove('show');
+  // Clear highlights
+  document.querySelectorAll('.num-inp').forEach(i=>i.style.outline='none');
+  const ta6=document.getElementById('ta-ep6');
+  if(ta6)ta6.style.outline='none';
+
+  const ids=['real','inf','def','liq','mat'];
+  const emptyIds=ids.filter(id=>!(parseFloat(document.getElementById('r-'+id).value)||0)>0);
+  if(emptyIds.length>0){
+    showErr('err-ep6-rate');
+    // Highlight the empty inputs in red
+    emptyIds.forEach(id=>{
+      const el=document.getElementById('r-'+id);
+      if(el)el.style.outline='2px solid var(--rust)';
+    });
+    if(!firstErrEl)firstErrEl=document.getElementById('err-ep6-rate');
+    ok=false;
+  }
+  if(!passesMinWords(ta6,15)){
+    showErr('err-ta-ep6');
+    ta6.style.outline='2px solid var(--rust)';
+    if(!firstErrEl)firstErrEl=ta6;
+    ok=false;
+  }else{
+    clearErr('err-ta-ep6');
+    if(ta6)ta6.style.outline='none';
+  }
+  if(getConf('ep6')===0){
+    document.getElementById('chint-ep6').classList.add('show');
+    if(!firstErrEl)firstErrEl=document.getElementById('chint-ep6');
+    ok=false;
+  }
+  if(!ok){
+    if(firstErrEl)firstErrEl.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  S.ep6.text=ta6.value;
+  S.ep6.conf=getConf('ep6');
+  document.getElementById('sim').style.display='none';
+  buildResults();
+  document.getElementById('results-page').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function buildResults(){
+  document.getElementById('res-name').textContent=S.name+' · '+S.roll+' · '+S.prog;
+  let score=0;
+  [1,2,3,4,5].forEach(ep=>{
+    if(S['ep'+ep].choice===correctAnswers['ep'+ep])score+=12;
+    if(wcVal(S['ep'+ep].text,document.getElementById('ta-ep'+ep))>=minWords[ep])score+=4;
+  });
+  const bench={real:1.5,inf:4.5,def:1,liq:0.75,mat:0.75};
+  const keys=['real','inf','def','liq','mat'];
+  let rs=0;
+  keys.forEach(k=>{const d=Math.abs(S.ep6[k]-bench[k]);if(d<=1)rs+=3;else if(d<=2.5)rs+=1;});
+  score+=rs;
+  if(wcVal(S.ep6.text,document.getElementById('ta-ep6'))>=15)score+=10;else if(wcVal(S.ep6.text,document.getElementById('ta-ep6'))>=15)score+=5;
+  score=Math.min(score,100);
+  document.getElementById('res-score').textContent=score;
+
+  const labels={real:'Real Interest Rate',inf:'Inflation Premium',def:'Default Risk Premium',liq:'Liquidity Risk Premium',mat:'Maturity Risk Premium'};
+  const benchL={real:'1–2%',inf:'4–5%',def:'0.5–2%',liq:'0.5–1%',mat:'0.5–1%'};
+  let tHTML='';
+  keys.forEach(k=>{tHTML+=`<tr><td style="color:var(--text2)">${labels[k]}</td><td><span class="val-stu">${S.ep6[k].toFixed(1)}%</span></td><td><span class="val-ok">${benchL[k]}</span></td></tr>`;});
+  tHTML+=`<tr style="border-top:1px solid var(--border);font-weight:700"><td style="color:var(--text)">Total Rate</td><td><span class="val-stu" style="color:var(--gold)">${S.ep6.total.toFixed(1)}%</span></td><td><span class="val-ok">7–11%</span></td></tr>`;
+  document.getElementById('rate-cmp-body').innerHTML=tHTML;
+
+  const epData=[
+    {ep:1,correct:'C',label:'Episode 1 · Divya',expert:'The core insight is that present money has utility that future money cannot restore. Divya captured significant value through her timing. Surya lost a year of shared experiences with his closest friends. The returned ₹60,000 restored neither. This is the Real Interest Rate at its most personal — the price of sacrificed present opportunity.'},
+    {ep:2,correct:'B',label:'Episode 2 · Ravi & The Meteor',expert:'The compensation for rising prices is entirely separate from the compensation for waiting. Surya charged for the sacrifice of waiting but not for the loss in purchasing power over six months. The Meteor\'s price rise was not bad luck — it is the normal operation of prices over time. Both must be charged for separately. Neither replaces the other.'},
+    {ep:3,correct:'B',label:'Episode 3 · Meera',expert:'The possibility of non-repayment has nothing to do with the borrower\'s character. Meera was the most organised person in the batch — and she could only repay half. A startup shutdown is not a personal failing. This premium exists because the future is uncertain regardless of the borrower\'s integrity. Charging it is not distrust. It is rational acknowledgment that circumstances can change for anyone.'},
+    {ep:4,correct:'B',label:'Episode 4 · Suresh & Kompally',expert:'The cost of locked-away money is independent of whether repayment happens. Suresh repaid everything plus extra for the delay. Surya still lost a significant opportunity because his capital was unavailable at the exact right moment. Full repayment does not eliminate this cost. Suresh\'s agricultural land illustrated the concept from the borrower\'s side: assets and the ability to pay cash immediately are not the same thing.'},
+    {ep:5,correct:'C',label:'Episode 5 · Karthik & Deepak',expert:'The long-horizon uncertainty cannot be explained by rising prices (both Surya and Deepak faced identical conditions), non-repayment risk (Karthik repaid both fully), or locked-away money (both had clear repayment dates). It is the structural unknowability of long horizons. Five years transformed Surya\'s marriage, his family, his property aspirations, and the market around him. Deepak\'s one year could not have done the same. Duration itself carries structural uncertainty that deserves separate compensation.'}
+  ];
+
+  let aHTML='';
+  epData.forEach(d=>{
+    const ans=S['ep'+d.ep].choice;
+    const correct=ans===d.correct;
+    aHTML+=`<div style="margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+        <span style="font-family:'Fira Code',monospace;font-size:0.65rem;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase">${d.label}</span>
+        <span class="badge ${correct?'badge-ok':'badge-warn'}">${correct?'✓ Correct':'Review'}</span>
+      </div>
+      <div class="your-ans"><div class="alabel">Your Choice</div>${ans?'Option '+ans:'Not answered'}</div>
+      <div class="expert-box"><div class="elabel">Expert Explanation</div>${d.expert}</div>
+    </div>`;
+  });
+  document.getElementById('ep-answers').innerHTML=aHTML;
+
+  let flags=[];
+  if(S.ep1.choice==='A'||S.ep1.choice==='B')flags.push({name:'TIMING NEGLECT',desc:'Episode 1 suggests difficulty recognising that present money has value beyond its nominal amount. Returning the same rupees does not make a lender whole if present opportunities were sacrificed. This is the most foundational TVM misconception — and the one that all subsequent concepts build upon.'});
+  if(S.ep2.choice!=='B')flags.push({name:'PURCHASING POWER NEGLECT',desc:'Episode 2 suggests the erosion of purchasing power was not clearly identified as a separate problem from the compensation for waiting. Treating nominal repayment as equivalent to real repayment is a common and consequential error in credit analysis, investment evaluation, and personal financial planning.'});
+  if(S.ep3.choice!=='B')flags.push({name:'CHARACTER BIAS IN CREDIT RISK',desc:'Episode 3 suggests non-repayment risk may be associated with borrower character rather than with the inherent uncertainty of the future. In professional lending, this risk is structural — even the most reliable borrower carries non-zero probability of circumstantial non-repayment. Risk assessment must go beyond character evaluation.'});
+  if(S.ep4.choice!=='B')flags.push({name:'LIQUIDITY-DEFAULT CONFLATION',desc:'Episode 4 suggests the cost of locked-away money and the risk of non-repayment are not clearly separated. Suresh repaid everything — there was no default. Yet a real loss occurred. The liquidity cost exists independently of whether repayment happens. This distinction is critical in credit analysis, treasury management, and portfolio construction.'});
+  if(S.ep5.choice==='A')flags.push({name:'MATURITY-INFLATION CONFLATION',desc:'Episode 5 attributed the maturity problem to rising prices — the most common maturity risk misconception. Both Surya and Deepak faced identical price environments. The difference was purely duration. Maturity risk is not higher inflation over longer periods. It is the structural uncertainty of how the lender\'s life and the financial environment will change over an extended horizon.'});
+  if(S.ep5.choice==='B')flags.push({name:'MATURITY-DEFAULT CONFLATION',desc:'Episode 5 attributed the maturity problem to non-repayment risk differences. Both Surya and Deepak lent to the same Karthik, who repaid both fully. The only variable was duration. Maturity risk is not higher non-repayment probability over longer periods. It is horizon-specific structural uncertainty that exists even when repayment is certain.'});
+  if(S.ep6.total<6||S.ep6.total>14)flags.push({name:'RATE CALIBRATION',desc:`Your total rate of ${S.ep6.total.toFixed(1)}% for Vikrant's 2-year loan is outside the typical range of 7–11% for a low-to-medium risk 2-year personal loan in India in 2024–25. Review which components may be over- or under-estimated relative to current market conditions.`});
+
+  let mHTML='';
+  if(flags.length===0){mHTML='<div style="background:var(--green-dim);border-radius:8px;padding:1rem 1.25rem;color:var(--green2);font-size:var(--fs-sm)">✓ No significant reasoning gaps detected. Your episode answers and rate construction demonstrate solid understanding of all five components of time value of money.</div>';}
+  else{flags.forEach(f=>{mHTML+=`<div class="misconception-flag"><div class="mf-icon">⚠️</div><div><div class="mf-name">${f.name}</div><div class="mf-desc">${f.desc}</div></div></div>`;});}
+  document.getElementById('misc-content').innerHTML=mHTML;
+}
+
+function retryAll(){
+  S={name:S.name,roll:S.roll,prog:S.prog,year:S.year,
+    ep1:{choice:'',text:'',conf:5},ep2:{choice:'',text:''},ep3:{choice:'',text:''},
+    ep4:{choice:'',text:''},ep5:{choice:'',text:''},
+    ep6:{real:0,inf:0,def:0,liq:0,mat:0,total:0,text:'',conf:5}};
+  document.querySelectorAll('.radio-opt').forEach(o=>o.classList.remove('sel'));
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.querySelectorAll('textarea').forEach(t=>{
+    t.value='';
+    t.readOnly=false;
+    delete t.dataset.skipped;
+    t.classList.remove('cog-skipped');
+    t.style.outline='none';
+  });
+  document.querySelectorAll('.wc').forEach(w=>{w.textContent='0 / 15 words minimum';w.className='wc short';});
+  document.querySelectorAll('.err').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.num-inp').forEach(i=>i.value='');
+  document.getElementById('rate-total').textContent='0.0% per year';
+  ['ep1','ep6'].forEach(id=>{
+    const s=document.getElementById('conf-'+id),c=document.getElementById('cv-'+id),t=document.getElementById('ctype-'+id),h=document.getElementById('chint-'+id);
+    if(s){s.value=1;s.disabled=true;}
+    if(c)c.textContent='—';
+    if(t)t.value='';
+    if(h)h.classList.remove('show');
+  });
+  document.getElementById('results-page').style.display='none';
+  document.getElementById('sim').style.display='block';
+  goScreen('s-ep1');
+}
+
+function showErr(id){const e=document.getElementById(id);if(e)e.classList.add('show');}
+function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remove('show');}
+
+/* ===== COGNIFI STANDARDIZATION KIT — BACK BUTTON, SKIP, ANALYTICS ===== */
+(function(){
+  var __cogOrigNav = goScreen;
+  var __cogHistory = [];
+  var __cogCurrent = 's-ep1';
+  window.COG_ANALYTICS = window.COG_ANALYTICS || {
+    score:null, confidence:{}, difficulty:null, engagement:null, conceptClarity:null,
+    comments:'', skipped:[], screenTimes:{}, totalTimeMs:0, sessionStart:Date.now()
+  };
+  var __cogScreenEnteredAt = Date.now();
+  function __cogLogTime(id){
+    var now=Date.now();
+    var elapsed=now-__cogScreenEnteredAt;
+    window.COG_ANALYTICS.screenTimes[__cogCurrent]=(window.COG_ANALYTICS.screenTimes[__cogCurrent]||0)+elapsed;
+    window.COG_ANALYTICS.totalTimeMs=now-window.COG_ANALYTICS.sessionStart;
+    __cogScreenEnteredAt=now;
+  }
+  goScreen = function(id){
+    __cogLogTime(id);
+    if(id!==__cogCurrent){__cogHistory.push(__cogCurrent);}
+    __cogCurrent=id;
+    __cogOrigNav(id);
+  };
+  window.cogBack=function(){
+    if(__cogHistory.length===0){
+      var sim=document.getElementById('sim'),land=document.getElementById('landing');
+      if(sim&&land){sim.style.display='none';land.style.display='block';window.scrollTo(0,0);}
+      return;
+    }
+    var prev=__cogHistory.pop();
+    __cogLogTime(prev);
+    __cogCurrent=prev;
+    __cogOrigNav(prev);
+  };
+  function __cogInjectBackButtons(){
+    document.querySelectorAll('.screen').forEach(function(scr){
+      if(scr.querySelector(':scope > .cog-back-btn'))return;
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='cog-back-btn';
+      btn.textContent='\u2190 Back';
+      btn.onclick=function(){cogBack();};
+      scr.insertBefore(btn,scr.firstChild);
+    });
+  }
+  function __cogWireSkip(){
+    document.querySelectorAll('textarea.sim-ta').forEach(function(ta){
+      if(ta.dataset.cogWired)return;
+      ta.dataset.cogWired='1';
+      var label=document.createElement('div');
+      label.className='cog-min-words-label';
+      label.textContent='Please write at least 15 words.';
+      ta.insertAdjacentElement('beforebegin',label);
+      var card=ta.closest('.screen')||ta.parentElement;
+      var candidates=card?card.querySelectorAll('button'):[];
+      var btn=null;
+      for(var i=0;i<candidates.length;i++){
+        var b=candidates[i];
+        if(ta.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING){btn=b;break;}
+      }
+      if(!btn)return;
+      var skipBtn=document.createElement('button');
+      skipBtn.type='button';
+      skipBtn.className='cog-skip-btn';
+      skipBtn.textContent='[ Skip Question ]';
+      skipBtn.onclick=function(){
+        ta.value='User chose not to answer';
+        ta.dataset.skipped='true';
+        ta.readOnly=true;
+        ta.classList.add('cog-skipped');
+        var oninputAttr=ta.getAttribute('oninput')||'';
+        var wcMatch=oninputAttr.match(/'([^']+)'/);
+        if(wcMatch){
+          var wcEl=document.getElementById(wcMatch[1]);
+          if(wcEl){wcEl.textContent='Skipped \u2014 no minimum applies';wcEl.className='wc ok';}
+        }
+        var err=document.getElementById('err-'+ta.id);
+        if(err)err.classList.remove('show');
+        ta.style.outline='none';
+        var taId=ta.id||('ta_'+Math.random());
+        if(window.COG_ANALYTICS.skipped.indexOf(taId)===-1)window.COG_ANALYTICS.skipped.push(taId);
+      };
+      ta.insertAdjacentElement('afterend',skipBtn);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    __cogInjectBackButtons();
+    __cogWireSkip();
+  });
+  var __cogObserver=new MutationObserver(function(){__cogInjectBackButtons();__cogWireSkip();});
+  document.addEventListener('DOMContentLoaded',function(){
+    var simBody=document.querySelector('.sim-body')||document.body;
+    __cogObserver.observe(simBody,{childList:true,subtree:true});
+  });
+})();
+
+/* ===== COGNIFI STANDARDIZATION KIT — END-OF-BOOK FEEDBACK ===== */
+(function(){
+  function __cogWireFeedback(){
+    document.querySelectorAll('.cog-fb-scale').forEach(function(scale){
+      if(scale.dataset.cogWired)return;
+      scale.dataset.cogWired='1';
+      var field=scale.getAttribute('data-fb');
+      scale.querySelectorAll('.cog-fb-opt').forEach(function(opt){
+        opt.onclick=function(){
+          scale.querySelectorAll('.cog-fb-opt').forEach(function(o){o.classList.remove('sel');});
+          opt.classList.add('sel');
+          window.COG_ANALYTICS[field]=parseInt(opt.getAttribute('data-val'));
+        };
+      });
+    });
+  }
+  window.cogSubmitFeedback=function(){
+    var c=document.getElementById('cog-fb-comments');
+    window.COG_ANALYTICS.comments=c?c.value:'';
+    var scoreEl=document.getElementById('res-score');var scoreTxt=scoreEl?scoreEl.textContent.trim():'';var scoreNum=parseInt(scoreTxt);window.COG_ANALYTICS.score=isNaN(scoreNum)?window.COG_ANALYTICS.score:scoreNum;
+    var msg=document.getElementById('cog-fb-submitted-msg');
+    if(msg)msg.classList.add('show');
+  };
+  document.addEventListener('DOMContentLoaded',__cogWireFeedback);
+  var __cogFbObserver=new MutationObserver(__cogWireFeedback);
+  document.addEventListener('DOMContentLoaded',function(){
+    __cogFbObserver.observe(document.body,{childList:true,subtree:true});
+  });
+})();
+</script>
+<style>
+.cog-return-journey-btn{display:inline-block;margin:1.75rem auto 0;background:transparent;border:1.5px solid var(--border2);color:var(--text2);border-radius:10px;padding:0.75rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.cog-return-journey-btn:hover{border-color:var(--gold);color:var(--gold2);}
+.cog-return-journey-wrap{width:100%;text-align:center;margin-top:0.5rem;}
+.cog-start-card{animation:fadeUp 0.6s ease both;}
+.cog-restart-book-link{display:block;width:auto;margin:0.6rem auto 0;background:none;border:none;color:var(--text4);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;text-decoration:underline;cursor:pointer;text-align:center;}
+.cog-restart-book-link:hover{color:var(--text3);}
+.cog-start-card .cog-start-sub{font-size:0.85rem;color:var(--text3);text-align:center;margin-bottom:1.1rem;}
+</style>
+<script>
+/* ===== COGNIFI JOURNEY INTEGRATION KIT =====
+   (1) Registration is collected exactly once, in CogniFi_TVM_Master.html.
+       The book's own landing page (title, subtitle, episode tiles, theme)
+       is left fully intact. Only the registration card inside it is
+       swapped for a single "Start Book" button.
+   (2) Clicking that button pre-fills this book's own (hidden) registration
+       fields from the stored identity and calls the book's own unmodified
+       startSim() — story, scoring, and analytics logic are invoked, never
+       altered.
+   (3) If no identity exists in localStorage (book opened directly, never
+       registered), the learner is redirected to the Journey Hub.
+   (4) Writes completion/progress to the shared localStorage key
+       'cognifi_progress' and adds a "Return to Journey" button on results.
+*/
+(function(){
+  var MODULE_ID = 'rrr';
+  var REG_KEY = 'cognifi_registration';
+  var PROG_KEY = 'cognifi_progress';
+  var MODULE_TITLE = 'Required Rate of Return';
+  var __cogLastCompletionEntry = null;
+  var __cogModuleCompletedSent = false;
+
+  /* ===== COGNIFI ANALYTICS LOGGER — fire-and-forget, never blocks the learner ===== */
+  var LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbx0suQGY7kTx7djYMteDyoS3l9xlIzYF-iC97cQAxo6qicjVfQzhnckBxTbvHdwovKJ/exec";
+  function cogGetLearner(){
+    try{
+      var r = JSON.parse(localStorage.getItem(REG_KEY));
+      if(!r) return {};
+      return {
+        sessionId: r.sessionId || '',
+        name: r.name || '', email: r.email || '', rollNumber: r.roll || '',
+        programme: r.customProgramme ? (r.programme + ' - ' + r.customProgramme) : (r.programme || ''),
+        year: r.year || '', mobile: r.mobile || ''
+      };
+    }catch(e){ return {}; }
+  }
+  var COG_SCREEN_MAP = {
+    "landing": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_01", episodeId:"book1_info_01", questionId:"book1_info_01", questionType:"navigation", questionTitle:"Required Rate ofReturn"},
+    "s-ep1": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_02", episodeId:"book1_ep_01", questionId:"book1_q_01", questionType:"mcq", questionTitle:"\"Divya returned every rupee. Financially, Surya lost nothing. But something feels unfair. What did Surya actually lose \u2014 and what would have"},
+    "s-db1": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_03", episodeId:"book1_info_02", questionId:"book1_info_02", questionType:"navigation", questionTitle:"s-db1"},
+    "s-ep2": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_04", episodeId:"book1_ep_02", questionId:"book1_q_02", questionType:"mcq", questionTitle:"\"Surya charged for waiting this time. Ravi repaid fully and on time. And Surya still came up short for the bike. What did he charge for \u2014 an"},
+    "s-db2": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_05", episodeId:"book1_info_03", questionId:"book1_info_03", questionType:"navigation", questionTitle:"s-db2"},
+    "s-ep3": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_06", episodeId:"book1_ep_03", questionId:"book1_q_03", questionType:"mcq", questionTitle:"\"Surya charged for waiting and for rising prices. Meera was the most reliable person he knew. He still lost half his money \u2014 not because she"},
+    "s-db3": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_07", episodeId:"book1_info_04", questionId:"book1_info_04", questionType:"navigation", questionTitle:"s-db3"},
+    "s-ep4": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_08", episodeId:"book1_ep_04", questionId:"book1_q_04", questionType:"mcq", questionTitle:"\"Suresh repaid everything \u2014 more than originally owed, including delay compensation. Surya got back more than he expected. And he still lost"},
+    "s-db4": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_09", episodeId:"book1_info_05", questionId:"book1_info_05", questionType:"navigation", questionTitle:"s-db4"},
+    "s-ep5": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_10", episodeId:"book1_ep_05", questionId:"book1_q_05", questionType:"mcq", questionTitle:"\"Deepak and Surya charged identically \u2014 same components, same logic, same borrower. Deepak felt his rate was fair. Surya felt his was not \u2014 "},
+    "s-db5": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_11", episodeId:"book1_info_06", questionId:"book1_info_06", questionType:"navigation", questionTitle:"s-db5"},
+    "s-ep6": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_12", episodeId:"book1_ep_06", questionId:"book1_q_06", questionType:"component_builder", questionTitle:"\"Charge for everything \u2014 all five things you have learned. Assign a percentage per year to each component, then add them to get the total an"},
+    "results-page": {bookId:"book1", module:"Required Rate of Return", screenId:"book1_screen_13", episodeId:"book1_info_07", questionId:"book1_info_07", questionType:"navigation", questionTitle:"results-page"},
+  };
+  var COG_INPUT_ID_OVERRIDES = {
+    "r-real": "book1_q_06_real_interest_rate",
+    "r-inf": "book1_q_06_inflation_premium",
+    "r-def": "book1_q_06_default_risk_premium",
+    "r-liq": "book1_q_06_liquidity_risk_premium",
+    "r-mat": "book1_q_06_maturity_risk_premium",
+    "rate-total": "book1_q_06_total_annual_rate",
+    "ta-ep6": "book1_q_06_reasoning",
+    "ctype-ep6": "book1_q_06_confidence",
+  };
+  // Identifier standardization: resolves the current screen (including
+  // landing/results, which are not ".screen.active" elements) against
+  // COG_SCREEN_MAP, and merges the standardized bookId/screenId/episodeId/
+  // questionId/questionType/questionTitle into EVERY event — without
+  // removing or altering any existing field already in the payload.
+  function __cogSlugify(s){
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+  function __cogGetCurrentScreenId(){
+    // results-page/landing are checked BY VISIBILITY first, not last: they
+    // are not part of the .screen/.active system at all, and a stale
+    // .screen.active reference can otherwise persist after jumping to
+    // results (results-page is shown via direct style.display, never via
+    // goScreen/goS, so nothing ever clears the previous screen's "active"
+    // class). Checking actual visibility first avoids misattributing
+    // results-stage events to whatever screen happened to be active before.
+    var results = document.getElementById('results-page');
+    if(results && results.style.display === 'block') return 'results-page';
+    var landing = document.getElementById('landing');
+    if(landing && landing.style.display !== 'none') return 'landing';
+    var active = document.querySelector('.screen.active');
+    if(active) return active.id;
+    return null;
+  }
+  function logEvent(eventType, payload){
+    try{
+      var learner = cogGetLearner();
+      // Some events (episode_committed in particular) snapshot their own
+      // correct screen BEFORE a deferred/post-transition moment, since by
+      // the time logEvent actually runs the visible screen has already
+      // changed (to a debrief screen or results-page). Those callers pass
+      // __cogScreenOverride with the snapshotted id; everything else falls
+      // back to a live lookup, which is correct for synchronous events.
+      var screenKey = (payload && payload.__cogScreenOverride) ? payload.__cogScreenOverride : __cogGetCurrentScreenId();
+      var mapEntry = (screenKey && COG_SCREEN_MAP[screenKey]) ? COG_SCREEN_MAP[screenKey] : null;
+
+      var idFields = {};
+      if(mapEntry){
+        idFields.bookId = mapEntry.bookId;
+        idFields.module = mapEntry.module;
+        idFields.screenId = mapEntry.screenId;
+        idFields.episodeId = mapEntry.episodeId;
+        idFields.questionId = mapEntry.questionId;
+        idFields.questionType = mapEntry.questionType;
+        idFields.questionTitle = mapEntry.questionTitle;
+      }
+      if(eventType === 'confidence_selected'){ idFields.questionType = 'confidence'; }
+      else if(eventType === 'feedback_rating_selected' || eventType === 'feedback_submitted'){ idFields.questionType = 'feedback'; }
+      else if(["screen_enter", "back_clicked", "next_clicked", "restart_clicked", "module_started", "module_skipped", "journey_completed"].indexOf(eventType) !== -1){ idFields.questionType = 'navigation'; }
+
+      if(payload && payload.fieldName && mapEntry){
+        var fid = payload.fieldName;
+        idFields.inputId = (COG_INPUT_ID_OVERRIDES[fid]) ? COG_INPUT_ID_OVERRIDES[fid] : (mapEntry.questionId + '_' + __cogSlugify(fid));
+        idFields.inputLabel = payload.fieldLabel || fid;
+      }
+
+      var body = Object.assign({
+        eventType: eventType, event: eventType,
+        timestamp: new Date().toISOString(),
+        learner: learner.email || learner.name || 'unknown',
+        student: learner.email || learner.name || 'unknown'
+      }, learner, payload || {}, idFields);
+      delete body.__cogScreenOverride;
+      if(typeof fetch === 'function'){
+        fetch(LOG_ENDPOINT, {
+          method: 'POST', mode: 'no-cors',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify(body)
+        }).catch(function(){});
+      }
+    }catch(e){ /* fail silently */ }
+  }
+
+  function loadReg(){
+    try{ return JSON.parse(localStorage.getItem(REG_KEY)); }catch(e){ return null; }
+  }
+  function loadProgress(){
+    try{ return JSON.parse(localStorage.getItem(PROG_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function saveProgress(p){
+    try{ localStorage.setItem(PROG_KEY, JSON.stringify(p)); }catch(e){}
+  }
+
+  var reg = loadReg();
+  var hasIdentity = !!(reg && reg.name && reg.roll && reg.programme && (reg.programme === 'Other' || reg.year));
+
+  if(!hasIdentity){
+    window.location.href = 'CogniFi_TVM_Master.html';
+    return; // stop — nothing below this point runs without identity
+  }
+
+  __cogReplaceRegistrationCard(reg);
+  __cogWireProgressTracking();
+  __cogFixBackButtonDisplay();
+  __cogWireAnalyticsEvents();
+  __cogReplacePrimaryEndButton();
+
+  function __cogSelectMatch(selectEl, desiredValue){
+    if(!selectEl || !desiredValue) return false;
+    for(var i=0;i<selectEl.options.length;i++){
+      if(selectEl.options[i].value === desiredValue){ selectEl.value = desiredValue; return true; }
+    }
+    return false;
+  }
+
+  function __cogReplaceRegistrationCard(reg){
+    var formEl = document.querySelector('#landing .land-form');
+    if(!formEl) return;
+
+    // Pre-fill the book's own fields so its own startSim() validation passes untouched.
+    var nameEl = document.getElementById('inp-name');
+    var rollEl = document.getElementById('inp-roll');
+    var progEl = document.getElementById('inp-prog');
+    var yearEl = document.getElementById('inp-year');
+    if(nameEl) nameEl.value = reg.name;
+    if(rollEl) rollEl.value = reg.roll;
+    var progOk = __cogSelectMatch(progEl, reg.programme);
+    var yearOk = __cogSelectMatch(yearEl, reg.year);
+    if(progEl && !progOk && progEl.options.length > 1) progEl.value = progEl.options[1].value;
+    if(yearEl && !yearOk && yearEl.options.length > 1) yearEl.value = yearEl.options[1].value;
+
+    // Hide only the registration card. Title, subtitle, episode tiles, theme — untouched.
+    formEl.style.display = 'none';
+
+    var card = document.createElement('div');
+    card.className = 'land-form cog-start-card';
+    card.innerHTML =
+      '<h3>Ready When You Are</h3>'+
+      '<div class="cog-start-sub">Continuing as <strong>'+ (reg.name || '') +'</strong></div>'+
+      '<button type="button" class="btn-start" id="cogStartBookBtn">Start Book \u2192</button>';
+    formEl.parentNode.insertBefore(card, formEl.nextSibling);
+
+    document.getElementById('cogStartBookBtn').onclick = function(){
+      logEvent('module_started', { module: MODULE_TITLE });
+      if(typeof window.startSim === 'function'){
+        try{ window.startSim(); }catch(e){}
+      }
+    };
+  }
+
+  // End-of-book navigation fix: the original "Restart Simulation" button
+  // (matched by its retryAll() onclick — NOT by .btn-retry alone, since the
+  // Submit Feedback button reuses that same class) is repurposed in place,
+  // via JS only. Its HTML markup is never edited. The original restart
+  // behavior is preserved as a small secondary link underneath, so it isn't
+  // silently lost.
+  function __cogReplacePrimaryEndButton(){
+    var btn = document.querySelector('[onclick^="retryAll"]');
+    if(!btn) return;
+
+    btn.removeAttribute('onclick');
+    btn.textContent = 'Continue Your TVM Journey \u2192';
+    btn.onclick = function(){
+      // Idempotent safety net: __cogMarkComplete() (via the wrapped
+      // buildResults()) already marks this module completed in
+      // cognifi_progress by the time this screen is reachable. This just
+      // guarantees it even in an edge case where that hasn't run yet —
+      // never overwrites a more complete existing entry.
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      if(entry.status !== 'completed'){
+        entry.status = 'completed';
+        entry.completedAt = entry.completedAt || new Date().toISOString();
+        p[MODULE_ID] = entry;
+        saveProgress(p);
+      }
+      __cogSendModuleCompletedOnce(); // fire-and-forget — never blocks navigation
+      window.location.href = 'CogniFi_TVM_Master.html';
+    };
+
+    var restartLink = document.createElement('button');
+    restartLink.type = 'button';
+    restartLink.className = 'cog-restart-book-link';
+    restartLink.textContent = 'Restart This Book';
+    restartLink.onclick = function(){
+      if(typeof window.retryAll === 'function'){
+        try{ window.retryAll(); }catch(e){}
+      }
+    };
+    btn.parentNode.insertBefore(restartLink, btn.nextSibling);
+  }
+
+  function __cogAvgConfidence(confObj){
+    if(!confObj || typeof confObj !== 'object') return null;
+    var vals = Object.keys(confObj).map(function(k){ return confObj[k]; }).filter(function(v){ return typeof v === 'number' && !isNaN(v); });
+    if(!vals.length) return null;
+    return Math.round((vals.reduce(function(a,b){return a+b;},0) / vals.length) * 10) / 10;
+  }
+
+  // Targeted fix: the pre-existing cogBack() restores the landing page with
+  // style.display='block' instead of 'flex', breaking its centering. This wraps
+  // cogBack to correct ONLY that specific value, after the original runs — it
+  // never touches display when the page is intentionally set to 'none'.
+  function __cogFixBackButtonDisplay(){
+    var __cogOrigCogBack = window.cogBack;
+    if(typeof __cogOrigCogBack !== 'function') return;
+    window.cogBack = function(){
+      var ret = __cogOrigCogBack.apply(this, arguments);
+      var landing = document.getElementById('landing');
+      if(landing && landing.style.display === 'block'){
+        landing.style.display = 'flex';
+      }
+      return ret;
+    };
+  }
+
+  // screen_enter / choice_selected / episode_committed — observational only.
+  // Never calls preventDefault/stopPropagation; never wraps story, scoring, or
+  // navigation logic itself beyond emitting a log line after it runs.
+  function __cogWireAnalyticsEvents(){
+    // Book 1 (only) has a pre-existing correctAnswers = {ep1:'C', ep2:'B', ...}
+    // map used for its own scoring. This reads it — never duplicates or
+    // edits it — to populate Correct Option / Is Correct on the dashboard.
+    // Books 2-5 score through numeric-validation paths with no equivalent
+    // single "correct MCQ option" concept, so this lookup is Book-1-specific.
+    function __cogLookupCorrectAnswer(screenId){
+      try{
+        if(typeof correctAnswers === 'undefined') return null;
+        var key = (screenId || '').replace(/^s-/, '');
+        return (correctAnswers[key] !== undefined) ? correctAnswers[key] : null;
+      }catch(e){ return null; }
+    }
+
+    // Reads the question/decision text for the active screen, where present
+    // (".decision-q" is the consistent class used across all six books for
+    // this). Read-only DOM text extraction — never alters content, just
+    // gives the dashboard a human-readable label alongside the screen id.
+    function __cogGetEpisodeTitle(activeScreen){
+      if(!activeScreen) return '';
+      var q = activeScreen.querySelector('.decision-q');
+      return q ? q.textContent.trim().slice(0, 150) : '';
+    }
+
+    // Generic, book-agnostic scrape of every answerable control on a screen —
+    // number/text inputs, checked radio/checkbox, selects, textareas, and any
+    // element whose id/class suggests a computed read-only total (e.g. Book 1
+    // Episode 6's #rate-total). Read-only DOM extraction, keyed by element id
+    // (falling back to name) — never alters any value, never replaces any
+    // existing per-field handler. This is what populates allCurrentResponses.
+    function __cogScrapeScreenResponses(activeScreen){
+      var out = {};
+      if(!activeScreen) return out;
+      activeScreen.querySelectorAll('input[type="number"], input[type="text"]').forEach(function(inp){
+        var key = inp.id || inp.name;
+        if(key) out[key] = inp.value;
+      });
+      activeScreen.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked').forEach(function(inp){
+        var key = inp.name || inp.id || 'choice';
+        out[key] = inp.value;
+      });
+      activeScreen.querySelectorAll('select').forEach(function(sel){
+        var key = sel.id || sel.name;
+        if(key) out[key] = sel.value;
+      });
+      activeScreen.querySelectorAll('textarea').forEach(function(ta){
+        var key = ta.id || ta.name;
+        if(key) out[key] = ta.value;
+      });
+      activeScreen.querySelectorAll('[id*="total" i], [class*="total" i]').forEach(function(el){
+        if(el.id && out[el.id] === undefined) out[el.id] = el.textContent.trim();
+      });
+      return out;
+    }
+
+    // Best-effort human-readable label for a field, used in answer_updated.
+    // Tries an associated <label for>, then a sibling/row "name" element
+    // (the convention used by Book 1's rate-component rows), then falls
+    // back to the placeholder attribute, then the field id itself.
+    function __cogGetFieldLabel(el){
+      if(!el) return '';
+      if(el.id){
+        var lbl = document.querySelector('label[for="'+el.id+'"]');
+        if(lbl) return lbl.textContent.trim().slice(0, 100);
+      }
+      var row = el.closest('.rate-row, .fg, .cog-fb-q, .decision-block');
+      if(row){
+        var nameEl = row.querySelector('.rate-name, .fb-label, .cog-fb-label, label');
+        if(nameEl) return nameEl.textContent.trim().slice(0, 100);
+      }
+      return el.getAttribute('placeholder') || el.id || el.name || '';
+    }
+
+    // Reports confidence on a consistent 1-5 scale for the dashboard, without
+    // changing any existing confidence UI (which remains whatever scale it
+    // already used, e.g. 1-10 in this suite — that widget is untouched).
+    // This is a reporting-layer normalization only.
+    function __cogNormalizeConfidence1to5(raw, rawMin, rawMax){
+      // The underlying confidence widgets in this suite are now natively
+      // 1-5 (standardized — see the shared typeConf/getConf/etc. functions),
+      // so this defaults to a straight pass-through clamp, not a rescale.
+      // rawMin/rawMax params are kept for any future non-1-5 source.
+      var n = parseFloat(raw);
+      if(isNaN(n)) return null;
+      rawMin = (rawMin === undefined) ? 1 : rawMin;
+      rawMax = (rawMax === undefined) ? 5 : rawMax;
+      if(rawMax === rawMin) return null;
+      var scaled = 1 + ((n - rawMin) / (rawMax - rawMin)) * 4;
+      return Math.max(1, Math.min(5, Math.round(scaled)));
+    }
+
+    // screen_enter: wrap whichever screen-transition function this book actually
+    // uses (name differs by book — goScreen or goS), after the existing kit's
+    // own wrap, so this never replaces or skips the original transition.
+    var navName = (typeof window.goScreen === 'function') ? 'goScreen'
+                : (typeof window.goS === 'function') ? 'goS' : null;
+    if(navName){
+      var __cogOrigNav2 = window[navName];
+      window[navName] = function(id){
+        var ret = __cogOrigNav2.apply(this, arguments);
+        logEvent('screen_enter', { module: MODULE_TITLE, screen: id });
+        return ret;
+      };
+    }
+
+    // choice_selected: every MCQ/option-selection function in this suite is
+    // invoked via an onclick starting with "sel" (selRad, selCheck, selectFC,
+    // selRadCheck, etc.) — this listens passively for that click, it does not
+    // intercept or replace the selection itself.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[onclick^="sel"]');
+      if(!el) return;
+      // A click on a <label> wrapping a radio/checkbox <input> fires TWICE —
+      // once targeting the label (the real user gesture), once forwarded by
+      // the browser's native label-activation behavior targeting the input
+      // itself. Both bubble to this listener. Only the first (label-targeted)
+      // one should be processed, or every selection double-logs.
+      if(e.target.tagName === 'INPUT') return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var inputEl = el.querySelector('input');
+      var selectedChoice = inputEl ? inputEl.value : (el.textContent || '').trim().slice(0, 60);
+
+      // answer_changed: only meaningful for mutually-exclusive radio groups.
+      // Read the PREVIOUSLY checked option in this same group before the
+      // native click default-action toggles it (capture phase runs first).
+      var previousChoice = null;
+      if(inputEl && inputEl.type === 'radio' && inputEl.name && activeScreen){
+        var prevChecked = activeScreen.querySelector('input[name="'+inputEl.name+'"]:checked');
+        previousChoice = prevChecked ? prevChecked.value : null;
+      }
+
+      var episodeTitle = __cogGetEpisodeTitle(activeScreen);
+      var __cogCorrect1 = __cogLookupCorrectAnswer(screenId);
+
+      logEvent('choice_selected', {
+        module: MODULE_TITLE, episode: screenId, selectedChoice: selectedChoice, episodeTitle: episodeTitle,
+        correctChoice: __cogCorrect1, isCorrect: __cogCorrect1 !== null ? (selectedChoice === __cogCorrect1) : null
+      });
+
+      if(previousChoice !== null && previousChoice !== selectedChoice){
+        logEvent('answer_changed', {
+          module: MODULE_TITLE, episode: screenId,
+          previousChoice: previousChoice, newChoice: selectedChoice, episodeTitle: episodeTitle
+        });
+      }
+
+      logEvent('answer_updated', {
+        module: MODULE_TITLE, screen: screenId, episode: screenId,
+        questionTitle: episodeTitle, questionType: 'mcq',
+        fieldName: inputEl ? (inputEl.name || inputEl.id) : '', fieldLabel: __cogGetFieldLabel(inputEl || el),
+        value: selectedChoice, previousValue: previousChoice,
+        allCurrentResponses: __cogScrapeScreenResponses(activeScreen)
+      });
+    }, true); // capture phase — must read state before the original handler can act on it
+
+    // episode_committed: fires on every click of the existing .btn-next commit
+    // button, reading whatever answer/reasoning/confidence inputs are present
+    // on the currently active screen at that moment. In Book 1 this lines up
+    // 1:1 with each of the 5 episodes. In the other books, .btn-next is reused
+    // as an internal commit gate at multiple sub-steps within an episode, so
+    // this fires once per gate, not once per episode — by design, flagged in
+    // the integration notes, not a bug.
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest('.btn-next');
+      if(!btn) return;
+      var activeScreen = document.querySelector('.screen.active');
+      if(!activeScreen) return;
+      // Snapshot state BEFORE the original handler (e.g. validateAndDebrief) runs.
+      var screenId = activeScreen.id;
+      var checkedInput = activeScreen.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked');
+      var answer = checkedInput ? checkedInput.value : null;
+      var textareaEl = activeScreen.querySelector('textarea');
+      var reasoning = textareaEl ? textareaEl.value : null;
+      var confEl = activeScreen.querySelector('input[id^="ctype-"], input[type="range"][id^="conf-"]');
+      var confidence = confEl ? confEl.value : null;
+      // Only actually log once the screen has changed — confirms the book's own
+      // validation accepted the commit. If validation rejected it (missing
+      // answer, reasoning too short, etc.) the screen stays the same and
+      // nothing is logged, since nothing was actually committed.
+      setTimeout(function(){
+        var nowActive = document.querySelector('.screen.active');
+        if(nowActive && nowActive.id !== screenId){
+          var __cogCorrect2 = __cogLookupCorrectAnswer(screenId);
+          logEvent('episode_committed', {
+            module: MODULE_TITLE, episode: screenId,
+            answer: answer, reasoning: reasoning, confidence: confidence,
+            confidenceNormalized: __cogNormalizeConfidence1to5(confidence),
+            episodeTitle: __cogGetEpisodeTitle(activeScreen),
+            correctChoice: __cogCorrect2, isCorrect: (__cogCorrect2 !== null && answer !== null) ? (answer === __cogCorrect2) : null,
+            allCurrentResponses: __cogScrapeScreenResponses(activeScreen),
+            __cogScreenOverride: screenId
+          });
+        }
+      }, 0);
+    }, true); // capture phase — snapshot must happen before the original handler runs
+
+    // next_clicked: raw click signal on the commit/continue buttons, fired
+    // immediately regardless of whether validation later accepts it. This is
+    // intentionally broader than episode_committed (which only fires on a
+    // validated, accepted commit) — it captures attempted-forward-navigation
+    // intent for research purposes.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('.btn-next, .btn-continue');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('next_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // back_clicked: covers both back mechanisms in this suite — the
+    // dynamically-injected .cog-back-btn (calls cogBack()) and the static
+    // per-screen .btn-back (calls goScreen/goS directly).
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('.cog-back-btn, .btn-back');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('back_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // restart_clicked: the genuine "Restart Simulation" button. Matched by
+    // its onclick prefix specifically — .btn-retry is also reused by the
+    // unrelated "Submit Feedback" button in this suite, so a plain class
+    // match would have misfired on every feedback submission.
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[onclick^="retryAll"]');
+      if(!el) return;
+      var activeScreen = document.querySelector('.screen.active');
+      logEvent('restart_clicked', {
+        module: MODULE_TITLE, screen: activeScreen ? activeScreen.id : ''
+      });
+    }, true);
+
+    // confidence_selected: covers both confidence-widget interaction paths in
+    // this suite — typing a number (.conf-type-inp / .conf-num-inp) and
+    // dragging the paired range slider (input.slider). Debounced 500ms so a
+    // slider drag or a multi-keystroke number entry logs once, not per tick.
+    // This ALSO populates window.COG_ANALYTICS.confidence — which the
+    // pre-existing kit declares but nothing was ever writing into, which is
+    // why confidenceSummary on module_completed has always been empty.
+    var __cogConfDebounce = {};
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t.matches || !t.matches('.conf-type-inp, .conf-num-inp, input.slider')) return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var val = t.value;
+      var key = screenId + ':' + (t.id || '');
+      clearTimeout(__cogConfDebounce[key]);
+      __cogConfDebounce[key] = setTimeout(function(){
+        var num = parseInt(val, 10);
+        if(!isNaN(num)){
+          window.COG_ANALYTICS = window.COG_ANALYTICS || {};
+          window.COG_ANALYTICS.confidence = window.COG_ANALYTICS.confidence || {};
+          window.COG_ANALYTICS.confidence[screenId] = num;
+        }
+        logEvent('confidence_selected', {
+          module: MODULE_TITLE, episode: screenId, confidenceValue: val,
+          confidenceNormalized: __cogNormalizeConfidence1to5(val),
+          episodeTitle: __cogGetEpisodeTitle(document.querySelector('.screen.active')),
+          fieldName: t.id, fieldLabel: 'Confidence'
+        });
+      }, 500);
+    }, true);
+
+    // answer_updated: unified event for number/text/textarea/select fields —
+    // MCQ/radio/checkbox selections are already covered above (choice_selected
+    // also fires answer_updated there). Confidence fields are intentionally
+    // excluded here (they have their own confidence_selected event already).
+    // Debounced 500ms per field so typing settles before logging.
+    var __cogAnswerUpdateDebounce = {};
+    var __cogPrevFieldValues = {};
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t.matches) return;
+      if(t.matches('.conf-type-inp, .conf-num-inp, input.slider')) return; // own event already
+      if(!t.matches('input[type="number"], input[type="text"], textarea, select')) return;
+      var activeScreen = document.querySelector('.screen.active');
+      var screenId = activeScreen ? activeScreen.id : '';
+      var fieldKey = t.id || t.name || '';
+      if(!fieldKey) return;
+      var debounceKey = screenId + ':' + fieldKey;
+      var newVal = t.value;
+      clearTimeout(__cogAnswerUpdateDebounce[debounceKey]);
+      __cogAnswerUpdateDebounce[debounceKey] = setTimeout(function(){
+        var prevVal = __cogPrevFieldValues[debounceKey];
+        if(prevVal === newVal) return; // settled to the same value — nothing to report
+        __cogPrevFieldValues[debounceKey] = newVal;
+        var qType = (t.tagName === 'TEXTAREA') ? 'text' : (t.tagName === 'SELECT' ? 'dropdown' : (t.type === 'number' ? 'numeric' : 'text'));
+        logEvent('answer_updated', {
+          module: MODULE_TITLE, screen: screenId, episode: screenId,
+          questionTitle: __cogGetEpisodeTitle(activeScreen), questionType: qType,
+          fieldName: fieldKey, fieldLabel: __cogGetFieldLabel(t),
+          value: newVal, previousValue: (prevVal !== undefined ? prevVal : null),
+          allCurrentResponses: __cogScrapeScreenResponses(activeScreen)
+        });
+      }, 500);
+    }, true);
+
+    // feedback_rating_selected: passive listener alongside the pre-existing
+    // .cog-fb-opt onclick (which sets window.COG_ANALYTICS[field]) — never
+    // replaces it, just observes the same click.
+    document.addEventListener('click', function(e){
+      var opt = e.target.closest('.cog-fb-opt');
+      if(!opt) return;
+      var scale = opt.closest('.cog-fb-scale');
+      var field = scale ? scale.getAttribute('data-fb') : null;
+      var fieldMap = { difficulty: 'difficulty', engagement: 'engagement', conceptClarity: 'clarity' };
+      var val = opt.getAttribute('data-val');
+      logEvent('feedback_rating_selected', {
+        module: MODULE_TITLE,
+        feedbackType: fieldMap[field] || field || '',
+        selectedValue: val !== null ? parseInt(val, 10) : null
+      });
+    }, true);
+
+    // feedback_submitted + the deferred module_completed enrichment: wraps
+    // the pre-existing global cogSubmitFeedback() — runs AFTER it, never
+    // replaces its logic (setting comments/score on COG_ANALYTICS, showing
+    // the submitted message all still happen exactly as before).
+    var __cogOrigSubmitFeedback = window.cogSubmitFeedback;
+    if(typeof __cogOrigSubmitFeedback === 'function'){
+      window.cogSubmitFeedback = function(){
+        var ret = __cogOrigSubmitFeedback.apply(this, arguments);
+        var a = window.COG_ANALYTICS || {};
+        logEvent('feedback_submitted', {
+          module: MODULE_TITLE,
+          difficultyRating: (a.difficulty !== undefined && a.difficulty !== null) ? a.difficulty : null,
+          engagementRating: (a.engagement !== undefined && a.engagement !== null) ? a.engagement : null,
+          clarityRating: (a.conceptClarity !== undefined && a.conceptClarity !== null) ? a.conceptClarity : null,
+          comments: a.comments || ''
+        });
+        __cogSendModuleCompletedOnce();
+        return ret;
+      };
+    }
+    // episode_committed for the FINAL episode in Books 1-4, which commits via
+    // submitAll() — a structurally different function from validateAndDebrief,
+    // never covered by the .btn-next listener above. This is the actual fix
+    // for "component builder / final screen not tracked". Snapshots state
+    // BEFORE the original submitAll() runs (same capture-discipline as the
+    // .btn-next listener), and only logs if validation actually accepted the
+    // submission (sim hides / results show) — never logs a rejected attempt.
+    var __cogOrigSubmitAll = window.submitAll;
+    if(typeof __cogOrigSubmitAll === 'function'){
+      window.submitAll = function(){
+        var activeScreen = document.querySelector('.screen.active');
+        var screenId = activeScreen ? activeScreen.id : '';
+        var responses = __cogScrapeScreenResponses(activeScreen);
+        var checkedInput = activeScreen ? activeScreen.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked') : null;
+        var answer = checkedInput ? checkedInput.value : null;
+        var textareaEl = activeScreen ? activeScreen.querySelector('textarea') : null;
+        var reasoning = textareaEl ? textareaEl.value : null;
+        var confEl = activeScreen ? activeScreen.querySelector('input[id^="ctype-"], input[type="range"][id^="conf-"]') : null;
+        var confidence = confEl ? confEl.value : null;
+        // Prefer an id-based match (the precise leaf value element, e.g.
+        // #rate-total) over a class-based one — a combined selector's
+        // querySelector() returns the first DOM-order match regardless of
+        // specificity, which was wrongly grabbing the wrapping container
+        // (label + value concatenated) instead of just the value.
+        var totalEl = activeScreen ? (activeScreen.querySelector('[id*="total" i]') || activeScreen.querySelector('[class*="total" i]')) : null;
+        var totalCalculatedValue = totalEl ? totalEl.textContent.trim() : null;
+
+        var ret = __cogOrigSubmitAll.apply(this, arguments);
+
+        var simEl = document.getElementById('sim');
+        var resultsEl = document.getElementById('results-page');
+        var accepted = simEl && resultsEl && simEl.style.display === 'none' && resultsEl.style.display === 'block';
+        if(accepted){
+          var __cogCorrect3 = __cogLookupCorrectAnswer(screenId);
+          logEvent('episode_committed', {
+            module: MODULE_TITLE, episode: screenId,
+            answer: answer, reasoning: reasoning, confidence: confidence,
+            confidenceNormalized: __cogNormalizeConfidence1to5(confidence),
+            episodeTitle: __cogGetEpisodeTitle(activeScreen),
+            correctChoice: __cogCorrect3, isCorrect: (__cogCorrect3 !== null && answer !== null) ? (answer === __cogCorrect3) : null,
+            allCurrentResponses: responses,
+            totalCalculatedValue: totalCalculatedValue,
+            __cogScreenOverride: screenId
+          });
+        }
+        return ret;
+      };
+    }
+
+  }
+
+  // Sends module_completed exactly once, with whatever feedback ratings are
+  // available at the time it's sent. Called from two places — whichever
+  // happens first: (1) feedback_submitted, the common case, giving the
+  // fullest data; (2) the Return to Journey click, a safety net for learners
+  // who reach results but never submit feedback. The existing localStorage
+  // progress write (entry.status='completed' etc.) is unchanged and still
+  // happens immediately in __cogMarkComplete() — only the timing of this
+  // ANALYTICS event was moved, so a learner who skips feedback still gets a
+  // module_completed row, just without ratings.
+  function __cogSendModuleCompletedOnce(){
+    if(__cogModuleCompletedSent || !__cogLastCompletionEntry) return;
+    __cogModuleCompletedSent = true;
+    var entry = __cogLastCompletionEntry;
+    var a = window.COG_ANALYTICS || {};
+    logEvent('module_completed', {
+      module: MODULE_TITLE, score: entry.score, status: 'Completed',
+      confidenceSummary: entry.confidenceAvg, completionTimestamp: entry.completedAt,
+      timeSpentMs: entry.timeSpentMs,
+      difficultyRating: (a.difficulty !== undefined && a.difficulty !== null) ? a.difficulty : null,
+      engagementRating: (a.engagement !== undefined && a.engagement !== null) ? a.engagement : null,
+      clarityRating: (a.conceptClarity !== undefined && a.conceptClarity !== null) ? a.conceptClarity : null
+    });
+  }
+
+  function __cogWireProgressTracking(){
+    document.addEventListener('DOMContentLoaded', function(){
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      if(entry.status !== 'completed'){
+        entry.status = 'inprogress';
+        if(!entry.startTime) entry.startTime = Date.now();
+        p[MODULE_ID] = entry;
+        saveProgress(p);
+      }
+    });
+
+    var __cogOrigBuildResults = window.buildResults;
+    if(typeof __cogOrigBuildResults === 'function'){
+      window.buildResults = function(){
+        var ret = __cogOrigBuildResults.apply(this, arguments);
+        __cogMarkComplete();
+        return ret;
+      };
+    }
+
+    function __cogMarkComplete(){
+      var p = loadProgress();
+      var entry = p[MODULE_ID] || {};
+      var scoreEl = document.getElementById('res-score');
+      var scoreTxt = scoreEl ? scoreEl.textContent.trim() : '';
+      var scoreNum = parseInt(scoreTxt, 10);
+      var analytics = window.COG_ANALYTICS || {};
+      var startTime = entry.startTime || analytics.sessionStart || Date.now();
+
+      entry.status = 'completed';
+      entry.score = isNaN(scoreNum) ? (entry.score !== undefined ? entry.score : null) : scoreNum;
+      entry.confidence = analytics.confidence || entry.confidence || {};
+      entry.confidenceAvg = __cogAvgConfidence(entry.confidence);
+      entry.timeSpentMs = Date.now() - startTime;
+      entry.startTime = startTime;
+      entry.completedAt = new Date().toISOString();
+
+      p[MODULE_ID] = entry;
+      saveProgress(p);
+      __cogLastCompletionEntry = entry; // module_completed is now sent from
+      // feedback_submitted (preferred) or the Return-to-Journey click
+      // (fallback) — see __cogSendModuleCompletedOnce() — so it can include
+      // difficulty/engagement/clarity ratings given after this point.
+      __cogInjectReturnButton();
+    }
+
+    function __cogInjectReturnButton(){
+      var hero = document.querySelector('#results-page .res-hero');
+      if(!hero || hero.querySelector('.cog-return-journey-btn')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'cog-return-journey-wrap';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cog-return-journey-btn';
+      btn.textContent = '\u2190 Return to Journey';
+      btn.onclick = function(){ __cogSendModuleCompletedOnce(); window.location.href = 'CogniFi_TVM_Master.html'; };
+      wrap.appendChild(btn);
+      hero.appendChild(wrap);
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      var rp = document.getElementById('results-page');
+      if(rp && rp.style.display === 'block') __cogInjectReturnButton();
+    });
+  }
+})();
+</script>
+</body>
+</html>
