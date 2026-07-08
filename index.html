@@ -28,6 +28,14 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .fg .err-msg{font-size:0.75rem;color:var(--rust);display:none;margin-top:0.2rem;}
 .fg.invalid input,.fg.invalid select{border-color:var(--rust);}
 .fg.invalid .err-msg{display:block;}
+/* User-type toggle */
+.type-row{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.4rem;}
+.type-btn{border:1.5px solid var(--border2);border-radius:10px;padding:0.85rem 0.5rem;text-align:center;cursor:pointer;background:var(--surface);transition:all 0.18s;user-select:none;}
+.type-btn:hover{border-color:var(--gold-dim);}
+.type-btn.selected{border-color:var(--gold);background:rgba(212,168,67,0.08);}
+.type-btn .tb-icon{font-size:1.4rem;margin-bottom:0.25rem;}
+.type-btn .tb-label{font-size:0.82rem;font-weight:700;color:var(--text);}
+.type-btn .tb-sub{font-size:0.68rem;color:var(--text3);margin-top:0.15rem;}
 .btn-start{width:100%;background:var(--gold);color:#0e0c0a;border:none;border-radius:10px;padding:0.95rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
 .btn-start:hover{background:var(--gold2);transform:translateY(-1px);}
 
@@ -129,45 +137,111 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
   <div id="registration" class="screen">
     <div class="reg-card fade">
       <h3>Before You Begin</h3>
+
+      <!-- User Type -->
+      <div class="type-row" id="typeRow">
+        <div class="type-btn selected" id="typeBtn-learner" onclick="setUserType('learner')">
+          <div class="tb-icon">🎓</div>
+          <div class="tb-label">Learner</div>
+          <div class="tb-sub">Student / Professional</div>
+        </div>
+        <div class="type-btn" id="typeBtn-educator" onclick="setUserType('educator')">
+          <div class="tb-icon">🏫</div>
+          <div class="tb-label">Educator</div>
+          <div class="tb-sub">Faculty / Instructor</div>
+        </div>
+      </div>
+
+      <!-- Shared -->
       <div class="fg" id="fg-name">
         <label for="regName">Full Name</label>
         <input type="text" id="regName" autocomplete="off">
         <div class="err-msg">Please enter your full name.</div>
       </div>
-      <div class="fg" id="fg-roll">
-        <label for="regRoll">Roll Number</label>
-        <input type="text" id="regRoll" autocomplete="off">
-        <div class="err-msg">Please enter your roll number.</div>
+
+      <!-- ---- LEARNER FIELDS ---- -->
+      <div id="learnerFields">
+        <div class="fg" id="fg-prog">
+          <label for="regProg">Programme</label>
+          <select id="regProg">
+            <option value="">Select…</option>
+            <option value="MBA">MBA</option>
+            <option value="BBA">BBA</option>
+            <option value="B.Com">B.Com</option>
+            <option value="CA / CMA">CA / CMA</option>
+            <option value="Working Professional">Working Professional</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="err-msg">Please select your programme.</div>
+        </div>
+        <!-- Other → free text -->
+        <div class="fg" id="fg-customProg" style="display:none">
+          <label for="regCustomProg">Programme Name</label>
+          <input type="text" id="regCustomProg" autocomplete="off" placeholder="Please specify your programme">
+          <div class="err-msg">Please specify your programme.</div>
+        </div>
+        <!-- Roll number (all learner types, label changes for WP) -->
+        <div class="fg" id="fg-roll">
+          <label for="regRoll" id="lblRoll">Roll Number</label>
+          <input type="text" id="regRoll" autocomplete="off">
+          <div class="err-msg" id="errRoll">Please enter your roll number.</div>
+        </div>
+        <!-- Year — hidden for WP and Other -->
+        <div class="fg" id="fg-year">
+          <label for="regYear">Year</label>
+          <select id="regYear">
+            <option value="">Select…</option>
+          </select>
+          <div class="err-msg">Please select your year.</div>
+        </div>
+        <!-- Semester — only for MBA / BBA / B.Com -->
+        <div class="fg" id="fg-sem" style="display:none">
+          <label for="regSem">Semester</label>
+          <select id="regSem">
+            <option value="">Select…</option>
+            <option value="1st Sem">1st Semester</option>
+            <option value="2nd Sem">2nd Semester</option>
+          </select>
+          <div class="err-msg">Please select your semester.</div>
+        </div>
+        <!-- Company — only for Working Professional -->
+        <div class="fg" id="fg-company" style="display:none">
+          <label for="regCompany">Company / Organisation</label>
+          <input type="text" id="regCompany" autocomplete="off">
+          <div class="err-msg">Please enter your company or organisation.</div>
+        </div>
       </div>
-      <div class="fg" id="fg-prog">
-        <label for="regProg">Programme</label>
-        <select id="regProg">
-          <option value="">Select…</option>
-          <option>MBA — Finance</option>
-          <option>MBA — General</option>
-          <option>BBA</option>
-          <option>CA / CMA</option>
-          <option>Working Professional</option>
-          <option>Other</option>
-        </select>
-        <div class="err-msg">Please select your programme.</div>
+
+      <!-- ---- EDUCATOR FIELDS ---- -->
+      <div id="educatorFields" style="display:none">
+        <div class="fg" id="fg-designation">
+          <label for="regDesignation">Designation</label>
+          <select id="regDesignation">
+            <option value="">Select…</option>
+            <option>Lecturer</option>
+            <option>Assistant Professor</option>
+            <option>Associate Professor</option>
+            <option>Professor</option>
+            <option>HOD</option>
+            <option>Dean</option>
+            <option>Director</option>
+            <option>Other</option>
+          </select>
+          <div class="err-msg">Please select your designation.</div>
+        </div>
+        <div class="fg" id="fg-dept">
+          <label for="regDept">Department</label>
+          <input type="text" id="regDept" autocomplete="off" placeholder="e.g. Finance, Management Studies">
+          <div class="err-msg">Please enter your department.</div>
+        </div>
+        <div class="fg" id="fg-institution">
+          <label for="regInstitution">College / University / Institution</label>
+          <input type="text" id="regInstitution" autocomplete="off">
+          <div class="err-msg">Please enter your institution.</div>
+        </div>
       </div>
-      <div class="fg" id="fg-customProg" style="display:none">
-        <label for="regCustomProg">Programme Name</label>
-        <input type="text" id="regCustomProg" autocomplete="off" placeholder="Please specify your programme">
-        <div class="err-msg">Please specify your programme.</div>
-      </div>
-      <div class="fg" id="fg-year">
-        <label for="regYear">Year</label>
-        <select id="regYear">
-          <option value="">Select…</option>
-          <option>1st Year</option>
-          <option>2nd Year</option>
-          <option>3rd Year</option>
-          <option>Final Year</option>
-        </select>
-        <div class="err-msg">Please select your year.</div>
-      </div>
+
+      <!-- Shared -->
       <div class="fg" id="fg-email">
         <label for="regEmail">Email ID</label>
         <input type="email" id="regEmail" autocomplete="off">
@@ -294,13 +368,20 @@ function cogGetLearner(){
     const r = JSON.parse(localStorage.getItem(REG_KEY));
     if(!r) return {};
     return {
-      sessionId: r.sessionId || '',
-      name: r.name || '',
-      email: r.email || '',
-      rollNumber: r.roll || '',
-      programme: r.customProgramme ? (r.programme + ' - ' + r.customProgramme) : (r.programme || ''),
-      year: r.year || '',
-      mobile: r.mobile || ''
+      sessionId:   r.sessionId   || '',
+      name:        r.name        || '',
+      email:       r.email       || '',
+      userType:    r.userType    || '',
+      rollNumber:  r.roll        || '',
+      programme:   r.programme   || '',
+      customProgramme: r.customProgramme || null,
+      year:        r.year        || '',
+      semester:    r.semester    || '',
+      company:     r.company     || '',
+      designation: r.designation || '',
+      department:  r.department  || '',
+      institution: r.institution || '',
+      mobile:      r.mobile      || '',
     };
   }catch(e){ return {}; }
 }
@@ -361,6 +442,89 @@ function showScreen(id){
 /* ============================================================
    REGISTRATION
    ============================================================ */
+
+// --- Year option sets per programme ---
+const YEAR_OPTIONS = {
+  'MBA':                ['1st Year','2nd Year'],
+  'BBA':                ['1st Year','2nd Year','3rd Year'],
+  'B.Com':              ['1st Year','2nd Year','3rd Year'],
+  'CA / CMA':           ['Foundation','Intermediate','Final'],
+  'Working Professional': [],   // no year dropdown
+  'Other':              [],     // no year dropdown
+};
+const SEM_PROGRAMMES = new Set(['MBA','BBA','B.Com']); // show Semester for these
+
+let currentUserType = 'learner';
+
+function setUserType(type){
+  currentUserType = type;
+  document.getElementById('typeBtn-learner').classList.toggle('selected', type === 'learner');
+  document.getElementById('typeBtn-educator').classList.toggle('selected', type === 'educator');
+  document.getElementById('learnerFields').style.display = type === 'learner' ? '' : 'none';
+  document.getElementById('educatorFields').style.display = type === 'educator' ? '' : 'none';
+  // clear any validation state from the hidden section
+  document.querySelectorAll('.fg.invalid').forEach(fg => fg.classList.remove('invalid'));
+}
+
+function fadeIn(el){
+  if(el.style.display === 'none'){
+    el.style.display = '';
+    el.classList.remove('fade');
+    void el.offsetWidth;
+    el.classList.add('fade');
+  }
+}
+
+function updateLearnerFields(){
+  const prog = document.getElementById('regProg').value;
+
+  // Programme Name (Other)
+  const customFg = document.getElementById('fg-customProg');
+  if(prog === 'Other'){ fadeIn(customFg); } else {
+    customFg.style.display = 'none';
+    customFg.classList.remove('invalid');
+    document.getElementById('regCustomProg').value = '';
+  }
+
+  // Roll Number label
+  document.getElementById('lblRoll').textContent =
+    prog === 'Working Professional' ? 'Employee / Staff ID' : 'Roll Number';
+  document.getElementById('errRoll').textContent =
+    prog === 'Working Professional' ? 'Please enter your employee / staff ID.' : 'Please enter your roll number.';
+
+  // Year
+  const yearFg   = document.getElementById('fg-year');
+  const yearSel  = document.getElementById('regYear');
+  const yearOpts = YEAR_OPTIONS[prog] || [];
+  if(yearOpts.length){
+    yearSel.innerHTML = '<option value="">Select…</option>' +
+      yearOpts.map(y => `<option value="${y}">${y}</option>`).join('');
+    fadeIn(yearFg);
+  } else {
+    yearFg.style.display = 'none';
+    yearFg.classList.remove('invalid');
+    yearSel.value = '';
+  }
+
+  // Semester
+  const semFg = document.getElementById('fg-sem');
+  if(SEM_PROGRAMMES.has(prog)){ fadeIn(semFg); } else {
+    semFg.style.display = 'none';
+    semFg.classList.remove('invalid');
+    document.getElementById('regSem').value = '';
+  }
+
+  // Company
+  const companyFg = document.getElementById('fg-company');
+  if(prog === 'Working Professional'){ fadeIn(companyFg); } else {
+    companyFg.style.display = 'none';
+    companyFg.classList.remove('invalid');
+    document.getElementById('regCompany').value = '';
+  }
+}
+
+document.getElementById('regProg').addEventListener('change', updateLearnerFields);
+
 function validateField(fgId, value){
   const fg = document.getElementById(fgId);
   const ok = value.trim().length > 0;
@@ -368,92 +532,119 @@ function validateField(fgId, value){
   return ok;
 }
 
-function isOtherProgramme(){
-  return document.getElementById('regProg').value === 'Other';
-}
-
-function updateProgDependentFields(){
-  const customFg = document.getElementById('fg-customProg');
-  const yearFg = document.getElementById('fg-year');
-  if(isOtherProgramme()){
-    if(customFg.style.display === 'none'){
-      customFg.style.display = '';
-      // retrigger the fade-in animation
-      customFg.classList.remove('fade');
-      void customFg.offsetWidth;
-      customFg.classList.add('fade');
-    }
-    yearFg.style.display = 'none';
-    yearFg.classList.remove('invalid');
-    document.getElementById('regYear').value = '';
-  } else {
-    customFg.style.display = 'none';
-    customFg.classList.remove('invalid');
-    document.getElementById('regCustomProg').value = '';
-    yearFg.style.display = '';
-  }
-}
-document.getElementById('regProg').addEventListener('change', updateProgDependentFields);
-
 document.getElementById('regSubmitBtn').addEventListener('click', ()=>{
-  const name = document.getElementById('regName').value;
-  const roll = document.getElementById('regRoll').value;
-  const prog = document.getElementById('regProg').value;
-  const customProg = document.getElementById('regCustomProg').value;
-  const year = document.getElementById('regYear').value;
-  const email = document.getElementById('regEmail').value;
+  const name   = document.getElementById('regName').value;
+  const email  = document.getElementById('regEmail').value;
   const mobile = document.getElementById('regMobile').value;
-  const otherSelected = prog === 'Other';
 
-  const okName = validateField('fg-name', name);
-  const okRoll = validateField('fg-roll', roll);
-  const okProg = validateField('fg-prog', prog);
-  const okCustomProg = otherSelected ? validateField('fg-customProg', customProg) : true;
-  const okYear = otherSelected ? true : validateField('fg-year', year);
+  const okName  = validateField('fg-name', name);
   const okEmail = validateField('fg-email', email);
+  let   ok      = okName && okEmail;
 
-  if(!(okName && okRoll && okProg && okCustomProg && okYear && okEmail)){
+  let regData = {};
+
+  if(currentUserType === 'learner'){
+    const prog        = document.getElementById('regProg').value;
+    const customProg  = document.getElementById('regCustomProg').value;
+    const roll        = document.getElementById('regRoll').value;
+    const year        = document.getElementById('regYear').value;
+    const sem         = document.getElementById('regSem').value;
+    const company     = document.getElementById('regCompany').value;
+
+    const okProg       = validateField('fg-prog', prog);
+    const okCustomProg = prog === 'Other' ? validateField('fg-customProg', customProg) : true;
+    const okRoll       = validateField('fg-roll', roll);
+    const okYear       = YEAR_OPTIONS[prog]?.length ? validateField('fg-year', year) : true;
+    const okSem        = SEM_PROGRAMMES.has(prog) ? validateField('fg-sem', sem) : true;
+    const okCompany    = prog === 'Working Professional' ? validateField('fg-company', company) : true;
+    ok = ok && okProg && okCustomProg && okRoll && okYear && okSem && okCompany;
+
+    if(ok){
+      regData = {
+        userType: 'Learner',
+        programme: prog,
+        customProgramme: prog === 'Other' ? customProg.trim() : null,
+        roll: roll.trim(),
+        year: prog === 'Working Professional' ? 'NA' : (YEAR_OPTIONS[prog]?.length ? year.trim() : null),
+        semester: SEM_PROGRAMMES.has(prog) ? sem.trim() : null,
+        company: prog === 'Working Professional' ? company.trim() : null,
+      };
+    }
+  } else {
+    const designation = document.getElementById('regDesignation').value;
+    const dept        = document.getElementById('regDept').value;
+    const institution = document.getElementById('regInstitution').value;
+
+    const okDes  = validateField('fg-designation', designation);
+    const okDept = validateField('fg-dept', dept);
+    const okInst = validateField('fg-institution', institution);
+    ok = ok && okDes && okDept && okInst;
+
+    if(ok){
+      regData = {
+        userType: 'Educator',
+        designation: designation.trim(),
+        department: dept.trim(),
+        institution: institution.trim(),
+        roll: null, programme: null, customProgramme: null,
+        year: null, semester: null, company: null,
+      };
+    }
+  }
+
+  if(!ok){
     const firstInvalid = document.querySelector('.fg.invalid');
     if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
 
   const existingReg = loadReg();
-  const sessionId = (existingReg && existingReg.sessionId) || cogGenerateSessionId();
+  const sessionId   = (existingReg && existingReg.sessionId) || cogGenerateSessionId();
 
-  const reg = {
-    sessionId: sessionId,
+  const reg = Object.assign({
+    sessionId,
     name: name.trim(),
-    roll: roll.trim(),
-    programme: prog.trim(),
-    year: otherSelected ? null : year.trim(),
     email: email.trim(),
     mobile: mobile.trim() || null,
-    registeredAt: new Date().toISOString()
-  };
-  if(otherSelected) reg.customProgramme = customProg.trim();
+    registeredAt: new Date().toISOString(),
+  }, regData);
 
   saveReg(reg);
+
   logEvent('registration_complete', {
-    name: reg.name, email: reg.email, rollNumber: reg.roll,
-    programme: reg.programme, customProgramme: reg.customProgramme || null,
-    year: reg.year, mobile: reg.mobile
+    name: reg.name, email: reg.email,
+    userType: reg.userType,
+    programme: reg.programme, customProgramme: reg.customProgramme,
+    rollNumber: reg.roll, year: reg.year, semester: reg.semester,
+    company: reg.company,
+    designation: reg.designation, department: reg.department, institution: reg.institution,
+    mobile: reg.mobile,
   });
 
   renderHub();
   showScreen('hub');
 });
+
 document.getElementById('editRegBtn').addEventListener('click', ()=>{
   const r = loadReg();
   if(r){
-    document.getElementById('regName').value = r.name || '';
-    document.getElementById('regRoll').value = r.roll || '';
-    document.getElementById('regProg').value = r.programme || '';
-    document.getElementById('regCustomProg').value = r.customProgramme || '';
-    document.getElementById('regYear').value = r.year || '';
+    setUserType(r.userType === 'Educator' ? 'educator' : 'learner');
+    document.getElementById('regName').value  = r.name  || '';
     document.getElementById('regEmail').value = r.email || '';
-    document.getElementById('regMobile').value = r.mobile || '';
-    updateProgDependentFields();
+    document.getElementById('regMobile').value= r.mobile|| '';
+    if(r.userType !== 'Educator'){
+      document.getElementById('regProg').value = r.programme || '';
+      updateLearnerFields();
+      document.getElementById('regCustomProg').value = r.customProgramme || '';
+      document.getElementById('regRoll').value  = r.roll  || '';
+      document.getElementById('regYear').value  = r.year  || '';
+      document.getElementById('regSem').value   = r.semester || '';
+      document.getElementById('regCompany').value = r.company || '';
+    } else {
+      document.getElementById('regDesignation').value = r.designation  || '';
+      document.getElementById('regDept').value         = r.department   || '';
+      document.getElementById('regInstitution').value  = r.institution  || '';
+    }
   }
   showScreen('registration');
 });
@@ -605,9 +796,14 @@ document.getElementById('resetConfirmBtn').addEventListener('click', ()=>{
   }catch(e){}
   document.getElementById('resetOverlay').classList.remove('show');
   progress = {};
-  ['regName','regRoll','regProg','regCustomProg','regYear','regEmail','regMobile'].forEach(id=>document.getElementById(id).value='');
+  ['regName','regProg','regCustomProg','regRoll','regYear','regSem','regCompany',
+   'regEmail','regMobile','regDesignation','regDept','regInstitution'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value='';
+  });
   document.querySelectorAll('.fg.invalid').forEach(fg=>fg.classList.remove('invalid'));
-  updateProgDependentFields();
+  setUserType('learner');
+  updateLearnerFields();
   showScreen('registration');
 });
 

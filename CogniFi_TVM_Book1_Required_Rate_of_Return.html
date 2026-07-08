@@ -1208,7 +1208,17 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
       skipBtn.type='button';
       skipBtn.className='cog-skip-btn';
       skipBtn.textContent='[ Skip Question ]';
-      skipBtn.onclick=function(){
+      var taId=ta.id||('ta_'+Math.random());
+      ta.dataset.cogTaId=taId;
+
+      // Reversible skip: clicking again while skipped undoes it completely,
+      // restoring the exact pre-skip state (same reset sequence retryAll()
+      // already used for a full module restart, just scoped to this one
+      // field). A permanent skipHistory record (never cleared, unlike the
+      // live "skipped" array) survives the undo, so a learner who resists
+      // then engages is captured as a distinct reasoning signal rather than
+      // looking identical to someone who answered immediately.
+      function doSkip(){
         ta.value='User chose not to answer';
         ta.dataset.skipped='true';
         ta.readOnly=true;
@@ -1222,9 +1232,33 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
         var err=document.getElementById('err-'+ta.id);
         if(err)err.classList.remove('show');
         ta.style.outline='none';
-        var taId=ta.id||('ta_'+Math.random());
         if(window.COG_ANALYTICS.skipped.indexOf(taId)===-1)window.COG_ANALYTICS.skipped.push(taId);
-      };
+        window.COG_ANALYTICS.skipHistory=window.COG_ANALYTICS.skipHistory||[];
+        if(window.COG_ANALYTICS.skipHistory.indexOf(taId)===-1)window.COG_ANALYTICS.skipHistory.push(taId);
+        skipBtn.textContent='[ Undo Skip \u2014 Answer Instead ]';
+        skipBtn.onclick=doUnskip;
+      }
+
+      function doUnskip(){
+        ta.value='';
+        ta.readOnly=false;
+        delete ta.dataset.skipped;
+        ta.classList.remove('cog-skipped');
+        ta.style.outline='none';
+        var idx=window.COG_ANALYTICS.skipped.indexOf(taId);
+        if(idx!==-1)window.COG_ANALYTICS.skipped.splice(idx,1);
+        var oninputAttr=ta.getAttribute('oninput')||'';
+        var wcMatch=oninputAttr.match(/'([^']+)'/);
+        if(wcMatch){
+          var wcEl=document.getElementById(wcMatch[1]);
+          if(wcEl){wcEl.textContent='0 / 15 words minimum';wcEl.className='wc short';}
+        }
+        skipBtn.textContent='[ Skip Question ]';
+        skipBtn.onclick=doSkip;
+        ta.focus();
+      }
+
+      skipBtn.onclick=doSkip;
       ta.insertAdjacentElement('afterend',skipBtn);
     });
   }
@@ -1308,10 +1342,20 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
       var r = JSON.parse(localStorage.getItem(REG_KEY));
       if(!r) return {};
       return {
-        sessionId: r.sessionId || '',
-        name: r.name || '', email: r.email || '', rollNumber: r.roll || '',
-        programme: r.customProgramme ? (r.programme + ' - ' + r.customProgramme) : (r.programme || ''),
-        year: r.year || '', mobile: r.mobile || ''
+        sessionId:   r.sessionId   || '',
+        name:        r.name        || '',
+        email:       r.email       || '',
+        userType:    r.userType    || '',
+        rollNumber:  r.roll        || '',
+        programme:   r.programme   || '',
+        customProgramme: r.customProgramme || null,
+        year:        r.year        || '',
+        semester:    r.semester    || '',
+        company:     r.company     || '',
+        designation: r.designation || '',
+        department:  r.department  || '',
+        institution: r.institution || '',
+        mobile:      r.mobile      || '',
       };
     }catch(e){ return {}; }
   }
@@ -1424,7 +1468,7 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
   }
 
   var reg = loadReg();
-  var hasIdentity = !!(reg && reg.name && reg.roll && reg.programme && (reg.programme === 'Other' || reg.year));
+  var hasIdentity = !!(reg && reg.name && reg.email && (reg.userType === 'Educator' || (reg.roll && reg.programme)));
 
   if(!hasIdentity){
     window.location.href = 'CogniFi_TVM_Master.html';
@@ -1454,12 +1498,26 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
     var rollEl = document.getElementById('inp-roll');
     var progEl = document.getElementById('inp-prog');
     var yearEl = document.getElementById('inp-year');
-    if(nameEl) nameEl.value = reg.name;
-    if(rollEl) rollEl.value = reg.roll;
+    if(nameEl) nameEl.value = reg.name || '';
+    // For roll: Educators have no roll number; use email prefix as a safe
+    // non-empty placeholder so startSim() validation does not block them.
+    if(rollEl) rollEl.value = reg.roll || (reg.email ? reg.email.split('@')[0] : 'user');
+    // For programme: try exact match first, then partial match (new values
+    // like "MBA" should match old options like "MBA — Finance"), then fall
+    // back to the first valid option so the field is never left empty.
     var progOk = __cogSelectMatch(progEl, reg.programme);
+    if(!progOk && progEl && reg.programme){
+      for(var _pi=0;_pi<progEl.options.length;_pi++){
+        if(progEl.options[_pi].value && progEl.options[_pi].value.indexOf(reg.programme)===0){
+          progEl.value = progEl.options[_pi].value; progOk=true; break;
+        }
+      }
+    }
+    if(!progOk && progEl && progEl.options.length > 1) progEl.value = progEl.options[1].value;
+    // For year: "NA" (Working Professional) and null (Educator) are not
+    // dropdown options — fall back to first valid option.
     var yearOk = __cogSelectMatch(yearEl, reg.year);
-    if(progEl && !progOk && progEl.options.length > 1) progEl.value = progEl.options[1].value;
-    if(yearEl && !yearOk && yearEl.options.length > 1) yearEl.value = yearEl.options[1].value;
+    if(!yearOk && yearEl && yearEl.options.length > 1) yearEl.value = yearEl.options[1].value;
 
     // Hide only the registration card. Title, subtitle, episode tiles, theme — untouched.
     formEl.style.display = 'none';
@@ -1571,6 +1629,19 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
       if(!activeScreen) return '';
       var q = activeScreen.querySelector('.decision-q');
       return q ? q.textContent.trim().slice(0, 150) : '';
+    }
+
+    // Reads the permanent skip-history flag for a given textarea — true if
+    // this field was EVER skipped during this session, even if later
+    // un-skipped and properly answered. Lets the reasoning dataset
+    // distinguish "resisted, then engaged" from "answered immediately"
+    // without needing a second event type.
+    function __cogWasEverSkipped(ta){
+      if(!ta || !ta.dataset) return false;
+      var taId = ta.dataset.cogTaId || ta.id;
+      if(!taId) return false;
+      var hist = window.COG_ANALYTICS && window.COG_ANALYTICS.skipHistory;
+      return !!(hist && hist.indexOf(taId) !== -1);
     }
 
     // Generic, book-agnostic scrape of every answerable control on a screen —
@@ -1740,6 +1811,7 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
             episodeTitle: __cogGetEpisodeTitle(activeScreen),
             correctChoice: __cogCorrect2, isCorrect: (__cogCorrect2 !== null && answer !== null) ? (answer === __cogCorrect2) : null,
             allCurrentResponses: __cogScrapeScreenResponses(activeScreen),
+            wasEverSkipped: __cogWasEverSkipped(textareaEl),
             __cogScreenOverride: screenId
           });
         }
@@ -1930,6 +2002,7 @@ function clearErr(id){const e=document.getElementById(id);if(e)e.classList.remov
             correctChoice: __cogCorrect3, isCorrect: (__cogCorrect3 !== null && answer !== null) ? (answer === __cogCorrect3) : null,
             allCurrentResponses: responses,
             totalCalculatedValue: totalCalculatedValue,
+            wasEverSkipped: __cogWasEverSkipped(textareaEl),
             __cogScreenOverride: screenId
           });
         }
